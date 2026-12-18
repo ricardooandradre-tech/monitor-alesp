@@ -1,0 +1,42 @@
+name: Coleta ALESP
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 11:30 UTC = 08:30 em São Paulo (UTC-3; confirmar horário de verão se voltar a existir)
+    - cron: "30 11 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-alesp
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar coleta
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python coletor.py
+      - name: Salvar relatório
+        if: always()
+        run: |
+          mkdir -p data/reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza relatório de coleta ALESP"
+            git push
+          fi
