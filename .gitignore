@@ -4,6 +4,5 @@ __pycache__/
 .venv/
 venv/
 data/raw/
-data/reports/
 !data/raw/.gitkeep
 !data/reports/.gitkeep
