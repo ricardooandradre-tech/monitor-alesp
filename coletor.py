@@ -23,6 +23,7 @@ TIMEOUT = 90
 HEADERS = {"User-Agent": "Monitor-ALESP/0.1 (public-interest open-data monitor)"}
 
 SOURCES = {
+    "proposituras": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras.xml",
     "autores": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/autores.xml",
     "deliberacoes_comissoes": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
     "votacoes_comissoes": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/votacoes-comissoes.xml",
