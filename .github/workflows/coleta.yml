@@ -40,7 +40,33 @@ jobs:
           git add -f data/reports
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza relatório de coleta ALESP"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+
+            # Reaplica o relatório desta execução sobre a versão mais recente.
+            # Em execuções simultâneas, latest.json pode divergir; nesse caso,
+            # mantém a versão gerada por esta execução e preserva os relatórios
+            # históricos com nomes exclusivos.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main; then
+                if git push origin HEAD:main; then
+                  exit 0
+                fi
+              else
+                if [ "$(git diff --name-only --diff-filter=U)" = "data/reports/latest.json" ]; then
+                  git checkout --theirs -- data/reports/latest.json
+                  git add data/reports/latest.json
+                  GIT_EDITOR=true git rebase --continue
+                  if git push origin HEAD:main; then
+                    exit 0
+                  fi
+                else
+                  git rebase --abort
+                  echo "Conflito inesperado ao atualizar os relatórios."
+                  exit 1
+                fi
+              fi
+            done
+
+            echo "Não foi possível publicar o relatório após 3 tentativas."
+            exit 1
           fi
