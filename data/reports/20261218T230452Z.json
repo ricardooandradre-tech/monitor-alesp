@@ -1,0 +1,101 @@
+{
+  "collected_at": "2026-12-18T22:57:00.149373+00:00",
+  "sources": [
+    {
+      "source": "proposituras",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 144345160,
+      "sha256": "a68354e2f7ea2dd48ebba7aca18b1c0ac1ea1b3d6c156c2f84da33ecf36c604b",
+      "changed": true,
+      "xml_root": "proposituras",
+      "elapsed_seconds": 65.39,
+      "snapshot": "data/raw/proposituras/latest.xml"
+    },
+    {
+      "source": "autores",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/autores.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74839743,
+      "sha256": "ca6716f8229d575cd529faf194b0921b1152cc12b06f542d9bd76ba9f32bef76",
+      "changed": true,
+      "xml_root": "autores",
+      "elapsed_seconds": 64.8,
+      "snapshot": "data/raw/autores/latest.xml"
+    },
+    {
+      "source": "deliberacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 9766371,
+      "sha256": "d4e347055fccab1fa90771eeab593461408c6558295c5731011b73686dead3db",
+      "changed": true,
+      "xml_root": "reunioesDeliberacao",
+      "elapsed_seconds": 6.53,
+      "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
+    },
+    {
+      "source": "votacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/votacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 50168347,
+      "sha256": "175222890eb87a0a781fd07116aa1c856508e6cafcb01eff644af0e25bc4f39e",
+      "changed": true,
+      "xml_root": "reunioesVotacao",
+      "elapsed_seconds": 26.86,
+      "snapshot": "data/raw/votacoes_comissoes/latest.xml"
+    },
+    {
+      "source": "tramitacao",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/tramitacao.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 604428911,
+      "sha256": "e7c0c6bb45cbf2fe9b2d547fbbcf52e856445c82e8b969f6ce09616fa6a01bc4",
+      "changed": true,
+      "xml_root": "tramitacoes",
+      "elapsed_seconds": 267.46,
+      "snapshot": "data/raw/tramitacao/latest.xml"
+    },
+    {
+      "source": "reunioes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/reunioes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 2149953,
+      "sha256": "aec0726fbf51ca47aaead0784f9a7e25e9c1ba97d8e8cbcf06f0bb71bb1e3c1a",
+      "changed": true,
+      "xml_root": "reunioesComissao",
+      "elapsed_seconds": 3.53,
+      "snapshot": "data/raw/reunioes_comissoes/latest.xml"
+    },
+    {
+      "source": "pareceres",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras-pareceres.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74496221,
+      "sha256": "593701a2d693fa5b9495fcb73b9cb37a240f4ce9316790de287d8253d4a4bd49",
+      "changed": true,
+      "xml_root": "pareceresPropositura",
+      "elapsed_seconds": 37.33,
+      "snapshot": "data/raw/pareceres/latest.xml"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "ok": 7,
+    "failed": 0
+  }
+}
