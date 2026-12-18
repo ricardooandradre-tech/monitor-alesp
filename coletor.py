@@ -82,10 +82,22 @@ def send_telegram(text: str) -> None:
         data=data, headers={"Content-Type": "application/x-www-form-urlencoded"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=30) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # Lê a resposta da API sem expor token ou URL autenticada nos logs.
+        try:
+            body = json.loads(exc.read().decode("utf-8"))
+            detail = body.get("description") or body.get("error_code") or "sem detalhe"
+        except Exception:
+            detail = "resposta não interpretável"
+        raise RuntimeError(f"HTTP {exc.code}: {detail}") from None
     if not result.get("ok"):
-        raise RuntimeError("Telegram recusou a mensagem")
+        detail = result.get("description") or "sem detalhe"
+        raise RuntimeError(f"Telegram recusou a mensagem: {detail}")
+    message_id = result.get("result", {}).get("message_id")
+    print(f"[OK] Telegram: mensagem aceita pela API (message_id={message_id})")
 
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
