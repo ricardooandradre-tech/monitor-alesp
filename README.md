@@ -20,7 +20,7 @@ Monitoramento automatizado da atividade legislativa da Assembleia Legislativa do
 
 ## Implementação atual
 
-- `coletor.py`: coleta isolada dos recursos XML oficiais documentados em [FONTES.md](FONTES.md), valida HTTP e XML, guarda SHA-256 e relatório por execução.
+- `coletor.py`: coleta isolada dos 7 recursos XML oficiais documentados em [FONTES.md](FONTES.md), valida HTTP e XML, guarda SHA-256 e relatório por execução.
 - `.github/workflows/coleta.yml`: execução diária prevista para 08:30 de São Paulo e execução manual pelo GitHub Actions.
 - Os snapshots XML ficam em `data/raw/` (não versionados); relatórios ficam em `data/reports/`.
 - O envio Telegram usa os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
@@ -36,8 +36,8 @@ Nunca coloque esses valores no código, no README ou em mensagens públicas. O c
 
 ## Limitações conhecidas
 
-- A coleta técnica inicial ainda precisa ser executada no GitHub Actions para confirmar acesso e compatibilidade dos recursos em tempo real.
-- O catálogo confirma o conjunto Proposituras, mas o endpoint direto ainda precisa ser validado e incluído.
+- A coleta técnica de seis fontes e o envio ao Telegram já foram confirmados; a sétima fonte (Proposituras) aguarda validação na próxima execução.
+- O recurso Proposituras foi incluído no coletor; a próxima execução precisa confirmar sua coleta em produção.
 - Votações nas comissões não substituem votações de plenário. A integração estruturada da página de plenário ainda está pendente.
 - O coletor atual preserva os arquivos originais; ainda não classifica automaticamente cada alteração por proposição nem produz alertas individuais de votação.
 - O portal informou mudanças nos nomes dos elementos XML a partir de 16/10/2026. Os dados são preservados sem presumir o esquema antigo.
@@ -52,4 +52,4 @@ Consulte [FONTES.md](FONTES.md) para a lista dos recursos confirmados e suas lim
 
 ## Estado do projeto
 
-Coletor e workflow publicados. **Automação e Telegram ainda não foram testados em execução real.** A ativação operacional depende da primeira execução e da configuração dos secrets do Telegram.
+Coletor e workflow publicados. A coleta de seis fontes e o recebimento de notificação no Telegram foram confirmados em execução real. A sétima fonte (Proposituras) e a correção de sincronização do relatório ainda precisam ser validadas.
