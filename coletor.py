@@ -292,7 +292,7 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
         if event["kind"] != "Nova propositura":
             continue
         category = classify_capital(event.get("text", ""))
-        match = re.search(r"documento\\s+(\\d+)", event.get("text", ""), re.I)
+        match = re.search(r"documento\s+(\d+)", event.get("text", ""), re.I)
         if category in ("direto_capital", "homenagem_capital") and match:
             selected[match.group(1)] = category
 
@@ -303,7 +303,7 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
             continue
         text = event.get("text", "")
         category = classify_capital(text)
-        process_match = re.search(r"Processo\\s+(\\d+)", text, re.I)
+        process_match = re.search(r"Processo\s+(\d+)", text, re.I)
         linked_category = selected.get(process_match.group(1)) if process_match else None
 
         # Só incluir quando a ligação à capital for explícita no próprio
