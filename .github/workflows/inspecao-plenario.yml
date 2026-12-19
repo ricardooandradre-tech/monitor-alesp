@@ -32,6 +32,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: diagnostico-fontes-plenario-alesp
-          path: data/reports/plenario_probe.json
+          path: |
+            data/reports/plenario_probe.json
+            data/reports/plenario_pdfs/
           if-no-files-found: warn
           retention-days: 14
