@@ -439,6 +439,58 @@ def fetch_recent_session_pages(host: str, start_date: str, end_date: str,
     }
 
 
+def summarize_session_vote_coverage(session_details: list[dict],
+                                    session_votes: list[dict],
+                                    voting_documents: list[dict]) -> dict:
+    """Resume cobertura por sessão sem inferir que sessão sem PDF não teve votação."""
+    docs_by_session = {}
+    for document in voting_documents:
+        docs_by_session.setdefault(document.get("session_id"), []).append(document)
+    rows = []
+    for index, detail_response in enumerate(session_details):
+        detail = detail_response.get("payload") or {}
+        session_id = detail.get("id")
+        votes_response = session_votes[index] if index < len(session_votes) else {}
+        vote_payload = votes_response.get("payload")
+        vote_records = collect_session_records(vote_payload)
+        documents = docs_by_session.get(session_id, [])
+        rows.append({
+            "session_id": session_id,
+            "session_title": detail.get("titulo"),
+            "session_start": detail.get("dtInicio"),
+            "session_status": detail.get("situacao"),
+            "published_nominal_vote_records": len(vote_records),
+            "pdfs_downloaded": len(documents),
+            "pdf_parse_errors": sum(
+                bool((item.get("parsed_report") or {}).get("parse_error"))
+                for item in documents
+            ),
+            "individual_scoreboards_consistent": sum(
+                bool(((item.get("parsed_report") or {}).get("individual_voting") or {}).get("scoreboard_consistent"))
+                for item in documents
+            ),
+            "coverage_note": (
+                "records_returned_by_official_votacoes_endpoint"
+                if vote_records else
+                "no_nominal_vote_record_returned_by_endpoint; does_not_prove_no_symbolic_vote"
+            ),
+        })
+    return {
+        "sessions_checked": len(rows),
+        "sessions_with_nominal_vote_records": sum(
+            row["published_nominal_vote_records"] > 0 for row in rows
+        ),
+        "sessions_without_nominal_vote_records": sum(
+            row["published_nominal_vote_records"] == 0 for row in rows
+        ),
+        "nominal_vote_records": sum(row["published_nominal_vote_records"] for row in rows),
+        "pdfs_downloaded": sum(row["pdfs_downloaded"] for row in rows),
+        "pdf_parse_errors": sum(row["pdf_parse_errors"] for row in rows),
+        "scoreboards_consistent": sum(row["individual_scoreboards_consistent"] for row in rows),
+        "by_session": rows,
+    }
+
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
@@ -492,6 +544,10 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
                 result["voting_documents"].append(document)
     result["normalized_voting_records"] = build_normalized_voting_records(
         result["session_details"], result["voting_documents"]
+    )
+    result["coverage_summary"] = summarize_session_vote_coverage(
+        result["session_details"], result["session_votes"],
+        result["voting_documents"]
     )
     return result
 
