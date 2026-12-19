@@ -173,8 +173,7 @@ def send_telegram(text: str) -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN")
     chat_id = os.getenv("TELEGRAM_CHAT_ID")
     if not token or not chat_id:
-        print("Telegram não configurado: secrets ausentes; notificação ignorada.")
-        return
+        raise RuntimeError("Telegram não configurado: secrets TELEGRAM_BOT_TOKEN e/ou TELEGRAM_CHAT_ID ausentes.")
     import urllib.parse
     data = urllib.parse.urlencode({"chat_id": chat_id, "text": text[:3900], "disable_web_page_preview": "true"}).encode()
     req = urllib.request.Request(
