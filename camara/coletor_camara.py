@@ -231,6 +231,42 @@ def xml_to_data(node: ET.Element):
     return result
 
 
+def extract_committee_report_metadata(node: ET.Element) -> list[dict]:
+    """Extrai metadados de relatoria/parecer sem tratá-los como prova de votação.
+
+    DataParecer e Conclusao podem estar desatualizados ou representar campos
+    cadastrais. A confirmação de deliberação exige histórico/certidão oficial.
+    """
+    results = []
+    for parent in list(node):
+        if local_name(parent.tag).lower() != "comissoes":
+            continue
+        for commission in list(parent):
+            if local_name(commission.tag).lower() != "comissao":
+                continue
+            report_node = next(
+                (child for child in list(commission)
+                 if local_name(child.tag).lower() == "relatorio"),
+                None,
+            )
+            results.append({
+                "commission": child_text(commission, "NomeCompleto")
+                    or child_text(commission, "Nome"),
+                "rapporteur": child_text(commission, "Relator"),
+                "data_parecer_metadata": child_text(commission, "DataParecer") or None,
+                "conclusion_metadata": child_text(commission, "Conclusao") or None,
+                "report_number": child_text(report_node, "Numero") if report_node is not None else None,
+                "report_year": child_text(report_node, "Ano") if report_node is not None else None,
+                "verification_status": "metadata_only",
+                "decision_date": None,
+                "verification_note": (
+                    "Metadados do serviço de reuniões; não comprovam, isoladamente, "
+                    "reunião, deliberação, publicação ou resultado de votação."
+                ),
+            })
+    return results
+
+
 def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
     projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
@@ -350,6 +386,7 @@ def main() -> int:
                     "year": identity[2],
                     "key": child_text(node, "Chave"),
                     "xml_data": xml_to_data(node),
+                    "committee_report_metadata": extract_committee_report_metadata(node),
                     "xml_sample": ET.tostring(node, encoding="unicode")[:16000],
                 }
                 report["committee_target_audit"].append(record)
