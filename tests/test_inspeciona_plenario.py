@@ -142,19 +142,31 @@ Total                 5
         self.assertEqual(record["session_summary"], "A sessão deliberou sobre matérias.")
 
 
-    def test_extracts_approved_and_rejected_decisions_from_session_summary(self):
-        sessions = [{
-            "payload": {
-                "id": 42, "titulo": "Sessão Extraordinária",
-                "dtInicio": "2026-12-19T10:00",
-                "ementa": 'Coloca em votação e declara aprovado o <a href="/propositura/123">PL 10/26</a>. Coloca em votação e declara rejeitada a emenda ao <a href="/propositura/124">PL 11/26</a>. Solicita verificação de votação.',
-            }
+    def test_extracts_multiple_decisions_from_session_ementa_rows(self):
+        session_ementas = [{
+            "payload": [{
+                "idSessao": 42, "data": "2026-12-19 10:00:00",
+                "nomeOrador": "Presidente", "expediente": "ORDEM DO DIA",
+                "ementa": 'Coloca em votação e declara aprovado o <a href="/propositura/123">PL 10/26</a>. Coloca em votação e declara rejeitada a emenda ao <a href="/propositura/124">PL 11/26</a>.',
+            }]
         }]
-        decisions = extract_session_decisions(sessions)
+        details = [{"payload": {"id": 42, "titulo": "Sessão Extraordinária"}}]
+        decisions = extract_session_decisions(session_ementas, details)
         self.assertEqual(len(decisions), 2)
         self.assertEqual([item["outcome"] for item in decisions], ["aprovado", "rejeitada"])
         self.assertEqual(decisions[0]["proposals"][0]["proposal_id"], 123)
+        self.assertEqual(decisions[0]["session_title"], "Sessão Extraordinária")
         self.assertFalse(decisions[0]["nominal_individual_votes_available"])
+
+    def test_method_of_voting_request_is_separately_classified(self):
+        rows = [{"payload": [{
+            "idSessao": 7,
+            "ementa": 'Coloca em votação e declara aprovado o requerimento de método de votação ao <a href="/propositura/123">PL 10/26</a>. Coloca em votação e declara aprovado o <a href="/propositura/123">PL 10/26</a>, salvo emendas.',
+        }]}]
+        decisions = extract_session_decisions(rows)
+        self.assertEqual(len(decisions), 2)
+        self.assertEqual(decisions[0]["decision_type"], "procedural")
+        self.assertEqual(decisions[1]["decision_type"], "substantive_or_amendment")
 
 
     def test_fetches_all_pages_for_recent_session_window(self):
