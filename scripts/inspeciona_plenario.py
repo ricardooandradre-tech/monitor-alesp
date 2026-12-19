@@ -6,7 +6,8 @@ import json
 import re
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -400,22 +401,64 @@ def build_normalized_voting_records(session_details: list[dict],
     return normalized
 
 
+def fetch_recent_session_pages(host: str, start_date: str, end_date: str,
+                               page_size: int = 100, max_pages: int = 20) -> dict:
+    """Consulta todas as páginas disponíveis no intervalo, com limite de segurança."""
+    from urllib.parse import urlencode
+    pages = []
+    records_by_id = {}
+    total_pages = None
+    for page_number in range(max_pages):
+        query = urlencode({
+            "page": page_number, "size": page_size,
+            "dataInicial": start_date, "dataFinal": end_date,
+        })
+        response = fetch_json_probe(host + "/sessoes-plenarias/consulta?" + query)
+        pages.append(response)
+        payload = response.get("payload") or {}
+        page_records = collect_session_records(payload)
+        for item in page_records:
+            key = item.get("id")
+            records_by_id[key if key is not None else json.dumps(item, sort_keys=True)] = item
+        if not isinstance(payload, dict):
+            break
+        total_pages = payload.get("totalPages", total_pages)
+        if payload.get("last") is True:
+            break
+        if total_pages is not None and page_number + 1 >= int(total_pages):
+            break
+        if not page_records:
+            break
+    return {
+        "start_date": start_date, "end_date": end_date,
+        "page_size": page_size, "max_pages": max_pages,
+        "pages_requested": len(pages), "total_pages_reported": total_pages,
+        "page_limit_reached": len(pages) == max_pages and
+                              (total_pages is None or len(pages) < int(total_pages)),
+        "records": list(records_by_id.values()), "pages": pages,
+    }
+
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
                        if "sessao-plenaria-api" in b.get("url", "")), None)
     if not api_bundle:
         return {"status": "api_module_not_found"}
-    listing = fetch_json_probe(
-        host + "/sessoes-plenarias/consulta?page=0&size=10"
-    )
-    result = {"session_search": listing, "session_details": [],
+    local_today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    start_date = (local_today - timedelta(days=4)).isoformat()
+    end_date = local_today.isoformat()
+    paginated = fetch_recent_session_pages(host, start_date, end_date)
+    listing = paginated["pages"][0] if paginated["pages"] else {}
+    result = {"session_search": listing, "session_search_window": {
+                  key: value for key, value in paginated.items() if key != "pages"
+              }, "session_details": [],
               "session_votes": [], "vote_details": [], "voting_documents": []}
-    records = collect_session_records(listing.get("payload"))
-    result["record_count_in_sample"] = len(records)
+    records = paginated["records"]
+    result["record_count_in_window"] = len(records)
     result["sample_record_keys"] = sorted(records[0].keys()) if records else []
     pdf_index = 0
-    for record in records[:10]:
+    for record in records:
         session_id = next((record.get(key) for key in
                            ("id", "idSessao", "idSessaoPlenaria")
                            if record.get(key) is not None), None)
@@ -427,7 +470,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         votes = fetch_json_probe(host + f"/sessoes-plenarias/{session_id}/votacoes")
         result["session_votes"].append(votes)
         vote_records = collect_session_records(votes.get("payload"))
-        for vote in vote_records[:10]:
+        for vote in vote_records:
             vote_id = next((vote.get(key) for key in
                             ("id", "idVotacao", "idVotacaoPlenaria")
                             if vote.get(key) is not None), None)
@@ -436,7 +479,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
                     fetch_json_probe(host + f"/votacao/{vote_id}")
                 )
             document_url = vote.get("urlArquivoPrincipal")
-            if document_url and pdf_index < 10:
+            if document_url and pdf_index < 30:
                 pdf_index += 1
                 document = fetch_pdf_probe(document_url, pdf_index)
                 document["session_id"] = session_id
