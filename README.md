@@ -1,55 +1,39 @@
 # Monitor ALESP
 
-Monitoramento automatizado da atividade legislativa da Assembleia Legislativa do Estado de São Paulo (ALESP), com entrega de alertas pelo Telegram.
+Monitoramento da atividade legislativa da Assembleia Legislativa do Estado de São Paulo (ALESP), com alertas pelo Telegram restritos a matérias relacionadas à capital paulista.
 
-## Escopo inicial
+## Escopo dos alertas
 
-- Novas proposituras e autoria.
-- Tramitação e alterações de status.
-- Deliberações e votações em comissões.
-- Votações em plenário, incluindo votos nominais quando publicados oficialmente.
-- Resumos periódicos com links para as fontes oficiais.
+O Telegram deve receber somente:
 
-## Princípios de integridade
+- **Pareceres relevantes:** pareceres registrados sobre proposições relacionadas à capital, identificadas por referência explícita ou vínculo documental.
+- **Deliberações em comissão:** decisões registradas oficialmente em comissão sobre proposições relacionadas à capital.
+- **Votações em comissão:** resultados e, quando publicados, votos nominais em comissão sobre proposições relacionadas à capital.
 
-- Priorizar dados e documentos oficiais da ALESP.
-- Distinguir votação em comissão, votação em plenário, sanção e publicação da lei.
-- Não inferir votos individuais quando a fonte não os disponibilizar.
-- Registrar a origem e a data de coleta dos dados.
-- Sinalizar falhas de coleta; ausência de dados não significa ausência de atividade legislativa.
+Não são enviados alertas individuais de novas proposituras, tramitações comuns ou reuniões sem registro de deliberação/votação. As proposituras são consultadas internamente para classificar e relacionar eventos, não para gerar notificações.
 
-## Implementação atual
+## Limites de cobertura e precisão
 
-- `coletor.py`: coleta isolada dos 7 recursos XML oficiais documentados em [FONTES.md](FONTES.md), valida HTTP/XML, guarda SHA-256, registra metadados estruturais e extrai amostras de registros cuja data esteja na janela móvel dos últimos 3 dias (hoje e os 2 dias anteriores, no horário de São Paulo). Essa extração é diagnóstica; ainda não gera alertas legislativos individuais.
-- `.github/workflows/coleta.yml`: execução diária às 08:30 de São Paulo, execução manual e execução automática após alterações no coletor/workflow. A frequência horária ainda não está ativada.
-- Os snapshots XML ficam em `data/raw/` (não versionados); relatórios ficam em `data/reports/`.
-- O envio Telegram usa os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
+- **Discussão em plenário/comissão:** a coleta XML atual não comprova, por si só, que houve debate oral efetivo. Inclusão em pauta ou realização de reunião não será rotulada como “projeto discutido”.
+- **Plenário:** a página oficial de votações do plenário ainda não está integrada como fonte estruturada. Portanto, os alertas atuais não representam todas as votações da ALESP e não devem ser interpretados como cobertura de plenário.
+- **Comissões:** votação em comissão e deliberação em comissão são identificadas separadamente de votação em plenário.
+- **Capital:** o filtro é conservador. Exige menção explícita à capital/equipamento nela localizado ou vínculo com proposição assim classificada. Registros sem vínculo confiável podem ficar de fora; ausência de alerta não prova ausência de atividade.
+- **Parecer:** parecer favorável ou contrário não significa que o projeto foi aprovado ou rejeitado. A mensagem identifica o evento como parecer.
+- **Homenagens:** quando identificadas, são classificadas separadamente de matérias com impacto direto.
 
-## Configuração necessária do Telegram
+## Implementação
 
-No repositório, acesse **Settings → Secrets and variables → Actions → New repository secret** e crie:
+- `coletor.py`: coleta e inspeciona sete recursos XML oficiais; cria eventos candidatos e aplica o filtro de escopo antes do envio.
+- `.github/workflows/coleta.yml`: execução diária às 08:30 (horário de São Paulo), execução manual e execução após alterações no coletor/workflow.
+- `data/raw/`: snapshots XML, não versionados.
+- `data/reports/`: relatórios de execução.
+- `data/state/notified_events.json`: chaves de eventos já notificados para evitar duplicidade.
+- Telegram configurado por meio dos secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
 
-1. `TELEGRAM_BOT_TOKEN`: token do bot criado no BotFather.
-2. `TELEGRAM_CHAT_ID`: ID do chat ou grupo que receberá as mensagens.
+## Fontes oficiais atualmente coletadas
 
-Nunca coloque esses valores no código, no README ou em mensagens públicas. O coletor não envia mensagens quando os secrets estão ausentes.
+Consulte [FONTES.md](FONTES.md) para a relação dos sete recursos XML. A página de [votações em plenário](https://www.al.sp.gov.br/alesp/votacoes-no-plenario/) permanece como fonte a integrar.
 
-## Limitações conhecidas
+## Segurança
 
-- A execução #8 confirmou a coleta das sete fontes (7/7) e validou a inspeção estrutural e a extração de amostras recentes. Isso não equivale a um sistema de alertas legislativos já validado.
-- A extração recente usa janela móvel de três dias para absorver diferenças de atualização e fuso horário. Ainda é necessário validar os resultados reais, cruzar autores e reuniões, implementar deduplicação persistente e testar links por proposição.
-- Votações nas comissões não substituem votações de plenário. A integração estruturada da página de plenário ainda está pendente.
-- O coletor ainda não classifica eventos legislativos por proposição, não mantém histórico persistente de eventos já notificados e não produz alertas individuais de votação.
-- O portal informou mudanças nos nomes dos elementos XML a partir de 16/10/2026. Os dados são preservados sem presumir o esquema antigo.
-
-## Fontes
-
-Consulte [FONTES.md](FONTES.md) para a lista dos recursos confirmados e suas limitações.
-
-- [Portal de Dados Abertos da ALESP](https://dadosabertos.al.sp.gov.br/)
-- [Processo legislativo](https://dadosabertos.al.sp.gov.br/group/processo-legislativo)
-- [Votações em plenário](https://www.al.sp.gov.br/alesp/votacoes-no-plenario/)
-
-## Estado do projeto
-
-Coletor e workflow publicados. As sete fontes, a inspeção estrutural e a extração diagnóstica de registros recentes foram executadas com sucesso. Permanecem pendentes: validação dos eventos recentes, cruzamento com autoria e reunião, deduplicação persistente, links individuais confiáveis e alertas legislativos detalhados.
+Nunca inclua tokens ou credenciais no código, README, relatórios ou mensagens. Se um token do bot tiver sido exposto, revogue-o no BotFather e atualize o secret do GitHub.
