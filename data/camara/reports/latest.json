@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T12:43:12.616264-03:00",
+  "collected_at": "2026-12-19T12:50:03.392881-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7043,8 +7043,9 @@
   },
   "vote_alert_candidates": {
     "total": 47,
-    "eligible_for_review": 10,
-    "hold_for_validation": 37,
+    "eligible_for_review": 7,
+    "hold_for_validation": 38,
+    "excluded_procedural": 2,
     "records": [
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3354",
@@ -7252,7 +7253,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "excluded_procedural",
         "matter_identity": null,
         "ementa": null,
         "promovente": null,
@@ -8591,7 +8592,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "hold_for_validation",
         "matter_identity": null,
         "ementa": null,
         "promovente": null,
@@ -9531,7 +9532,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "excluded_procedural",
         "matter_identity": {
           "type": "PL",
           "number": "861",
@@ -10973,6 +10974,6 @@
       }
     ],
     "telegram_sent": false,
-    "note": "Candidatos preparados a partir do resultado oficial da votação. Somente votações nominais com placar consistente ficam elegíveis para revisão. Votações simbólicas permanecem retidas até validação documental complementar; isso não representa aprovação editorial final nem autorização para envio. editorial final nem autorização para envio."
+    "note": "Somente votações nominais com placar consistente e matéria identificada com ementa substantiva ficam elegíveis para revisão editorial. Procedimentos são excluídos; votações simbólicas e registros sem identificação/ementa ficam retidos. Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
   }
 }
