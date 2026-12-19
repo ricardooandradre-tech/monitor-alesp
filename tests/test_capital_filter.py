@@ -94,5 +94,14 @@ class CapitalFilterTests(unittest.TestCase):
         self.assertEqual(filtered[0]["capital_classification"], "direto_capital")
 
 
+    def test_alert_sort_key_handles_invalid_date_without_undefined_cutoff(self):
+        from datetime import date
+
+        fallback = date(2026, 12, 19)
+        event = {"date": "data inválida", "kind": "Parecer"}
+
+        self.assertEqual(coletor.event_sort_key(event, fallback), (fallback, "Parecer"))
+
+
 if __name__ == "__main__":
     unittest.main()
