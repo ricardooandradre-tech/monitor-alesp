@@ -336,6 +336,119 @@ def summarize_projects(payload: bytes) -> dict:
     return {"project_count": len(projects), "samples": samples, "schema": schema}
 
 
+def recursive_find(value, wanted):
+    """Busca uma chave em respostas JSON encapsuladas."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if str(key).casefold() == wanted.casefold() and item not in (None, ""):
+                return item
+        for item in value.values():
+            found = recursive_find(item, wanted)
+            if found not in (None, ""):
+                return found
+    elif isinstance(value, list):
+        for item in value:
+            found = recursive_find(item, wanted)
+            if found not in (None, ""):
+                return found
+    return None
+
+
+def fetch_matter_summary(matter_type: str, number: str, year: str) -> dict:
+    """Obtém ementa e promovente pelo serviço oficial ProjetoResumoJSON."""
+    payload = fetch_payload("ProjetoResumoJSON", {
+        "ano": year, "tipo": matter_type, "numero": number
+    })
+    text = payload.decode("utf-8-sig", errors="replace").strip()
+    try:
+        data = json.loads(text)
+        summary = recursive_find(data, "Ementa")
+        sponsor = recursive_find(data, "Promovente")
+        if isinstance(sponsor, dict):
+            sponsor = sponsor.get("Nome") or sponsor.get("nome")
+        return {
+            "status": "ok" if summary else "missing_summary",
+            "ementa": str(summary).strip() if summary else None,
+            "promovente": str(sponsor).strip() if sponsor else None,
+            "source": f"{BASE}/ProjetoResumoJSON?{urllib.parse.urlencode({'ano': year, 'tipo': matter_type, 'numero': number})}",
+        }
+    except json.JSONDecodeError:
+        try:
+            root = ET.fromstring(payload)
+            summary = next((n.text or "" for n in root.iter()
+                            if local_name(n.tag).lower() == "ementa"), "").strip()
+            sponsor_node = next((n for n in root.iter()
+                                 if local_name(n.tag).lower() == "promovente"), None)
+            sponsor = child_text(sponsor_node, "Nome") if sponsor_node is not None else ""
+            return {
+                "status": "ok" if summary else "missing_summary",
+                "ementa": summary or None,
+                "promovente": sponsor or None,
+                "source": f"{BASE}/ProjetoResumoJSON?{urllib.parse.urlencode({'ano': year, 'tipo': matter_type, 'numero': number})}",
+            }
+        except ET.ParseError as exc:
+            return {"status": "parse_error", "error": str(exc)}
+
+
+def parse_matter_identity(title: str):
+    match = re.search(r"\b(PL|PLO|PDL|PR)\s*(\d+)\s*/\s*(\d{4})", title or "", re.I)
+    if not match:
+        return None
+    return match.group(1).upper(), match.group(2), match.group(3)
+
+
+def enrich_vote_candidates(candidates: list[dict]) -> dict:
+    """Anexa ementas oficiais, data do índice e links sem confundir validação técnica com editorial."""
+    cache = {}
+    for candidate in candidates:
+        identity = parse_matter_identity(candidate.get("title", ""))
+        candidate["matter_identity"] = None
+        candidate["ementa"] = None
+        candidate["promovente"] = None
+        candidate["matter_summary_status"] = "not_applicable"
+        if identity:
+            matter_type, number, year = identity
+            candidate["matter_identity"] = {
+                "type": matter_type, "number": number, "year": year,
+                "label": f"{matter_type} {number}/{year}",
+            }
+            key = (matter_type, number, year)
+            if key not in cache:
+                try:
+                    cache[key] = fetch_matter_summary(*key)
+                except Exception as exc:
+                    cache[key] = {"status": "fetch_error", "error": str(exc)}
+            details = cache[key]
+            candidate["ementa"] = details.get("ementa")
+            candidate["promovente"] = details.get("promovente")
+            candidate["matter_summary_status"] = details.get("status", "error")
+            candidate["matter_summary_source"] = details.get("source")
+            if details.get("error"):
+                candidate["matter_summary_error"] = details["error"]
+        title = (candidate.get("title") or "").casefold()
+        if any(term in title for term in ("prorrogação da sessão", "adiamento do pl", "adiamento da votação")):
+            candidate["editorial_classification"] = "procedural_exclude"
+        elif identity and candidate.get("ementa"):
+            candidate["editorial_classification"] = "substantive_review"
+        else:
+            candidate["editorial_classification"] = "pending_identity_or_summary"
+        candidate["message_preview"] = {
+            "heading": candidate.get("matter_identity", {}).get("label") or candidate.get("title"),
+            "ementa": candidate.get("ementa"),
+            "date": candidate.get("date"),
+            "result": candidate.get("result"),
+            "vote_type": candidate.get("vote_type"),
+            "summary": candidate.get("summary"),
+            "source_url": candidate.get("source_url"),
+        }
+    return {
+        "queried_matters": len(cache),
+        "summary_ok": sum(1 for x in cache.values() if x.get("status") == "ok"),
+        "summary_failed_or_missing": sum(1 for x in cache.values() if x.get("status") != "ok"),
+        "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva.",
+    }
+
+
 def main() -> int:
     today = datetime.now(TZ).date()
     cutoff = today - timedelta(days=2)
@@ -550,6 +663,10 @@ def main() -> int:
                     {
                         "app_id": r.get("app_id"),
                         "date": r.get("date"),
+                        "index_date": r.get("index_date"),
+                        "source_url": r.get("url"),
+                        "index_date": r.get("index_date"),
+                        "url": r.get("url"),
                         "title": r.get("title"),
                         "result": r.get("result"),
                         "vote_type": "nominal" if r in nominal else "symbolic",
@@ -604,6 +721,7 @@ def main() -> int:
             ) else "hold_for_validation",
         }
         candidates.append(candidate)
+    report["vote_enrichment_audit"] = enrich_vote_candidates(candidates)
     report["vote_alert_candidates"] = {
         "total": len(candidates),
         "eligible_for_review": sum(1 for x in candidates if x["alert_status"] == "eligible_for_review"),
