@@ -480,6 +480,53 @@ def parse_matter_identity(title: str):
     return match.group(1).upper(), match.group(2), match.group(3)
 
 
+def classify_editorial_priority(candidate: dict) -> dict:
+    """Atribui prioridade de acompanhamento previamente revisada; não autoriza envio."""
+    identity = candidate.get("matter_identity") or {}
+    key = (identity.get("type"), str(identity.get("number")), str(identity.get("year")))
+    priorities = {
+        ("PLO", "7", "2026"): {
+            "level": "high",
+            "reason": "Altera a Lei Orgânica quanto à denominação da Guarda Civil Metropolitana para Polícia Municipal.",
+        },
+        ("PL", "806", "2026"): {
+            "level": "high",
+            "reason": "Estabelece investigação de vida pregressa como etapa de concursos para carreiras municipais.",
+        },
+        ("PL", "886", "2026"): {
+            "level": "high",
+            "reason": "Altera alinhamentos viários da Operação Urbana Consorciada Água Espraiada; acompanhar tramitação, pois a aprovação registrada é apenas em primeira discussão.",
+        },
+        ("PL", "163", "2026"): {
+            "level": "medium_high",
+            "reason": "Regula comercialização e consumo de bebidas alcoólicas em estádios e arenas; aprovação registrada apenas em primeira discussão.",
+        },
+        ("PL", "948", "2025"): {
+            "level": "medium",
+            "reason": "Altera parâmetros para construção de jiraus no Código de Obras; aprovação registrada apenas em primeira discussão.",
+        },
+    }
+    item = priorities.get(key)
+    if not item:
+        return {
+            "level": "unreviewed",
+            "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+            "review_status": "pending_editorial_review",
+        }
+    stage = candidate.get("approval_stage")
+    if stage == "approved_in_first_discussion_not_final":
+        bucket = "monitor_until_second_discussion"
+    elif stage in {"approved_in_second_discussion", "approved_in_third_discussion"}:
+        bucket = "track_post_approval"
+    else:
+        bucket = "phase_unverified"
+    return {
+        **item,
+        "review_status": "preliminarily_reviewed",
+        "tracking_bucket": bucket,
+    }
+
+
 def enrich_vote_candidates(candidates: list[dict]) -> dict:
     """Anexa ementas oficiais, data do índice e links sem confundir validação técnica com editorial."""
     cache = {}
@@ -525,6 +572,7 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             "3ª": "approved_in_third_discussion",
         }.get(official_phase)
         candidate["approval_stage"] = phase_stage or "stage_unverified"
+        candidate["editorial_priority"] = classify_editorial_priority(candidate)
         candidate["message_preview"] = {
             "heading": matter_identity.get("label") or candidate.get("title"),
             "ementa": candidate.get("ementa"),
@@ -838,6 +886,17 @@ def main() -> int:
         "hold_for_validation": sum(1 for x in candidates if x["alert_status"] == "hold_for_validation"),
         "excluded_procedural": sum(1 for x in candidates if x["alert_status"] == "excluded_procedural"),
         "records": candidates,
+        "editorial_priority_summary": {
+            "high": sum(1 for x in candidates if x.get("alert_status") == "eligible_for_review" and x.get("editorial_priority", {}).get("level") == "high"),
+            "medium_high": sum(1 for x in candidates if x.get("alert_status") == "eligible_for_review" and x.get("editorial_priority", {}).get("level") == "medium_high"),
+            "medium": sum(1 for x in candidates if x.get("alert_status") == "eligible_for_review" and x.get("editorial_priority", {}).get("level") == "medium"),
+            "unreviewed": sum(1 for x in candidates if x.get("alert_status") == "eligible_for_review" and x.get("editorial_priority", {}).get("level") == "unreviewed"),
+            "tracking_buckets": {
+                bucket: sum(1 for x in candidates if x.get("alert_status") == "eligible_for_review" and x.get("editorial_priority", {}).get("tracking_bucket") == bucket)
+                for bucket in ("monitor_until_second_discussion", "track_post_approval", "phase_unverified")
+            },
+            "note": "Prioridade editorial preliminar baseada em revisão humana pontual; não é juízo definitivo de mérito nem autorização de envio.",
+        },
         "telegram_sent": False,
         "note": (
             "Somente votações nominais com placar consistente, matéria identificada, ementa "
