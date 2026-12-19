@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T02:18:03.084474+00:00",
+  "collected_at": "2026-12-19T02:27:36.631301+00:00",
   "sources": [
     {
       "source": "proposituras",
@@ -21,7 +21,25 @@
         "idNatureza",
         "dtPublicacao"
       ],
-      "elapsed_seconds": 56.1,
+      "xml_sample_records": [
+        {
+          "idDocumento": "1100007447",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP).",
+          "nroLegislativo": "16737",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007443",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 100.000,00 para reforma do Ginásio Tartarugao para prefeitura (45.741.659/0001-37) no Município de São José do Rio Pardo.",
+          "nroLegislativo": "16736",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        }
+      ],
+      "elapsed_seconds": 57.27,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -44,7 +62,25 @@
         "tipoAutor",
         "tipoAutoria"
       ],
-      "elapsed_seconds": 39.27,
+      "xml_sample_records": [
+        {
+          "idProcesso": "885051",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        },
+        {
+          "idProcesso": "1157668",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        }
+      ],
+      "elapsed_seconds": 28.4,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -66,7 +102,23 @@
         "idReuniao",
         "nrOrdem"
       ],
-      "elapsed_seconds": 4.99,
+      "xml_sample_records": [
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "501103",
+          "idReuniao": "6278",
+          "nrOrdem": "36"
+        },
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "503498",
+          "idReuniao": "6278",
+          "nrOrdem": "51"
+        }
+      ],
+      "elapsed_seconds": 5.64,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -89,7 +141,25 @@
         "deputado",
         "voto"
       ],
-      "elapsed_seconds": 10.81,
+      "xml_sample_records": [
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300246",
+          "deputado": "Rosmary Corrêa",
+          "voto": "Favorável ao parecer"
+        },
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300400",
+          "deputado": "Ana do Carmo",
+          "voto": "Favorável ao parecer"
+        }
+      ],
+      "elapsed_seconds": 13.57,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     },
     {
@@ -111,7 +181,23 @@
         "data",
         "nrOrdem"
       ],
-      "elapsed_seconds": 123.2,
+      "xml_sample_records": [
+        {
+          "idTramitacao": "9134703",
+          "idProcesso": "166",
+          "descricao": "Publicado no Diário Oficial",
+          "data": "1996-10-10T02:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "9134702",
+          "idProcesso": "166",
+          "descricao": "Pauta de 1ª Sessão",
+          "data": "1996-10-11T02:00:00.000+00:00",
+          "nrOrdem": "2"
+        }
+      ],
+      "elapsed_seconds": 172.12,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -136,7 +222,29 @@
         "nrConvocacao",
         "tipoConvocacao"
       ],
-      "elapsed_seconds": 1.96,
+      "xml_sample_records": [
+        {
+          "situacao": "Realizada",
+          "data": "2007-11-06T16:30:00.000+00:00",
+          "idComissao": "8517",
+          "idPauta": "",
+          "idReuniao": "7920",
+          "presidente": "Adriano Diogo",
+          "nrConvocacao": "9",
+          "tipoConvocacao": "O"
+        },
+        {
+          "situacao": "Realizada",
+          "data": "2008-03-13T17:30:00.000+00:00",
+          "idComissao": "8511",
+          "idPauta": "200110782478",
+          "idReuniao": "7922",
+          "presidente": "Edson Giriboni",
+          "nrConvocacao": "2",
+          "tipoConvocacao": "E"
+        }
+      ],
+      "elapsed_seconds": 1.99,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -167,7 +275,41 @@
         "nmArquivo",
         "caminho"
       ],
-      "elapsed_seconds": 27.97,
+      "xml_sample_records": [
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239918",
+          "nmArquivo": "3228858_17_1042_1997_3228858.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        },
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239919",
+          "nmArquivo": "3228866_17_1042_1997_3228866.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        }
+      ],
+      "elapsed_seconds": 31.77,
       "snapshot": "data/raw/pareceres/latest.xml"
     }
   ],
