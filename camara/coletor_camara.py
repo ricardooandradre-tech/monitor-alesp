@@ -104,25 +104,70 @@ def audit_deliberations(payload: bytes) -> dict:
     }
 
 
+def classify_event(matter: dict, description: str) -> str:
+    """Classifica pelo motivo explícito do evento, sem inferir votação nominal."""
+    normalized = re.sub(r"\s+", " ", description).strip().casefold()
+    summary = str(matter.get("Ementa", "")).casefold()
+    kind = str(matter.get("Sigla", "")).upper()
+
+    if "recurso contra deliberação das comissões" in normalized:
+        return "recurso"
+    if "com pareceres publicados" in normalized:
+        return "parecer_publicado"
+    if "projeto aprovado em plenário" in normalized:
+        if kind == "PDL" and re.search(
+            r"medalha anchieta|salva de prata|diploma de gratidão|concede a honraria|outorga da medalha",
+            summary,
+        ):
+            return "homenagem_aprovada"
+        return "votacao_plenaria_aprovacao"
+    if "deliberação pelas comissões" in normalized:
+        return "deliberacao_comissao"
+    return "outro"
+
+
 def audit_events(payload: bytes) -> dict:
     data = json.loads(payload.decode("utf-8-sig"))
     matters = data if isinstance(data, list) else []
-    pattern = re.compile(r"parecer|vota[cç][aã]o|votad[oa]|aprovad[oa]|rejeitad[oa]|delibera[cç][aã]o|discuss[aã]o|discutid[oa]", re.IGNORECASE)
-    matches = []
+    categories = {
+        "votacao_plenaria_aprovacao": [],
+        "homenagem_aprovada": [],
+        "parecer_publicado": [],
+        "deliberacao_comissao": [],
+        "recurso": [],
+        "outro": [],
+    }
     for matter in matters:
         for event in matter.get("Eventos") or []:
             description = str(event.get("Descricao", "")).strip()
-            if pattern.search(description):
-                matches.append({
-                    "type": str(matter.get("Sigla", "")),
-                    "number": str(matter.get("Numero", "")),
-                    "year": str(matter.get("Ano", "")),
-                    "summary": str(matter.get("Ementa", ""))[:500],
-                    "date": str(event.get("Data", "")),
-                    "description": description,
-                })
-    return {"matters": len(matters), "matching_events": len(matches), "candidates": matches}
+            category = classify_event(matter, description)
+            if category == "outro":
+                continue
+            record = {
+                "type": str(matter.get("Sigla", "")),
+                "number": str(matter.get("Numero", "")),
+                "year": str(matter.get("Ano", "")),
+                "summary": str(matter.get("Ementa", ""))[:500],
+                "date": str(event.get("Data", "")),
+                "description": description,
+                "category": category,
+            }
+            categories[category].append(record)
 
+    counts = {name: len(records) for name, records in categories.items()}
+    return {
+        "matters": len(matters),
+        "classified_events": sum(counts.values()),
+        "counts": counts,
+        "categories": categories,
+        "classification_notes": {
+            "votacao_plenaria_aprovacao": "O motivo registra aprovação em plenário; não informa, por si só, votação nominal ou placar.",
+            "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
+            "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
+            "deliberacao_comissao": "Motivo registra deliberação pelas comissões; não presumir votação nominal ou resultado específico.",
+            "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação.",
+        },
+    }
 
 def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
