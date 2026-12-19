@@ -5,67 +5,87 @@
       "matter": "PLO 7/2026",
       "priority": "high",
       "priority_reason": "Altera a Lei Orgânica quanto à denominação da Guarda Civil Metropolitana para Polícia Municipal.",
-      "last_seen_at": "2026-12-19T14:49:24.285572-03:00",
+      "last_seen_at": "2026-12-19T14:53:34.155079-03:00",
       "last_vote_date": "16/12/2026",
       "last_app_id": "Nominal-16_12_2026-Extraordinária-104-3352",
       "last_result": "Aprovado",
       "last_stage": "approved_in_second_discussion",
       "stage_rank": 2,
       "tracking_status": "second_discussion_approved",
-      "second_discussion_date": "16/12/2026"
+      "second_discussion_date": "16/12/2026",
+      "last_observed_vote_date": "16/12/2026",
+      "last_observed_app_id": "Nominal-16_12_2026-Extraordinária-104-3352",
+      "last_observed_result": "Aprovado",
+      "last_observed_stage": "approved_in_second_discussion"
     },
     "PL 886/2026": {
       "matter": "PL 886/2026",
       "priority": "high",
       "priority_reason": "Altera alinhamentos viários da Operação Urbana Consorciada Água Espraiada; acompanhar tramitação, pois a aprovação registrada é apenas em primeira discussão.",
-      "last_seen_at": "2026-12-19T14:49:24.285572-03:00",
+      "last_seen_at": "2026-12-19T14:53:34.155079-03:00",
       "last_vote_date": "16/12/2026",
       "last_app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
       "last_result": "Aprovado",
       "last_stage": "approved_in_first_discussion_not_final",
       "stage_rank": 1,
       "tracking_status": "awaiting_second_discussion",
-      "first_discussion_date": "16/12/2026"
+      "first_discussion_date": "16/12/2026",
+      "last_observed_vote_date": "16/12/2026",
+      "last_observed_app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
+      "last_observed_result": "Aprovado",
+      "last_observed_stage": "approved_in_first_discussion_not_final"
     },
     "PL 806/2026": {
       "matter": "PL 806/2026",
       "priority": "high",
       "priority_reason": "Estabelece investigação de vida pregressa como etapa de concursos para carreiras municipais.",
-      "last_seen_at": "2026-12-19T14:49:24.285572-03:00",
+      "last_seen_at": "2026-12-19T14:53:34.155079-03:00",
       "last_vote_date": "16/12/2026",
       "last_app_id": "Nominal-16_12_2026-Extraordinária-104-3357",
       "last_result": "Aprovado",
       "last_stage": "approved_in_second_discussion",
       "stage_rank": 2,
       "tracking_status": "second_discussion_approved",
-      "second_discussion_date": "16/12/2026"
+      "second_discussion_date": "16/12/2026",
+      "last_observed_vote_date": "16/12/2026",
+      "last_observed_app_id": "Nominal-16_12_2026-Extraordinária-104-3357",
+      "last_observed_result": "Aprovado",
+      "last_observed_stage": "approved_in_second_discussion"
     },
     "PL 163/2026": {
       "matter": "PL 163/2026",
       "priority": "medium_high",
       "priority_reason": "Regula comercialização e consumo de bebidas alcoólicas em estádios e arenas; aprovação registrada apenas em primeira discussão.",
-      "last_seen_at": "2026-12-19T14:49:24.285572-03:00",
+      "last_seen_at": "2026-12-19T14:53:34.155079-03:00",
       "last_vote_date": "16/12/2026",
       "last_app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
       "last_result": "Aprovado",
       "last_stage": "approved_in_first_discussion_not_final",
       "stage_rank": 1,
       "tracking_status": "awaiting_second_discussion",
-      "first_discussion_date": "16/12/2026"
+      "first_discussion_date": "16/12/2026",
+      "last_observed_vote_date": "16/12/2026",
+      "last_observed_app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
+      "last_observed_result": "Aprovado",
+      "last_observed_stage": "approved_in_first_discussion_not_final"
     },
     "PL 948/2025": {
       "matter": "PL 948/2025",
       "priority": "medium",
       "priority_reason": "Altera parâmetros para construção de jiraus no Código de Obras; aprovação registrada apenas em primeira discussão.",
-      "last_seen_at": "2026-12-19T14:49:24.285572-03:00",
+      "last_seen_at": "2026-12-19T14:53:34.155079-03:00",
       "last_vote_date": "16/12/2026",
       "last_app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
       "last_result": "Aprovado",
       "last_stage": "approved_in_first_discussion_not_final",
       "stage_rank": 1,
       "tracking_status": "awaiting_second_discussion",
-      "first_discussion_date": "16/12/2026"
+      "first_discussion_date": "16/12/2026",
+      "last_observed_vote_date": "16/12/2026",
+      "last_observed_app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
+      "last_observed_result": "Aprovado",
+      "last_observed_stage": "approved_in_first_discussion_not_final"
     }
   },
-  "updated_at": "2026-12-19T14:49:24.285572-03:00"
+  "updated_at": "2026-12-19T14:53:34.155079-03:00"
 }
