@@ -48,12 +48,14 @@ def parse_event_date(value: str):
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(ZoneInfo("America/Sao_Paulo")).date()
-    except ValueError:
+    except (ValueError, OverflowError, OSError):
+        # Alguns registros históricos podem conter datas fora do intervalo
+        # suportado pelo datetime/timezone; ignorá-los não deve derrubar a fonte.
         pass
     for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
         try:
             return datetime.strptime(value[:10], fmt).date()
-        except ValueError:
+        except (ValueError, OverflowError, OSError):
             continue
     return None
 
