@@ -178,6 +178,31 @@ def collect_session_records(value):
     return []
 
 
+def fetch_pdf_probe(url: str, index: int) -> dict:
+    """Baixa amostra de documento oficial de votação para inspeção posterior."""
+    request = urllib.request.Request(url, headers={
+        **HEADERS, "Accept": "application/pdf,application/octet-stream,*/*",
+        "Referer": BASE + "/sessao-plenaria/?tab=votacoes",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            body = response.read()
+            content_type = response.headers.get("Content-Type", "")
+            status = response.status
+            final_url = response.geturl()
+        is_pdf = body.startswith(b"%PDF-")
+        relative = "data/reports/plenario_pdfs/voting_document_%02d.pdf" % index
+        if is_pdf:
+            path = Path(relative)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)
+        return {"url": url, "final_url": final_url, "http_status": status,
+                "content_type": content_type, "bytes": len(body),
+                "pdf_signature_valid": is_pdf, "artifact_path": relative if is_pdf else None}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"url": url, "status": "error", "error": str(exc)}
+
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
@@ -188,11 +213,12 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         host + "/sessoes-plenarias/consulta?page=0&size=10"
     )
     result = {"session_search": listing, "session_details": [],
-              "session_votes": [], "vote_details": []}
+              "session_votes": [], "vote_details": [], "voting_documents": []}
     records = collect_session_records(listing.get("payload"))
     result["record_count_in_sample"] = len(records)
     result["sample_record_keys"] = sorted(records[0].keys()) if records else []
-    for record in records[:5]:
+    pdf_index = 0
+    for record in records[:10]:
         session_id = next((record.get(key) for key in
                            ("id", "idSessao", "idSessaoPlenaria")
                            if record.get(key) is not None), None)
@@ -204,7 +230,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         votes = fetch_json_probe(host + f"/sessoes-plenarias/{session_id}/votacoes")
         result["session_votes"].append(votes)
         vote_records = collect_session_records(votes.get("payload"))
-        for vote in vote_records[:5]:
+        for vote in vote_records[:10]:
             vote_id = next((vote.get(key) for key in
                             ("id", "idVotacao", "idVotacaoPlenaria")
                             if vote.get(key) is not None), None)
@@ -212,6 +238,10 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
                 result["vote_details"].append(
                     fetch_json_probe(host + f"/votacao/{vote_id}")
                 )
+            document_url = vote.get("urlArquivoPrincipal")
+            if document_url and pdf_index < 10:
+                pdf_index += 1
+                result["voting_documents"].append(fetch_pdf_probe(document_url, pdf_index))
     return result
 
 def inspect() -> dict:
