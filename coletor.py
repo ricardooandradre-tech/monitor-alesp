@@ -6,6 +6,7 @@ são preservados em data/raw e os resultados da execução em data/reports.
 """
 from __future__ import annotations
 import hashlib
+import io
 import json
 import os
 import sys
@@ -35,6 +36,30 @@ SOURCES = {
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
+def inspect_xml(payload: bytes) -> dict:
+    """Inspeciona a estrutura sem manter a árvore XML inteira em memória."""
+    depth = 0
+    root_tag = None
+    record_tag = None
+    record_count = 0
+    sample_fields = []
+    for event, elem in ET.iterparse(io.BytesIO(payload), events=("start", "end")):
+        if event == "start":
+            depth += 1
+            if depth == 1:
+                root_tag = elem.tag
+            elif depth == 2 and record_tag is None:
+                record_tag = elem.tag
+            continue
+        if depth == 2:
+            record_count += 1
+            if not sample_fields:
+                sample_fields = [child.tag for child in list(elem)]
+            elem.clear()
+        depth -= 1
+    return {"xml_root": root_tag, "xml_record_tag": record_tag,
+            "xml_record_count": record_count, "xml_sample_fields": sample_fields}
+
 def fetch(name: str, url: str) -> dict:
     started = time.monotonic()
     request = urllib.request.Request(url, headers=HEADERS)
@@ -47,7 +72,7 @@ def fetch(name: str, url: str) -> dict:
     if not payload:
         raise RuntimeError("Resposta vazia")
     # Os recursos publicados como XML devem ser XML bem-formado.
-    root = ET.fromstring(payload)
+    schema = inspect_xml(payload)
     digest = hashlib.sha256(payload).hexdigest()
     folder = RAW / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -66,7 +91,7 @@ def fetch(name: str, url: str) -> dict:
         "source": name, "url": url, "status": "ok",
         "http_status": status, "content_type": content_type,
         "bytes": len(payload), "sha256": digest, "changed": changed,
-        "xml_root": root.tag, "elapsed_seconds": round(time.monotonic()-started, 2),
+        **schema, "elapsed_seconds": round(time.monotonic()-started, 2),
         "snapshot": str(target.relative_to(ROOT)),
     }
 
@@ -107,7 +132,7 @@ def main() -> int:
     for name, url in SOURCES.items():
         try:
             item = fetch(name, url)
-            print(f"[OK] {name}: {item['bytes']} bytes; changed={item['changed']}")
+            print(f"[OK] {name}: {item['bytes']} bytes; changed={item['changed']}; records={item['xml_record_count']}")
         except Exception as exc:
             item = {"source": name, "url": url, "status": "error",
                     "error": f"{type(exc).__name__}: {exc}"}
