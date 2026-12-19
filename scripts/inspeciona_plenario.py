@@ -368,6 +368,7 @@ def build_normalized_voting_records(session_details: list[dict],
                 "session_end": detail.get("dtFim"),
                 "session_status": session_status.get("nome") if isinstance(session_status, dict) else session_status,
                 "legislature": (detail.get("legislatura") or {}).get("nuLegislatura"),
+                "session_summary": detail.get("ementa"),
             }
     normalized = []
     for document in voting_documents:
@@ -376,7 +377,7 @@ def build_normalized_voting_records(session_details: list[dict],
         description = document.get("vote_description") or parsed.get("title")
         category = (
             "procedural_request"
-            if re.search(r"\bREQ\.?\b|REQUERIMENTO|MÉTODO DE VOTAÇÃO", description or "", re.I)
+            if re.match(r"^\s*(?:REQ\.?\s+|REQUERIMENTO\b)", description or "", re.I)
             else "substantive_or_amendment_vote"
         )
         normalized.append({
