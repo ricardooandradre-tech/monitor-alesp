@@ -1,0 +1,4193 @@
+{
+  "collected_at": "2026-12-19T20:32:00.451707+00:00",
+  "target_date": null,
+  "sources": [
+    {
+      "source": "proposituras",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 144345169,
+      "sha256": "88d6d714461d2cae6376bbda12f79ab3cb8730f8ac9720b3729ee24733139fc9",
+      "changed": true,
+      "xml_root": "proposituras",
+      "xml_record_tag": "propositura",
+      "xml_record_count": 444565,
+      "xml_sample_fields": [
+        "idDocumento",
+        "ementa",
+        "nroLegislativo",
+        "anoLegislativo",
+        "idNatureza",
+        "dtPublicacao"
+      ],
+      "xml_sample_records": [
+        {
+          "idDocumento": "1100007447",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP).",
+          "nroLegislativo": "16737",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007443",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 100.000,00 para reforma do Ginásio Tartarugao para prefeitura (45.741.659/0001-37) no Município de São José do Rio Pardo.",
+          "nroLegislativo": "16736",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 194,
+      "recent_event_samples": [
+        {
+          "idDocumento": "1100007447",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP).",
+          "nroLegislativo": "16737",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007443",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 100.000,00 para reforma do Ginásio Tartarugao para prefeitura (45.741.659/0001-37) no Município de São José do Rio Pardo.",
+          "nroLegislativo": "16736",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007440",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 100.000,00 para reforma do Centro Poliesportivo Ivor Barion para prefeitura (46.248.837/0001-55) no Município de Vargem Grande do Sul.",
+          "nroLegislativo": "16735",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007421",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo recursos financeiros à Caixa Beneficente da Polícia Militar do Estado - CBPM.",
+          "nroLegislativo": "16734",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007420",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos para custeio dos serviços de saúde junto à Prefeitura Municipal, no município de Flora Rica.",
+          "nroLegislativo": "16733",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007419",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos para investimento em infraestrutura turística, com a implantação de rampa de embarcação no Rio do Peixe, junto à Prefeitura Municipal, no município de Flora Rica.",
+          "nroLegislativo": "16732",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007418",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio para Saúde para IRMANDADE DA SANTA CASA DE MISERICÓRDIA DE SANTOS (58.198.524/0001-19) no valor de R$ 2.500.000,00 no Município de Santos.",
+          "nroLegislativo": "16731",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007417",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a aquisição e instalação de ar condicionado na Escola Estadual Professor Jamil Khauan - São José do Rio Preto.",
+          "nroLegislativo": "16730",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007416",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, para a aquisição de um trator agrícola destinado à Associação dos Produtores Rurais Nova Geração da Gleba XV de Novembro, localizada no Município de Rosana/SP.",
+          "nroLegislativo": "16729",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007415",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine à Secretaria competente e ao Departamento de Estradas de Rodagem do Estado de São Paulo - DER/SP a realização de vistoria técnica e a adoção das medidas necessárias para corrigir o elevado desnível entre a pista de rolamento e o acostamento da rodovia que liga o Município de Rosana ao Distrito de Primavera, objetivando a recomposição do acostamento, o nivelamento da pista ou outra solução técnica adequada, com prioridade, de modo a reforçar a segurança e a trafegabilidade do trecho.",
+          "nroLegislativo": "16728",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007414",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 600.000,00 (seiscentos mil reais), objetivando a aquisição de um ônibus escolar novo para a rede pública municipal de ensino.",
+          "nroLegislativo": "16727",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007413",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 1.000.000,00 (um milhão de reais), objetivando a execução de obras de recapeamento asfáltico em diversas vias públicas do município.",
+          "nroLegislativo": "16726",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007412",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 300.000,00 (trezentos mil reais), objetivando a aquisição de 05 (cinco) distribuidores de calcário e compostagem orgânica, sendo 04 (quatro) para atendimento da Prefeitura Municipal de Rosana/SP e 01 (um) para a Associação dos Produtores Rurais Nova Geração, CNPJ nº 60.763.128/0001-39.",
+          "nroLegislativo": "16725",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007411",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 1.000.000,00 (um milhão de reais), objetivando a execução e a conclusão das obras de infraestrutura necessárias ao andamento do Programa Habitacional Pró-Moradia II.",
+          "nroLegislativo": "16724",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007410",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 300.000,00 (trezentos mil reais), para investimentos em infraestrutura municipal.",
+          "nroLegislativo": "16723",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007409",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 50.000,00 (cinquenta mil reais), objetivando a aquisição de 02 (duas) motocicletas destinadas às Agentes Comunitárias de Saúde vinculadas ao ESF 3, localizado na Gleba XV de Novembro.",
+          "nroLegislativo": "16722",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007408",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine a realização de estudos e tratativas junto à Secretaria competente, para viabilizar a destinação de recursos financeiros ao Município de Rosana/SP, através de emenda parlamentar, no valor de R$ 250.000,00 (duzentos e cinquenta mil reais), objetivando a implantação completa do sistema de iluminação do campo de futebol localizado no Setor III, na Gleba XV de Novembro.",
+          "nroLegislativo": "16721",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007407",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes que sejam realizados os estudos e adotadas todas as providências necessárias para a liberação de recursos financeiros destinados à construção da cobertura da quadra poliesportiva da Escola Municipal Ernesto Martins, localizada no bairro Retiro São João, no município de Sorocaba.",
+          "nroLegislativo": "16720",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007406",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para realização de castração de animais no valor de R$ 150.000,00 no Município de Chavantes.",
+          "nroLegislativo": "16719",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007405",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Obras para Centro de Formação Profissional Camp (48.707.319/0001-88) no valor de R$ 1.000.000,00 no Município de Guarujá.",
+          "nroLegislativo": "16718",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007404",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Prestação de Serviços para Prefeitura no valor de R$ 3.000.000,00 no Município de São Vicente.",
+          "nroLegislativo": "16717",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007403",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Aquisição de Veículo para a Secretaria de Desenvolvimento Social para Prefeitura no valor de R$ 300.000,000 no Município de Andradina.",
+          "nroLegislativo": "16716",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007402",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 1.000.000,00 no Município de Itapecerica da Serra.",
+          "nroLegislativo": "16715",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007401",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 750.000,00 no Município de José Bonifácio.",
+          "nroLegislativo": "16714",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007400",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 300.000,00 no Município de Ouroeste.",
+          "nroLegislativo": "16713",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007399",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 450.000,00 no Município de Onda Verde.",
+          "nroLegislativo": "16712",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007398",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 400.000,00 no Município de Orindiúva.",
+          "nroLegislativo": "16711",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007397",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 800.000,00 no Município de General Salgado.",
+          "nroLegislativo": "16710",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007396",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 450.000,00 no Município de Populina.",
+          "nroLegislativo": "16709",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007395",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para aquisição de dispositivos de imobilização remota de menor potencial ofensivo (BolaWrap), insumos operacionais e kits de treinamento no valor de R$ 1.500.000,00.",
+          "nroLegislativo": "16708",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007394",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços para Prefeitura no valor de R$ 950.000,00 no Município de Palestina.",
+          "nroLegislativo": "16707",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007393",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Material de Consumo de Saúde para Prefeitura no valor de R$ 400.000,00 no Município de Riolândia.",
+          "nroLegislativo": "16706",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007392",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio - Prestação de Serviços de Saúde para Prefeitura Municipal no valor de R$ 500.000,00 no Município de Riolândia.",
+          "nroLegislativo": "16705",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007449",
+          "ementa": "Requer que seja oficiado a Secretaria de Ciência, Tecnologia e Inovação para que preste informações sobre as condições estruturais do Centro Cirúrgico do Hospital Universitário da Universidade de São Paulo (HU-USP).",
+          "nroLegislativo": "463",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007439",
+          "ementa": "Requer ao Sr. Secretário da Saúde informações sobre a situação epidemiológica da mpox no Estado de São Paulo.",
+          "nroLegislativo": "462",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007430",
+          "ementa": "Requer ao Sr. Secretário da Saúde informações sobre as medidas de prevenção, vacinação, vigilância epidemiológica e controle da Mpox no território paulista, diante do expressivo aumento de casos da doença.",
+          "nroLegislativo": "461",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007429",
+          "ementa": "Requer ao Sr. Secretário da Educação informações sobre os módulos de gestão e de apoio escolar das Escolas Estaduais Indígenas (EEIs), especialmente em decorrência da edição da Resolução SEDUC nº 115, de 1º de dezembro de 2026, bem como do indeferimento do pedido de adesão da Escola Estadual Indígena Djekupé Amba Arandy ao Programa Ensino Integral (PEI) para o ano letivo de 2027.",
+          "nroLegislativo": "460",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007452",
+          "ementa": "retirada da Indicação de nº 16685 que trata da reforma do Ginásio Poliesportivo Ivor Barion no município de Vargem Grande do Sul.",
+          "nroLegislativo": "3969",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007450",
+          "ementa": "Requer a retirada da Indicação nº 16684/2026.",
+          "nroLegislativo": "3967",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007446",
+          "ementa": "Propõe voto de Louvor a Matheus Cardim dos Santos, pelas conquistas no esporte em 2026.",
+          "nroLegislativo": "3965",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007445",
+          "ementa": "Propõe voto de Louvor a Raphael Lambertini, pelas conquistas no BMX Racing, na Categoria PcD.",
+          "nroLegislativo": "3964",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007444",
+          "ementa": "Requer a retirada do Projeto de Lei nº 784/2024 - Declara de utilidade pública a Associação dos Engenheiros e Arquitetos de Penápolis - AEA, com sede em Penápolis, de sua autoria.",
+          "nroLegislativo": "3963",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007442",
+          "ementa": "Requer coautoria do Projeto de Lei nº 160/2026, de autoria do Deputado Dr. Eduardo Nóbrega, que denomina \"Dr. Emanuel Pires Barbosa\" a delegacia de Polícia Civil, em Elisiário.",
+          "nroLegislativo": "3962",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007441",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Itaju.",
+          "nroLegislativo": "3961",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007438",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Santa Cruz do Rio Pardo.",
+          "nroLegislativo": "3960",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007437",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Sabino.",
+          "nroLegislativo": "3959",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007436",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Vera Cruz.",
+          "nroLegislativo": "3958",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007435",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de São Paulo.",
+          "nroLegislativo": "3957",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007434",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Estrela d’Oeste.",
+          "nroLegislativo": "3956",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007433",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Dirce Reis.",
+          "nroLegislativo": "3955",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007432",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Cardoso.",
+          "nroLegislativo": "3954",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007431",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Barbosa.",
+          "nroLegislativo": "3953",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007428",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Braúna.",
+          "nroLegislativo": "3952",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007427",
+          "ementa": "Propõe voto de Congratulações ao senhor Gleyson Viri por sua trajetória profissional e contribuições ao setor de gestão de frotas, logística e transporte.",
+          "nroLegislativo": "3951",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007425",
+          "ementa": "Propõe voto de Congratulações ao Embaixador Aldemo Garcia Junior por sua trajetória diplomática e serviços prestados ao Brasil.",
+          "nroLegislativo": "3950",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007424",
+          "ementa": "Propõe voto de Congratulações à Delegada de Polícia Micheli Santana por sua trajetória profissional e serviços à segurança pública.",
+          "nroLegislativo": "3949",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007423",
+          "ementa": "Solicito as providências necessárias para efetivar minha coautoria ao PL 887/2025 que \"Classifica o município de Aparecida como Estância Turístico-Religiosa vitalícia\". Desse modo, conforme previsto em regimento, seguem anexas as concordâncias dos demais coautores.",
+          "nroLegislativo": "3948",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007422",
+          "ementa": "Requer a retirada do PR nº 01/2024.",
+          "nroLegislativo": "3947",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007454",
+          "ementa": "Propositura não processada por não atender aos pré-requisitos para sua apresentação.",
+          "nroLegislativo": "16739",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007453",
+          "ementa": "Propositura não processada por não atender aos pré-requisitos para sua apresentação.",
+          "nroLegislativo": "16738",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007451",
+          "ementa": "Requer juntada de documento em cumprimento a cota do relator no PL 888/2024, que denomina \"Pedro Paulo de Souza Campos\" o trevo localizado na Rodovia Bento Antônio de Moraes (SP 101) com a Rodovia João José Rodrigues (SP 113), em Rafard.",
+          "nroLegislativo": "3968",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007448",
+          "ementa": "Requer a juntada ao PL nº 82/2025.",
+          "nroLegislativo": "3966",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007390",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 300.000,00 para obras de implantação e requalificação de calçadas no bairro da Aparecida, no Município de Santos para Prefeitura de Santos (58.200.015/0001-83).",
+          "nroLegislativo": "16704",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007389",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Infraestrutura urbana no bairro Santa Cruz dos Navegantes para Prefeitura do Guarujá (39.353.513/0001-11) no valor de R$ 550.000,00 no Município de Guarujá.",
+          "nroLegislativo": "16703",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007388",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Obras e serviços de infraestrutura urbana no bairro Santa Cruz dos Navegantes para Guarujá (39.353.513/0001-11) no valor de R$ 500.000,00 no Município de Guarujá.",
+          "nroLegislativo": "16702",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007387",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Infraestrutura para Prefeitura Santos (58.200.015/0001-83) no valor de R$ 500.000,00 no Município de Santos.",
+          "nroLegislativo": "16701",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007386",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio para Prefeitura de Taboão da Serra (46.523.122/0001-63) no valor de R$ 1.000.000,00 no Município de Taboão da Serra.",
+          "nroLegislativo": "16700",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007385",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 400.000,00 para aquisição de viatura operacional destinada ao Posto de Bombeiros do Município de São Vicente.",
+          "nroLegislativo": "16699",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007384",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Reforma de espaço destinado à assistência social para Prefeitura de Santos (58.200.015/0001-83) no valor de R$ R$ 200.000,00 no Município de Santos.",
+          "nroLegislativo": "16698",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007383",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 700.000,00 para reforma da Escola Municipal 28 de Fevereiro, localizada no bairro Saboó, no Município de Santos para Prefeitura de Santos (58.200.015/0001-83).",
+          "nroLegislativo": "16697",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007382",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Ações na área de assistência social para Prefeitura do Registro (45.685.872/0001-79) no valor de R$ R$ 300.000,00 no Município de Registro.",
+          "nroLegislativo": "16696",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007380",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a AMA/UBS Geraldo da Silva Ferreira no Município de São Paulo.",
+          "nroLegislativo": "16695",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007379",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a UBS Vila Campestre no Município de São Paulo.",
+          "nroLegislativo": "16694",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007378",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da Unidade Básica de Saúde (UBS) Jardim Loures do Município de São Paulo.",
+          "nroLegislativo": "16693",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007377",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da UBS Cupecê Dr. Waldomiro Pregnolatto no Município de São Paulo.",
+          "nroLegislativo": "16692",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007376",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para custeio saúde da UBS Guarani Vargas Arnaldo Faria de Sá do Município de São Paulo.",
+          "nroLegislativo": "16691",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007367",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para a aquisição de materiais esportivos no Município de Rio Grande da Serra.",
+          "nroLegislativo": "16690",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007365",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes visando a execução de obras de drenagem e manejo de águas pluviais na cidade de Porto Ferreira.",
+          "nroLegislativo": "16689",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007364",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a realização de estudos e a adoção das providências necessárias para viabilizar o repasse de recursos financeiros destinados à execução de obras de recapeamento asfáltico, no Município de Pirapozinho.",
+          "nroLegislativo": "16688",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007363",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a realização de estudos e a adoção das providências necessárias para viabilizar o repasse de recursos financeiros destinados à reforma e à adequação do Pronto Atendimento em Saúde, no Município de Guaimbê.",
+          "nroLegislativo": "16687",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007362",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine, junto ao Fundo Social de São Paulo, a adoção das medidas necessárias visando à destinação de recursos financeiros e ao fornecimento de eletrodomésticos da linha branca, móveis e demais equipamentos de uso doméstico aos municípios paulistas atingidos pelas fortes chuvas, para atendimento às famílias que sofreram perdas materiais.",
+          "nroLegislativo": "16686",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007361",
+          "ementa": "Indica ao Poder Executivo da União a liberação de recursos financeiros para liberação de recursos no valor de R$ 100.000,00 para reforma da quadra do Ginásio Poliesportivo Barion,  na cidade de  Vargem Grande do Sul para prefeitura (46.248.837/0001-55) no valor de R$ R$ 100.000,00 no Município de Vargem Grande do Sul.",
+          "nroLegislativo": "16685",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007359",
+          "ementa": "Indica ao Poder Executivo da União a liberação de recursos financeiros para liberação de recursos no valor de R$ 100.000,00 para reforma do Ginásio Tartarugão, na cidade de São José do Rio Pardo. para prefeitura (45.741.659/0001-37) no valor de R$ R$ 100.000,00 no Município de São José do Rio Pardo.",
+          "nroLegislativo": "16684",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007358",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos, na modalidade de investimentos, para aquisição de veículo destinado ao transporte de crianças com Transtorno do Espectro Autista (TEA), junto à Prefeitura Municipal de Nhandeara, no município de Nhandeara.",
+          "nroLegislativo": "16683",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007357",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para recursos no valor de R$ 200.000,00 (duzentos mil reais) para reforma do Ginasio de Esportes, no municipio de Tapiratiba. para prefeitura (46.425.229/0001-79) no valor de R$ R4 100.000,00 no Município de Tapiratiba.",
+          "nroLegislativo": "16682",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007356",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos orçamentários para recuperação e melhorias em conjunto habitacional no município de Mirassol.",
+          "nroLegislativo": "16681",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007355",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Sociedade Beneficente Hospitalar Santa Rita, do município de Sales Oliveira.",
+          "nroLegislativo": "16680",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007354",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos orçamentários para aquisição de quimonos e tatames destinados ao atendimento de alunos de projeto social de jiu-jitsu no município de Avaré.",
+          "nroLegislativo": "16679",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007351",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Santa Casa de Bragança Paulista, no município de Bragança Paulista.",
+          "nroLegislativo": "16678",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007350",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos orçamentários para custeio na área da saúde do município de Vera Cruz, especialmente voltados ao atendimento de crianças diagnosticadas com Transtorno do Espectro Autista (TEA).",
+          "nroLegislativo": "16677",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007349",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio das despesas operacionais e regularização de compromissos financeiros da Casa Acolhedora Irmã Antônia, no município de Jaguariúna.",
+          "nroLegislativo": "16676",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007347",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio e aquisição de equipamentos médico-hospitalares para o Grupo Santa Casa de Franca.",
+          "nroLegislativo": "16675",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007346",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Casa de Saúde Santa Marcelina, no município de São Paulo.",
+          "nroLegislativo": "16674",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007345",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para aquisição de dois veículos destinados à frota municipal de Neves Paulista.",
+          "nroLegislativo": "16673",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007344",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Santa Casa de Misericórdia de José Bonifácio.",
+          "nroLegislativo": "16672",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007343",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a disponibilização de um veículo automotor ao Departamento de Dados e Estudos Estatísticos do município de Jaguariúna.",
+          "nroLegislativo": "16671",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007342",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para aquisição de equipamentos para a Santa Casa de Misericórdia de Fartura.",
+          "nroLegislativo": "16670",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007341",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde do município de Fartura.",
+          "nroLegislativo": "16669",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007340",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde do Instituto HORA, no município de São José do Rio Preto.",
+          "nroLegislativo": "16668",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007339",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para melhorias na iluminação de espaços esportivos do município de Serrana.",
+          "nroLegislativo": "16667",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007338",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio e aquisição de equipamentos médico-hospitalares para a Santa Casa de Misericórdia de São Bernardo do Campo.",
+          "nroLegislativo": "16666",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007337",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio dos atendimentos médicos da rede municipal de saúde de Sorocaba.",
+          "nroLegislativo": "16665",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007335",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para melhorias nas praças dos bairros Quilombo e São Vicente, no município de Iacanga.",
+          "nroLegislativo": "16664",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007334",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para aquisição de veículo tipo van para a área da Saúde do município de Lins.",
+          "nroLegislativo": "16663",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007333",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para estruturação do serviço de avaliação auditiva da APAE de Tatuí.",
+          "nroLegislativo": "16662",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007332",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação do antigo prédio do 3º Distrito Policial à Sociedade Amigos Trinta e Um de Março (SATUMAR), visando à realização de atividades comunitárias no Município de São José dos Campos.",
+          "nroLegislativo": "16661",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007331",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos orçamentários para custeio na área da saúde da Santa Casa de Piracicaba.",
+          "nroLegislativo": "16660",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007330",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para recapeamento asfáltico no município de Lindóia.",
+          "nroLegislativo": "16659",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007329",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para revitalização dos píeres do Rio Bonito, no município de Botucatu.",
+          "nroLegislativo": "16658",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007328",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para a construção de abrigos em pontos de parada de ônibus no município de Lindóia.",
+          "nroLegislativo": "16657",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007327",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos orçamentários para melhorias estruturais na APAE de Santo André.",
+          "nroLegislativo": "16656",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007326",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Compra de equipamentos para a disciplina de urologia. para Hospital São Paulo (61.699.567/0001.92) no valor de R$ R$ 400.000,00 no Município de São Paulo.",
+          "nroLegislativo": "16655",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007325",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para a Associação Cultural Esportiva Raízes (ACER), de Olímpia.",
+          "nroLegislativo": "16654",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007324",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para aquisição de veículo destinado ao Instituto Cesalpina, de Barretos.",
+          "nroLegislativo": "16653",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007323",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros à APAB, de Barretos, para projetos e eventos culturais.",
+          "nroLegislativo": "16652",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007322",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para aquisição de ambulância para o município de Batatais.",
+          "nroLegislativo": "16651",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007321",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde do município de Pontalinda.",
+          "nroLegislativo": "16650",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007320",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde do município de Tanabi.",
+          "nroLegislativo": "16649",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007319",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para obras e melhorias na infraestrutura esportiva do município de Fartura.",
+          "nroLegislativo": "16648",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007318",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio do Projeto Beleza que Empreende, no município de Sorocaba.",
+          "nroLegislativo": "16647",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007317",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao fortalecimento das ações, programas e serviços destinados ao atendimento das pessoas com Transtorno do Espectro Autista (TEA), no município de Bocaina.",
+          "nroLegislativo": "16646",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007316",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à aquisição de um veículo destinado à Associação Beneficente de Caçapava, especialmente para o desenvolvimento das atividades do Projeto Mãe Gestante, observados os requisitos legais aplicáveis.",
+          "nroLegislativo": "16645",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007315",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à construção de duas salas de aula e de um almoxarifado na Escola Estadual Professora Élide Aparecida Carlos, no município de Urânia.",
+          "nroLegislativo": "16644",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007314",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio dos serviços públicos de saúde do município de São Luiz do Paraitinga.",
+          "nroLegislativo": "16643",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007313",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio dos serviços públicos de saúde do município de Santa Lúcia.",
+          "nroLegislativo": "16642",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007312",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à execução de obras de recapeamento asfáltico no município de Presidente Prudente.",
+          "nroLegislativo": "16641",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007311",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio dos serviços públicos de saúde de média e alta complexidade no município de Presidente Prudente.",
+          "nroLegislativo": "16640",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007310",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à reforma do campo sintético do Complexo Areninha, no município de Narandiba.",
+          "nroLegislativo": "16639",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007309",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio dos serviços públicos de saúde do município de Serrana.",
+          "nroLegislativo": "16638",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007308",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à execução de obras de infraestrutura urbana no município de Colina, contemplando pavimentação, recapeamento asfáltico, drenagem urbana e demais intervenções necessárias à melhoria das vias e dos espaços públicos.",
+          "nroLegislativo": "16637",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007307",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à reforma e à ampliação da Escola Municipal de Ensino Infantil Pedro Cardeal Magosso, no município de Colina.",
+          "nroLegislativo": "16636",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007306",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à construção de uma quadra poliesportiva na Rua José Ribeiro de Souza, ao lado do nº 94, no bairro Jardim Sorocabana, no município de Itapevi.",
+          "nroLegislativo": "16635",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007305",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio consumo na área da saúde no valor de R$ 960.000,00 no Município de Santa Cruz da Esperança.",
+          "nroLegislativo": "16634",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007304",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para aquisição de dispositivos de imobilização remota de menor potencial ofensivo (BolaWrap), insumos operacionais e kits de treinamento no valor de R$ 1.500.000,00.",
+          "nroLegislativo": "16633",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007303",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que realize estudos para ampliação do Serviço de Acolhimento em República para Jovens (República Jovem) nos municípios paulistas.",
+          "nroLegislativo": "16632",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007302",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que realize estudos visando à oferta de apoio técnico aos municípios paulistas para a elaboração de Programas Municipais de Educação Ambiental, por meio de suporte metodológico e orientação para sua implementação, considerando a possibilidade de articulação no âmbito do Programa Estadual de Educação Ambiental (ProEEA).",
+          "nroLegislativo": "16631",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007301",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que realize estudos para ampliação do oferecimento de cursos técnicos direcionados para a Área Ambiental nas Escolas Técnicas do Estado de São Paulo (ETEC).",
+          "nroLegislativo": "16630",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007300",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que realize estudos para a ampliação de programas estaduais de equoterapia em parceria com a Polícia Militar do Estado de São Paulo.",
+          "nroLegislativo": "16629",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007299",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a realização de estudos técnicos para a concessão de tarifa social de água e energia a entidades de proteção animal sem fins lucrativos.",
+          "nroLegislativo": "16628",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007293",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para custeio serviços. para Prefeitura de Nova Odessa (45.781.184/0001-02) no valor de R$ 950.000,00 no Município de Nova Odessa.",
+          "nroLegislativo": "16627",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007292",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à manutenção e à realização de pequenas reformas nas unidades escolares do município de Bocaina.",
+          "nroLegislativo": "16626",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007291",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à aquisição de um ônibus destinado ao Departamento Municipal de Esportes de Lutécia.",
+          "nroLegislativo": "16625",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007290",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à aquisição de uma ambulância UTI móvel para o município de Lutécia.",
+          "nroLegislativo": "16624",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007289",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à aquisição de um veículo destinado à Estratégia Saúde da Família (ESF) do município de Lutécia.",
+          "nroLegislativo": "16623",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007288",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à aquisição de uma viatura do tipo caminhonete, com tração 4x4, devidamente equipada para utilização pela Guarda Civil Municipal de Bofete.",
+          "nroLegislativo": "16622",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007287",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à construção de uma área de lazer na Rua Aparecida Abreu dos Santos, localizada no bairro Vale do Sol II, no município de Itapevi.",
+          "nroLegislativo": "16621",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007286",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio e à manutenção dos serviços públicos de saúde do município de Santa Salete.",
+          "nroLegislativo": "16620",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007285",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à execução de obras de infraestrutura urbana no município de Santa Salete, contemplando pavimentação, recapeamento asfáltico, construção e recuperação de guias e sarjetas e melhorias no sistema de drenagem urbana.",
+          "nroLegislativo": "16619",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007284",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando à realização de melhorias na infraestrutura, à aquisição de equipamentos e materiais permanentes destinados à Escola Estadual Professora Élide Aparecida Carlos, no município de Urânia.",
+          "nroLegislativo": "16618",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007283",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo que determine aos órgãos competentes a adoção das providências necessárias visando ao custeio do projeto Laboratório de Criação do Professor – Formações Pedagógicas, no município de Sorocaba.",
+          "nroLegislativo": "16617",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007277",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para custeio serviços para Prefeitura Nova Odessa (45.781.184/0001-02) no valor de R$ 900.000,00 no Município de Nova Odessa.",
+          "nroLegislativo": "16616",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007274",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para custeio serviços para Prefeitura de Americana (45.781.176/0001-66) no valor de R$ 950.000,00 no Município de Americana.",
+          "nroLegislativo": "16615",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007272",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio de despesas correntes para Lar São José de Torrinha (51.526.689/0001-23) no valor de R$ R$ 200.000,00 no Município de Torrinha.",
+          "nroLegislativo": "16614",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007271",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para o custeio de despesas na área da saúde do Município de Santa Clara D'oeste - SP.",
+          "nroLegislativo": "16613",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007270",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Apoio ao evento Festival de Inverno no município de Espírito Santo do Pinhal. para Prefeitura (45.739.083/0001-73) no valor de R$ 200 mil no Município de Espírito Santo do Pinhal.",
+          "nroLegislativo": "16612",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007269",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio da saúde para o município de Cajamar para Prefeitura (46.523.023/0001-81) no valor de R$ 1 milhão no Município de Cajamar.",
+          "nroLegislativo": "16611",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007268",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Consumo para Prefeitura Municipal (45.787.652/0001-56) no valor de R$ 200.000,00 no Município de Monte Mor.",
+          "nroLegislativo": "16610",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007267",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Aquisição de equipamentos para Associação da Casa da Criança de Jardinópolis \"Jorge e Fádua Saquy\"no município de Jardinópolis. para Associação da Casa da Criança de Jardinópolis \"Jorge e Fádua Saquy\" (50.710.409/0001-70) no valor de R$ 300 mil no Município de Jardinópolis.",
+          "nroLegislativo": "16609",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007266",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Reparo e manutenção do Centro de Línguas da Escola Estadual Antônio Padilha do município de Sorocaba para Secretaria de Educação do Estado de São Paulo (46.384.111/0001-40) no valor de R$ R$ 200.000,00 no Município de Sorocaba.",
+          "nroLegislativo": "16608",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007265",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros, para a execução de obra de infraestrutura urbana e melhoria no sistema viário no Município de Sete Barras/SP.",
+          "nroLegislativo": "16607",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007264",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros, para construção de uma quadra poliesportiva na EMEF Profª Elvira de Melo de Souza, situado no Município de Sete Barras/SP.",
+          "nroLegislativo": "16606",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007263",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Consumo na área da Saúde para a Prefeitura no Município de São Manuel",
+          "nroLegislativo": "16605",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007262",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Serviço na área da Saúde para a Prefeitura no Município de Cajuru",
+          "nroLegislativo": "16604",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007261",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Consumo na área da Saúde para a Prefeitura no Município de Cajuru",
+          "nroLegislativo": "16603",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007260",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Serviço na área da Saúde para a Prefeitura no Município de Trabiju",
+          "nroLegislativo": "16602",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007259",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Custeio Consumo na área da Saúde para a Prefeitura no Município de Trabiju",
+          "nroLegislativo": "16601",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007391",
+          "ementa": "Requer ao Sr. Secretário da Educação informações sobre a oferta da Educação de Jovens e Adultos (EJA) e do ensino regular no período noturno na rede estadual de ensino.",
+          "nroLegislativo": "459",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007373",
+          "ementa": "Requer ao Sr. Secretário de Parcerias em Investimentos informações sobre as obras de duplicação da Rodovia Doutor Manuel Hipólito Rego - SP 055, entre o km 52,600 e o km 97, sob responsabilidade da Concessionária Rodovia dos Tamoios S/A.",
+          "nroLegislativo": "458",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007371",
+          "ementa": "Requer ao Sr. Secretário da Educação informações sobre o Pregão Eletrônico nº 90046/DIISE/2025 (Processo Administrativo nº 015.00567515/2024-01), destinado à contratação de serviços de preparo e distribuição de alimentação escolar na rede pública estadual.",
+          "nroLegislativo": "457",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007370",
+          "ementa": "Requer ao Sr. Secretário da Educação informações sobre relatos e registros fotográficos referentes a panfletos de conteúdo político-ideológico que supostamente teriam sido distribuídos ou disponibilizados nas dependências da Escola Estadual Prof.ª Mércia Maria Cazarini, em Itu.",
+          "nroLegislativo": "456",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007360",
+          "ementa": "Requer ao Sr. Secretário da Educação informações sobre possíveis irregularidades nos procedimentos de avaliação de desempenho de docentes e nos critérios utilizados para a permanência no Programa de Ensino Integral (PEI) da Escola Estadual Prof.ª Mércia Maria Cazarini, em Itu.",
+          "nroLegislativo": "455",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007353",
+          "ementa": "Solicita ao Sr. Governador informações sobre os danos provocados pelas fortes chuvas na Rodovia Vicinal Lauro Perazzoli e as demandas de atendimento emergencial e fortalecimento da Defesa Civil de Igaraçu do Tietê.",
+          "nroLegislativo": "454",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007273",
+          "ementa": "Requer à Sra. Secretária de Meio Ambiente, Infraestrutura e Logística informações sobre medidas de prevenção e enfrentamento a enchentes e deslizamentos na zona norte da Capital.",
+          "nroLegislativo": "453",
+          "anoLegislativo": "2026",
+          "idNatureza": "8",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007375",
+          "ementa": "Propõe voto de Congratulações ao 1º Sargento PM Newton Mendes Oliveira, integrante da 3ª Companhia do 20º BPM/M, pela atuação no resgate de um homem que caiu no Rio Barueri-Mirim, no município de Itapevi.",
+          "nroLegislativo": "3946",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007374",
+          "ementa": "Propõe voto de Congratulações ao Soldado PM Hiago Antunes da Silva, integrante da 3ª Companhia do 20º Batalhão de Polícia Militar Metropolitano (20º BPM/M), pela atuação no resgate de um homem que caiu no Rio Barueri-Mirim, no município de Itapevi, em meio às fortes chuvas do dia 16 de dezembro de 2026.",
+          "nroLegislativo": "3945",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007372",
+          "ementa": "Propõe voto de Congratulações ao soldado PM Felipe Morais Di Loco Almeida, integrante da 3ª Companhia do 20º BPM/M, pelo resgate de um homem que caiu no Rio Barueri-Mirim, no município de Itapevi.",
+          "nroLegislativo": "3944",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007369",
+          "ementa": "Propõe voto de Congratulações ao Cabo PM Sérgio Alexandre de Oliveira pelo resgate de homem no Rio Barueri-Mirim, em Itapevi.",
+          "nroLegislativo": "3943",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007368",
+          "ementa": "Propõe voto de Congratulações à 3ª Companhia do 20º BPM/M pelo resgate de homem no Rio Barueri-Mirim, em Itapevi.",
+          "nroLegislativo": "3942",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007352",
+          "ementa": "Propõe voto de Congratulações a Sua Excelência Reverendíssima Dom Lúcio Nicoletto, por sua nomeação pelo Papa Leão XIV como Bispo Auxiliar da Arquidiocese de Aparecida, no Estado de São Paulo.",
+          "nroLegislativo": "3941",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007348",
+          "ementa": "Propõe voto de Congratulações ao Bar Coronel, na pessoa de seu proprietário João Paulo Córdoba e de toda a sua equipe, pela conquista do título de \"Estabelecimento do Ano\" na 4ª edição do Prêmio Match Gastronômico 2026, elevando o nome do Município de São José dos Campos no cenário gastronômico estadual e nacional.",
+          "nroLegislativo": "3940",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007298",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Santa Cruz da Esperança.",
+          "nroLegislativo": "3938",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007297",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Altair.",
+          "nroLegislativo": "3937",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007296",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Lupércio.",
+          "nroLegislativo": "3936",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007295",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Ipiguá.",
+          "nroLegislativo": "3935",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007294",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Icém.",
+          "nroLegislativo": "3934",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007280",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Divinolândia.",
+          "nroLegislativo": "3933",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007279",
+          "ementa": "Propõe voto de Congratulações pelo aniversário do município de Charqueada.",
+          "nroLegislativo": "3932",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007278",
+          "ementa": "Requer a coautoria do PL nº 1291/2025.",
+          "nroLegislativo": "3931",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007275",
+          "ementa": "Requer a coautoria do PL nº 1123/2025.",
+          "nroLegislativo": "3930",
+          "anoLegislativo": "2026",
+          "idNatureza": "7",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007381",
+          "ementa": "Aplaude a direção e a equipe gestora da Escola Prof. Paulo de Barros Ferraz, bem como todos os monitores envolvidos no Programa Escola Cívico-Militar (ECIM), pela dedicação, responsabilidade e comprometimento demonstrados na condução das atividades escolares e na formação dos estudantes.",
+          "nroLegislativo": "300",
+          "anoLegislativo": "2026",
+          "idNatureza": "6",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007366",
+          "ementa": "Aplaude o Sr. Helber Henrique Guedes por sua contribuição à produção de conhecimento, à extensão universitária, à democratização da cultura e ao fortalecimento da participação social e das políticas culturais no Oeste Paulista.",
+          "nroLegislativo": "299",
+          "anoLegislativo": "2026",
+          "idNatureza": "6",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007282",
+          "ementa": "Repudia a decisão da Secretaria da Educação de transferir a Escola Estadual de São Paulo para a Zona Norte e apela ao Governador e ao Secretário da Educação pela suspensão da medida.",
+          "nroLegislativo": "298",
+          "anoLegislativo": "2026",
+          "idNatureza": "6",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007281",
+          "ementa": "Aplaude a Casa de Yemoja, de Presidente Prudente, e à Mãe Mariana Pereira Kuhn Grigollette, por suas trajetórias e contribuições à cultura afro-brasileira, à liberdade religiosa, à preservação dos saberes tradicionais e ao fortalecimento comunitário.",
+          "nroLegislativo": "297",
+          "anoLegislativo": "2026",
+          "idNatureza": "6",
+          "dtPublicacao": "17/12/2026"
+        },
+        {
+          "idDocumento": "1100007276",
+          "ementa": "Aplaude o Pastor José Pereira da Silva pelo louvável trabalho prestado em seus 100 anos de existência, destacando sua atuação como Capitão da Polícia Militar e Pastor da Igreja Assembleia de Deus no bairro de Itaquera.",
+          "nroLegislativo": "296",
+          "anoLegislativo": "2026",
+          "idNatureza": "6",
+          "dtPublicacao": "17/12/2026"
+        }
+      ],
+      "elapsed_seconds": 57.15,
+      "snapshot": "data/raw/proposituras/latest.xml"
+    },
+    {
+      "source": "autores",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/autores.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74839743,
+      "sha256": "ca6716f8229d575cd529faf194b0921b1152cc12b06f542d9bd76ba9f32bef76",
+      "changed": true,
+      "xml_root": "autores",
+      "xml_record_tag": "autor",
+      "xml_record_count": 392785,
+      "xml_sample_fields": [
+        "idProcesso",
+        "idAutor",
+        "idAutoria",
+        "nomeAutor",
+        "tipoAutor",
+        "tipoAutoria"
+      ],
+      "xml_sample_records": [
+        {
+          "idProcesso": "885051",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        },
+        {
+          "idProcesso": "1157668",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 20.35,
+      "snapshot": "data/raw/autores/latest.xml"
+    },
+    {
+      "source": "deliberacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 9766371,
+      "sha256": "d4e347055fccab1fa90771eeab593461408c6558295c5731011b73686dead3db",
+      "changed": true,
+      "xml_root": "reunioesDeliberacao",
+      "xml_record_tag": "reuniaoDeliberacao",
+      "xml_record_count": 33325,
+      "xml_sample_fields": [
+        "deliberacao",
+        "dtReuniao",
+        "idProcesso",
+        "idReuniao",
+        "nrOrdem"
+      ],
+      "xml_sample_records": [
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "501103",
+          "idReuniao": "6278",
+          "nrOrdem": "36"
+        },
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "503498",
+          "idReuniao": "6278",
+          "nrOrdem": "51"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 7.36,
+      "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
+    },
+    {
+      "source": "tramitacao",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/tramitacao.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 604430862,
+      "sha256": "0bdfe185909ecdc946346f7a3cb7f80f8112c8e2774d366aa7207ab7463c86c5",
+      "changed": true,
+      "xml_root": "tramitacoes",
+      "xml_record_tag": "tramitacao",
+      "xml_record_count": 2472662,
+      "xml_sample_fields": [
+        "idTramitacao",
+        "idProcesso",
+        "descricao",
+        "data",
+        "nrOrdem"
+      ],
+      "xml_sample_records": [
+        {
+          "idTramitacao": "9134703",
+          "idProcesso": "166",
+          "descricao": "Publicado no Diário Oficial",
+          "data": "1996-10-10T02:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "9134702",
+          "idProcesso": "166",
+          "descricao": "Pauta de 1ª Sessão",
+          "data": "1996-10-11T02:00:00.000+00:00",
+          "nrOrdem": "2"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 316,
+      "recent_event_samples": [
+        {
+          "idTramitacao": "1100020804",
+          "idProcesso": "1000541326",
+          "descricao": "Publicado Requerimento de autoria da Deputada Professora Bebel, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "9"
+        },
+        {
+          "idTramitacao": "1100020811",
+          "idProcesso": "1000541326",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "10"
+        },
+        {
+          "idTramitacao": "1100020805",
+          "idProcesso": "1000592681",
+          "descricao": "Publicado Requerimento de autoria do Deputado Ricardo Madalena, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020810",
+          "idProcesso": "1000592681",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020802",
+          "idProcesso": "1000624491",
+          "descricao": "Publicado o Requerimento nº 3948, de 2026, de autoria da Deputada Letícia Aguiar, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo do Deputado Marcelo Aguiar. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020812",
+          "idProcesso": "1000624491",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 887/2025 (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020803",
+          "idProcesso": "1000680227",
+          "descricao": "Publicado o Requerimento nº 3962, de 2026, de autoria do Deputado Ricardo França, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo do Deputado Dr. Eduardo Nóbrega. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "20"
+        },
+        {
+          "idTramitacao": "1100020813",
+          "idProcesso": "1000680227",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 160/2026. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020816",
+          "idProcesso": "1000688666",
+          "descricao": "Publicado o Autógrafo nº 34.528. (D.A., págs. 11 a 17)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "37"
+        },
+        {
+          "idTramitacao": "1100020815",
+          "idProcesso": "1000688667",
+          "descricao": "Publicado o Autógrafo nº 34.527. (D.A., págs. 5 a 11)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "33"
+        },
+        {
+          "idTramitacao": "1100020814",
+          "idProcesso": "1100006801",
+          "descricao": "Publicado o Autógrafo nº 34.526. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "17"
+        },
+        {
+          "idTramitacao": "1100020806",
+          "idProcesso": "1100007359",
+          "descricao": "Publicado Requerimento de autoria do Deputado Jorge Caruso, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100020809",
+          "idProcesso": "1100007359",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020807",
+          "idProcesso": "1100007361",
+          "descricao": "Publicado Requerimento de autoria do Deputado Jorge Caruso, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100020808",
+          "idProcesso": "1100007361",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020626",
+          "idProcesso": "1100007406",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020628",
+          "idProcesso": "1100007407",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020630",
+          "idProcesso": "1100007408",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020632",
+          "idProcesso": "1100007409",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020634",
+          "idProcesso": "1100007410",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020636",
+          "idProcesso": "1100007411",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020638",
+          "idProcesso": "1100007412",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020640",
+          "idProcesso": "1100007413",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020642",
+          "idProcesso": "1100007414",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020644",
+          "idProcesso": "1100007415",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020646",
+          "idProcesso": "1100007416",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020648",
+          "idProcesso": "1100007417",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020650",
+          "idProcesso": "1100007418",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020652",
+          "idProcesso": "1100007419",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020654",
+          "idProcesso": "1100007420",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020656",
+          "idProcesso": "1100007421",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020658",
+          "idProcesso": "1100007422",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020681",
+          "idProcesso": "1100007423",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020683",
+          "idProcesso": "1100007424",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020685",
+          "idProcesso": "1100007425",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020717",
+          "idProcesso": "1100007426",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020718",
+          "idProcesso": "1100007426",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020698",
+          "idProcesso": "1100007427",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020710",
+          "idProcesso": "1100007428",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020720",
+          "idProcesso": "1100007429",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020722",
+          "idProcesso": "1100007430",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020724",
+          "idProcesso": "1100007431",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020726",
+          "idProcesso": "1100007432",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020728",
+          "idProcesso": "1100007433",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020737",
+          "idProcesso": "1100007434",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020739",
+          "idProcesso": "1100007435",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020741",
+          "idProcesso": "1100007436",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020747",
+          "idProcesso": "1100007437",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020749",
+          "idProcesso": "1100007438",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020757",
+          "idProcesso": "1100007439",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020759",
+          "idProcesso": "1100007440",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020762",
+          "idProcesso": "1100007441",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020764",
+          "idProcesso": "1100007442",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020766",
+          "idProcesso": "1100007443",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020771",
+          "idProcesso": "1100007444",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020779",
+          "idProcesso": "1100007445",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020781",
+          "idProcesso": "1100007446",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020784",
+          "idProcesso": "1100007447",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020789",
+          "idProcesso": "1100007449",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020792",
+          "idProcesso": "1100007450",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020797",
+          "idProcesso": "1100007452",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020785",
+          "idProcesso": "1012399",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "47"
+        },
+        {
+          "idTramitacao": "1100020760",
+          "idProcesso": "1055633",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "40"
+        },
+        {
+          "idTramitacao": "1100020773",
+          "idProcesso": "1055648",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "53"
+        },
+        {
+          "idTramitacao": "1100020782",
+          "idProcesso": "1056724",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "41"
+        },
+        {
+          "idTramitacao": "1100020786",
+          "idProcesso": "1065165",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "55"
+        },
+        {
+          "idTramitacao": "1100020790",
+          "idProcesso": "1072147",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "39"
+        },
+        {
+          "idTramitacao": "1100020793",
+          "idProcesso": "1076825",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "53"
+        },
+        {
+          "idTramitacao": "1100020794",
+          "idProcesso": "1080224",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "38"
+        },
+        {
+          "idTramitacao": "1100020743",
+          "idProcesso": "1000548841",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "27"
+        },
+        {
+          "idTramitacao": "1100020745",
+          "idProcesso": "1000600171",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "23"
+        },
+        {
+          "idTramitacao": "1100020751",
+          "idProcesso": "1000604773",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "29"
+        },
+        {
+          "idTramitacao": "1100020715",
+          "idProcesso": "1000606043",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020735",
+          "idProcesso": "1000611974",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020542",
+          "idProcesso": "1000626741",
+          "descricao": "Distribuído: CCJR - Comissão de Constituição, Justiça e Redação.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "24"
+        },
+        {
+          "idTramitacao": "1100020618",
+          "idProcesso": "1000631036",
+          "descricao": "Publicada a Resolução nº 950, de 16 de dezembro de 2026. (D.A., pág. 2)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "26"
+        },
+        {
+          "idTramitacao": "1100020829",
+          "idProcesso": "1000631036",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "27"
+        },
+        {
+          "idTramitacao": "1100020619",
+          "idProcesso": "1000636851",
+          "descricao": "Publicado o Requerimento nº 3930, de 2026, de autoria do Deputado Caio França, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo da Deputada Marina Helou. (D.A., pág. 26)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020620",
+          "idProcesso": "1000636851",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 1123/2025. (D.A., pág. 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020621",
+          "idProcesso": "1000670170",
+          "descricao": "Publicado o Requerimento nº 3931, de 2026, de autoria da Deputada Thainara Faria, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo das Deputadas Marina Helou e Leci Brandão. (D.A., pág. 26)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020622",
+          "idProcesso": "1000670170",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 1291/2025. (D.A., pág. 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020679",
+          "idProcesso": "1000673197",
+          "descricao": "Pauta de 2ª sessão (Recurso).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "24"
+        },
+        {
+          "idTramitacao": "1100020730",
+          "idProcesso": "1000673939",
+          "descricao": "Recebido do Conte Lopes, pela CCJR, com voto favorável, conclusivamente.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020713",
+          "idProcesso": "1000678288",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020734",
+          "idProcesso": "1000679732",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020777",
+          "idProcesso": "1000680751",
+          "descricao": "Recebido do Eduardo Suplicy, pela CSPAP, com voto favorável.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020733",
+          "idProcesso": "1000682423",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020753",
+          "idProcesso": "1000682428",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020729",
+          "idProcesso": "1000686045",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020732",
+          "idProcesso": "1000688458",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020623",
+          "idProcesso": "1000688666",
+          "descricao": "Publicado o Parecer nº 1266, de 2026, da Comissão de Constituição, Justiça e Redação, propondo redação final. (D.A., págs. 29 a 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "34"
+        },
+        {
+          "idTramitacao": "1100020678",
+          "idProcesso": "1000688666",
+          "descricao": "Pauta de 1ª sessão (Redação).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "35"
+        },
+        {
+          "idTramitacao": "1100020819",
+          "idProcesso": "1000688666",
+          "descricao": "Protocolado junto ao Gabinete do Senhor Governador do Estado de São Paulo, Ofício SGP s/nº, encaminhando o incluso Autógrafo nº 34.528, originário do referido Projeto de lei, aprovado por esta Assembleia, em sessão de 16 de dezembro de 2026. Prazo para sanção ou veto: 15 dias úteis.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "36"
+        },
+        {
+          "idTramitacao": "1100020818",
+          "idProcesso": "1000688667",
+          "descricao": "Protocolado junto ao Gabinete do Senhor Governador do Estado de São Paulo, Ofício SGP s/nº, encaminhando o incluso Autógrafo nº 34.527, originário do referido Projeto de lei, aprovado por esta Assembleia, em sessão de 15 de dezembro de 2026. Prazo para sanção ou veto: 15 dias úteis.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "32"
+        },
+        {
+          "idTramitacao": "1100020731",
+          "idProcesso": "1000688977",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020686",
+          "idProcesso": "1000697022",
+          "descricao": "Entrada na CAD.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020755",
+          "idProcesso": "1100004025",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020624",
+          "idProcesso": "1100004484",
+          "descricao": "Publicado o Parecer nº 1267, de 2026, da Comissão de Finanças, Orçamento e Planejamento, propondo redação final. (D.A., pág. 34 e anexo)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "49"
+        },
+        {
+          "idTramitacao": "1100020776",
+          "idProcesso": "1100004484",
+          "descricao": "50ª Sessão Extraordinária - Aprovada a Redação Final.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "50"
+        },
+        {
+          "idTramitacao": "1100020716",
+          "idProcesso": "1100005189",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020824",
+          "idProcesso": "1100005809",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020823",
+          "idProcesso": "1100005840",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020822",
+          "idProcesso": "1100006385",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020696",
+          "idProcesso": "1100006708",
+          "descricao": "Entrada na CDD.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "9"
+        },
+        {
+          "idTramitacao": "1100020688",
+          "idProcesso": "1100006734",
+          "descricao": "Entrada na CDD.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "9"
+        },
+        {
+          "idTramitacao": "1100020817",
+          "idProcesso": "1100006801",
+          "descricao": "Protocolado junto ao Gabinete do Senhor Governador do Estado de São Paulo, Ofício SGP s/nº, encaminhando o incluso Autógrafo nº 34.526, originário do referido Projeto de lei, aprovado por esta Assembleia, em sessão de 15 de dezembro de 2026. Prazo para sanção ou veto: 15 dias úteis.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020820",
+          "idProcesso": "1100006912",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020692",
+          "idProcesso": "1100006933",
+          "descricao": "Distribuído: CEC - Comissão de Educação e Cultura. Nos termos do Artigo 31, I, e 33, II, do Regimento Interno. (Conclusivamente).",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "8"
+        },
+        {
+          "idTramitacao": "1100020821",
+          "idProcesso": "1100006938",
+          "descricao": "Arquive-se.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020694",
+          "idProcesso": "1100006940",
+          "descricao": "Distribuído: CDDM - Comissão de Defesa e dos Direitos das Mulheres. Nos termos do Artigo 31, I, e 33, II, do Regimento Interno. (Conclusivamente).",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "8"
+        },
+        {
+          "idTramitacao": "1100020702",
+          "idProcesso": "1100006954",
+          "descricao": "Distribuído: CDD - Comissão de Defesa dos Direitos da Pessoa Humana, da Cidadania, da Participação e das Questões Sociais. Nos termos do Artigo 31, I, e 33, II, do Regimento Interno. (Conclusivamente).",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "8"
+        },
+        {
+          "idTramitacao": "1100020617",
+          "idProcesso": "1100006963",
+          "descricao": "Publicado o Decreto Legislativo nº 2.567, de 16 de dezembro de 2026. (D.A., pág. 2)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020673",
+          "idProcesso": "1100007031",
+          "descricao": "Pauta de 5ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "7"
+        },
+        {
+          "idTramitacao": "1100020674",
+          "idProcesso": "1100007032",
+          "descricao": "Pauta de 5ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "7"
+        },
+        {
+          "idTramitacao": "1100020675",
+          "idProcesso": "1100007034",
+          "descricao": "Pauta de 5ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "7"
+        },
+        {
+          "idTramitacao": "1100020676",
+          "idProcesso": "1100007035",
+          "descricao": "Pauta de 5ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "7"
+        },
+        {
+          "idTramitacao": "1100020677",
+          "idProcesso": "1100007036",
+          "descricao": "Pauta de 5ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "7"
+        },
+        {
+          "idTramitacao": "1100020665",
+          "idProcesso": "1100007089",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020666",
+          "idProcesso": "1100007090",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020667",
+          "idProcesso": "1100007093",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020668",
+          "idProcesso": "1100007095",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020669",
+          "idProcesso": "1100007100",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020670",
+          "idProcesso": "1100007117",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020671",
+          "idProcesso": "1100007119",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020672",
+          "idProcesso": "1100007123",
+          "descricao": "Pauta de 4ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "6"
+        },
+        {
+          "idTramitacao": "1100020663",
+          "idProcesso": "1100007136",
+          "descricao": "Pauta de 3ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "5"
+        },
+        {
+          "idTramitacao": "1100020664",
+          "idProcesso": "1100007141",
+          "descricao": "Pauta de 3ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "5"
+        },
+        {
+          "idTramitacao": "1100020661",
+          "idProcesso": "1100007178",
+          "descricao": "Pauta de 2ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020662",
+          "idProcesso": "1100007184",
+          "descricao": "Pauta de 2ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020660",
+          "idProcesso": "1100007218",
+          "descricao": "Pauta de 1ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100020659",
+          "idProcesso": "1100007242",
+          "descricao": "Pauta de 1ª sessão (Emenda).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100019971",
+          "idProcesso": "1100007266",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019973",
+          "idProcesso": "1100007267",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019975",
+          "idProcesso": "1100007268",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019977",
+          "idProcesso": "1100007269",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019979",
+          "idProcesso": "1100007270",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019981",
+          "idProcesso": "1100007271",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019983",
+          "idProcesso": "1100007272",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019985",
+          "idProcesso": "1100007273",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019987",
+          "idProcesso": "1100007274",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019989",
+          "idProcesso": "1100007275",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019991",
+          "idProcesso": "1100007276",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019993",
+          "idProcesso": "1100007277",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019995",
+          "idProcesso": "1100007278",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019997",
+          "idProcesso": "1100007279",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100019999",
+          "idProcesso": "1100007280",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020001",
+          "idProcesso": "1100007281",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020003",
+          "idProcesso": "1100007282",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020005",
+          "idProcesso": "1100007283",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020007",
+          "idProcesso": "1100007284",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020009",
+          "idProcesso": "1100007285",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020011",
+          "idProcesso": "1100007286",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020013",
+          "idProcesso": "1100007287",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020015",
+          "idProcesso": "1100007288",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020017",
+          "idProcesso": "1100007289",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020019",
+          "idProcesso": "1100007290",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020021",
+          "idProcesso": "1100007291",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020023",
+          "idProcesso": "1100007292",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020025",
+          "idProcesso": "1100007293",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020027",
+          "idProcesso": "1100007294",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020029",
+          "idProcesso": "1100007295",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020031",
+          "idProcesso": "1100007296",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020033",
+          "idProcesso": "1100007297",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020035",
+          "idProcesso": "1100007298",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020037",
+          "idProcesso": "1100007299",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020039",
+          "idProcesso": "1100007300",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020041",
+          "idProcesso": "1100007301",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020043",
+          "idProcesso": "1100007302",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020045",
+          "idProcesso": "1100007303",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020079",
+          "idProcesso": "1100007304",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020081",
+          "idProcesso": "1100007305",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020083",
+          "idProcesso": "1100007306",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020085",
+          "idProcesso": "1100007307",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020087",
+          "idProcesso": "1100007308",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020089",
+          "idProcesso": "1100007309",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020091",
+          "idProcesso": "1100007310",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020093",
+          "idProcesso": "1100007311",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020095",
+          "idProcesso": "1100007312",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020097",
+          "idProcesso": "1100007313",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020099",
+          "idProcesso": "1100007314",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020101",
+          "idProcesso": "1100007315",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020103",
+          "idProcesso": "1100007316",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020105",
+          "idProcesso": "1100007317",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020107",
+          "idProcesso": "1100007318",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020120",
+          "idProcesso": "1100007319",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020122",
+          "idProcesso": "1100007320",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020124",
+          "idProcesso": "1100007321",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020126",
+          "idProcesso": "1100007322",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020128",
+          "idProcesso": "1100007323",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020130",
+          "idProcesso": "1100007324",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020132",
+          "idProcesso": "1100007325",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020134",
+          "idProcesso": "1100007326",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020136",
+          "idProcesso": "1100007327",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020138",
+          "idProcesso": "1100007328",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020140",
+          "idProcesso": "1100007329",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020142",
+          "idProcesso": "1100007330",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020144",
+          "idProcesso": "1100007331",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020146",
+          "idProcesso": "1100007332",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020148",
+          "idProcesso": "1100007333",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020150",
+          "idProcesso": "1100007334",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020152",
+          "idProcesso": "1100007335",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020156",
+          "idProcesso": "1100007337",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020158",
+          "idProcesso": "1100007338",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020160",
+          "idProcesso": "1100007339",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020162",
+          "idProcesso": "1100007340",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020165",
+          "idProcesso": "1100007341",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020167",
+          "idProcesso": "1100007342",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020169",
+          "idProcesso": "1100007343",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020171",
+          "idProcesso": "1100007344",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020173",
+          "idProcesso": "1100007345",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020175",
+          "idProcesso": "1100007346",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020177",
+          "idProcesso": "1100007347",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020179",
+          "idProcesso": "1100007348",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020181",
+          "idProcesso": "1100007349",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020183",
+          "idProcesso": "1100007350",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020186",
+          "idProcesso": "1100007351",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020188",
+          "idProcesso": "1100007352",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020192",
+          "idProcesso": "1100007353",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020194",
+          "idProcesso": "1100007354",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020196",
+          "idProcesso": "1100007355",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020198",
+          "idProcesso": "1100007356",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020202",
+          "idProcesso": "1100007357",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020204",
+          "idProcesso": "1100007358",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020210",
+          "idProcesso": "1100007359",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020217",
+          "idProcesso": "1100007360",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020219",
+          "idProcesso": "1100007361",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020221",
+          "idProcesso": "1100007362",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020239",
+          "idProcesso": "1100007363",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020243",
+          "idProcesso": "1100007364",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020292",
+          "idProcesso": "1100007365",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020294",
+          "idProcesso": "1100007366",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020299",
+          "idProcesso": "1100007367",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020355",
+          "idProcesso": "1100007368",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020357",
+          "idProcesso": "1100007369",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020360",
+          "idProcesso": "1100007370",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020362",
+          "idProcesso": "1100007371",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020364",
+          "idProcesso": "1100007372",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020366",
+          "idProcesso": "1100007373",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020368",
+          "idProcesso": "1100007374",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020370",
+          "idProcesso": "1100007375",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020372",
+          "idProcesso": "1100007376",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020374",
+          "idProcesso": "1100007377",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020376",
+          "idProcesso": "1100007378",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020378",
+          "idProcesso": "1100007379",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020380",
+          "idProcesso": "1100007380",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020382",
+          "idProcesso": "1100007381",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020385",
+          "idProcesso": "1100007382",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020387",
+          "idProcesso": "1100007383",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020390",
+          "idProcesso": "1100007384",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020392",
+          "idProcesso": "1100007385",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020397",
+          "idProcesso": "1100007386",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020400",
+          "idProcesso": "1100007387",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020412",
+          "idProcesso": "1100007388",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020414",
+          "idProcesso": "1100007389",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020416",
+          "idProcesso": "1100007390",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020420",
+          "idProcesso": "1100007391",
+          "descricao": "Publicado no Diário Oficial em 17/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020424",
+          "idProcesso": "1100007392",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020426",
+          "idProcesso": "1100007393",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020434",
+          "idProcesso": "1100007394",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020436",
+          "idProcesso": "1100007395",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020438",
+          "idProcesso": "1100007396",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020440",
+          "idProcesso": "1100007397",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020442",
+          "idProcesso": "1100007398",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020444",
+          "idProcesso": "1100007399",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020446",
+          "idProcesso": "1100007400",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020448",
+          "idProcesso": "1100007401",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020452",
+          "idProcesso": "1100007402",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020454",
+          "idProcesso": "1100007403",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020456",
+          "idProcesso": "1100007404",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020458",
+          "idProcesso": "1100007405",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020625",
+          "idProcesso": "1100007406",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T13:22:48.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020627",
+          "idProcesso": "1100007407",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T13:32:33.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020629",
+          "idProcesso": "1100007408",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T14:59:55.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020631",
+          "idProcesso": "1100007409",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T14:59:59.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020633",
+          "idProcesso": "1100007410",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:06.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020635",
+          "idProcesso": "1100007411",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:12.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020637",
+          "idProcesso": "1100007412",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:23.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020639",
+          "idProcesso": "1100007413",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:33.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020641",
+          "idProcesso": "1100007414",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:39.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020643",
+          "idProcesso": "1100007415",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:00:45.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020645",
+          "idProcesso": "1100007416",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:09:08.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020647",
+          "idProcesso": "1100007417",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:29:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020649",
+          "idProcesso": "1100007418",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:30:18.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020651",
+          "idProcesso": "1100007419",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:32:26.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020653",
+          "idProcesso": "1100007420",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T15:32:30.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020655",
+          "idProcesso": "1100007421",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T16:53:09.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020657",
+          "idProcesso": "1100007422",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T17:03:52.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020680",
+          "idProcesso": "1100007423",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T17:24:11.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020682",
+          "idProcesso": "1100007424",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T17:30:37.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020684",
+          "idProcesso": "1100007425",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T17:31:25.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020697",
+          "idProcesso": "1100007427",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:05:41.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020709",
+          "idProcesso": "1100007428",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:35:17.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020719",
+          "idProcesso": "1100007429",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:46:03.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020721",
+          "idProcesso": "1100007430",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:47:30.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020723",
+          "idProcesso": "1100007431",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:44:27.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020725",
+          "idProcesso": "1100007432",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:46:14.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020727",
+          "idProcesso": "1100007433",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:47:44.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020736",
+          "idProcesso": "1100007434",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:50:01.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020738",
+          "idProcesso": "1100007435",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:52:41.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020740",
+          "idProcesso": "1100007436",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:54:54.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020746",
+          "idProcesso": "1100007437",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T18:56:03.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020748",
+          "idProcesso": "1100007438",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:01:12.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020756",
+          "idProcesso": "1100007439",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:06:25.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020758",
+          "idProcesso": "1100007440",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:04:40.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020761",
+          "idProcesso": "1100007441",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:03:16.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020763",
+          "idProcesso": "1100007442",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:03:41.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020765",
+          "idProcesso": "1100007443",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:09:25.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020770",
+          "idProcesso": "1100007444",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:18:19.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020778",
+          "idProcesso": "1100007445",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:38:46.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020780",
+          "idProcesso": "1100007446",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T19:40:34.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020783",
+          "idProcesso": "1100007447",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T20:50:35.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020787",
+          "idProcesso": "1100007448",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T21:01:18.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020788",
+          "idProcesso": "1100007449",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T21:07:29.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020791",
+          "idProcesso": "1100007450",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T21:14:03.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020795",
+          "idProcesso": "1100007451",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T21:57:23.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020796",
+          "idProcesso": "1100007452",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-17T21:59:23.000+00:00",
+          "nrOrdem": "1"
+        }
+      ],
+      "elapsed_seconds": 143.87,
+      "snapshot": "data/raw/tramitacao/latest.xml"
+    },
+    {
+      "source": "reunioes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/reunioes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 2149953,
+      "sha256": "aec0726fbf51ca47aaead0784f9a7e25e9c1ba97d8e8cbcf06f0bb71bb1e3c1a",
+      "changed": true,
+      "xml_root": "reunioesComissao",
+      "xml_record_tag": "reuniaoComissao",
+      "xml_record_count": 7211,
+      "xml_sample_fields": [
+        "situacao",
+        "data",
+        "idComissao",
+        "idPauta",
+        "idReuniao",
+        "presidente",
+        "nrConvocacao",
+        "tipoConvocacao"
+      ],
+      "xml_sample_records": [
+        {
+          "situacao": "Realizada",
+          "data": "2007-11-06T16:30:00.000+00:00",
+          "idComissao": "8517",
+          "idPauta": "",
+          "idReuniao": "7920",
+          "presidente": "Adriano Diogo",
+          "nrConvocacao": "9",
+          "tipoConvocacao": "O"
+        },
+        {
+          "situacao": "Realizada",
+          "data": "2008-03-13T17:30:00.000+00:00",
+          "idComissao": "8511",
+          "idPauta": "200110782478",
+          "idReuniao": "7922",
+          "presidente": "Edson Giriboni",
+          "nrConvocacao": "2",
+          "tipoConvocacao": "E"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 3.59,
+      "snapshot": "data/raw/reunioes_comissoes/latest.xml"
+    },
+    {
+      "source": "pareceres",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras-pareceres.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74496187,
+      "sha256": "e248f226c66c7c7d0abe737ebddda37ee7c0987cfdb16c9e32fc4a0078ea4517",
+      "changed": true,
+      "xml_root": "pareceresPropositura",
+      "xml_record_tag": "parecerPropositura",
+      "xml_record_count": 122944,
+      "xml_sample_fields": [
+        "idParecerGeral",
+        "idDocPrincipal",
+        "tpParecer",
+        "dtEntrada",
+        "nrParecer",
+        "nrAnoParecer",
+        "dsParecer",
+        "idComissao",
+        "siglaComissao",
+        "flRelatorEspecial",
+        "nmTipoParecer",
+        "idDocumento",
+        "nmArquivo",
+        "caminho"
+      ],
+      "xml_sample_records": [
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239918",
+          "nmArquivo": "3228858_17_1042_1997_3228858.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        },
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239919",
+          "nmArquivo": "3228866_17_1042_1997_3228866.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 34.08,
+      "snapshot": "data/raw/pareceres/latest.xml"
+    },
+    {
+      "source": "votacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/votacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 50168347,
+      "sha256": "175222890eb87a0a781fd07116aa1c856508e6cafcb01eff644af0e25bc4f39e",
+      "changed": true,
+      "xml_root": "reunioesVotacao",
+      "xml_record_tag": "reuniaoVotacao",
+      "xml_record_count": 215111,
+      "xml_sample_fields": [
+        "idReuniao",
+        "idComissao",
+        "idProcesso",
+        "idDeputado",
+        "deputado",
+        "voto"
+      ],
+      "xml_sample_records": [
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300246",
+          "deputado": "Rosmary Corrêa",
+          "voto": "Favorável ao parecer"
+        },
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300400",
+          "deputado": "Ana do Carmo",
+          "voto": "Favorável ao parecer"
+        }
+      ],
+      "recent_window_start": "2026-12-17",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 27.43,
+      "snapshot": "data/raw/votacoes_comissoes/latest.xml"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "ok": 7,
+    "failed": 0,
+    "recent_events_total": 502,
+    "new_events_to_notify": 0,
+    "recent_window_days": 3,
+    "recent_window_start": null,
+    "recent_window_timezone": "America/Sao_Paulo"
+  },
+  "capital_filter_summary": {
+    "capital_direct": 0,
+    "capital_homage": 0,
+    "excluded_from_telegram": 502,
+    "capital_proposituras_detected": 10,
+    "capital_propositura_candidates": [
+      {
+        "key": "propositura:1100007447",
+        "date": "18/12/2026",
+        "classification": "direto_capital",
+        "text": "16737/2026 — Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP). [documento 1100007447]"
+      },
+      {
+        "key": "propositura:1100007449",
+        "date": "18/12/2026",
+        "classification": "direto_capital",
+        "text": "463/2026 — Requer que seja oficiado a Secretaria de Ciência, Tecnologia e Inovação para que preste informações sobre as condições estruturais do Centro Cirúrgico do Hospital Universitário da Universidade de São Paulo (HU-USP). [documento 1100007449]"
+      },
+      {
+        "key": "propositura:1100007435",
+        "date": "18/12/2026",
+        "classification": "homenagem_capital",
+        "text": "3957/2026 — Propõe voto de Congratulações pelo aniversário do município de São Paulo. [documento 1100007435]"
+      },
+      {
+        "key": "propositura:1100007380",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16695/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a AMA/UBS Geraldo da Silva Ferreira no Município de São Paulo. [documento 1100007380]"
+      },
+      {
+        "key": "propositura:1100007379",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16694/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a UBS Vila Campestre no Município de São Paulo. [documento 1100007379]"
+      },
+      {
+        "key": "propositura:1100007378",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16693/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da Unidade Básica de Saúde (UBS) Jardim Loures do Município de São Paulo. [documento 1100007378]"
+      },
+      {
+        "key": "propositura:1100007377",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16692/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da UBS Cupecê Dr. Waldomiro Pregnolatto no Município de São Paulo. [documento 1100007377]"
+      },
+      {
+        "key": "propositura:1100007376",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16691/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para custeio saúde da UBS Guarani Vargas Arnaldo Faria de Sá do Município de São Paulo. [documento 1100007376]"
+      },
+      {
+        "key": "propositura:1100007346",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16674/2026 — Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Casa de Saúde Santa Marcelina, no município de São Paulo. [documento 1100007346]"
+      },
+      {
+        "key": "propositura:1100007326",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16655/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Compra de equipamentos para a disciplina de urologia. para Hospital São Paulo (61.699.567/0001.92) no valor de R$ R$ 400.000,00 no Município de São Paulo. [documento 1100007326]"
+      }
+    ],
+    "included_kinds": [
+      "Deliberação em comissão",
+      "Parecer",
+      "Votação em comissão"
+    ],
+    "criterion": "Somente pareceres, deliberações e votações em comissão com referência explícita à capital ou vínculo identificável com propositura classificada para a capital. Proposituras, tramitações e reuniões isoladas não são enviadas."
+  },
+  "capital_events": [],
+  "alert_summary": {
+    "events_by_type": {},
+    "pending_by_type": {}
+  }
+}
