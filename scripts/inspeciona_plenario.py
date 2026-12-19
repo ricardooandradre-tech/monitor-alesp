@@ -531,8 +531,8 @@ def extract_session_decisions(session_ementas: list[dict],
                 ]
                 normalized_outcome = outcome_match.group(1).lower()
                 procedural = bool(re.search(
-                    r"\brequerimento(?:s)?\s+(?:do?\s+)?m[eé]todo de vota[cç][aã]o"
-                    r"|\brequerimento de prefer[eê]ncia",
+                    r"\\brequerimento(?:s)?\\s+(?:de|do)\\s+m[eé]todo de vota[cç][aã]o"
+                    r"|\\brequerimento de prefer[eê]ncia",
                     plain, re.I
                 ))
                 decisions.append({
