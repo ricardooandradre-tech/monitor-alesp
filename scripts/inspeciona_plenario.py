@@ -117,10 +117,19 @@ def inspect_bundle(url: str) -> dict:
             for host in api_hosts:
                 for match in list(re.finditer(re.escape(host), source))[:8]:
                     contexts.append(source[max(0, match.start()-350):min(len(source), match.end()+1200)])
+            source_excerpt = source if any(
+                marker in url.lower()
+                for marker in ("sessao-plenaria-api", "votacao-deputados")
+            ) else None
+            endpoint_contexts = []
+            for marker in ("sessoes-plenarias", "/votacao/", "votacoes"):
+                for match in list(re.finditer(re.escape(marker), source, re.I))[:12]:
+                    endpoint_contexts.append(source[max(0, match.start()-500):min(len(source), match.end()+900)])
             return {"url": response.geturl(), "http_status": response.status,
                     "bytes": len(source), "relevant_strings": extract_bundle_routes(source),
                     "referenced_js": paths[:100], "api_hosts": api_hosts,
-                    "api_contexts": contexts}
+                    "api_contexts": contexts, "endpoint_contexts": endpoint_contexts,
+                    "source_excerpt": source_excerpt}
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return {"url": url, "status": "error",
                 "error": f"{type(exc).__name__}: {exc}"}
