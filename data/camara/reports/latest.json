@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T14:29:30.874105-03:00",
+  "collected_at": "2026-12-19T14:33:49.638731-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7043,8 +7043,8 @@
   },
   "vote_alert_candidates": {
     "total": 47,
-    "eligible_for_review": 4,
-    "hold_for_validation": 41,
+    "eligible_for_review": 5,
+    "hold_for_validation": 40,
     "excluded_procedural": 2,
     "records": [
       {
@@ -7524,7 +7524,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "hold_for_validation",
+        "alert_status": "eligible_for_review",
         "matter_identity": {
           "type": "PLO",
           "number": "7",
@@ -7535,12 +7535,34 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PLO&numero=7",
-        "official_voting_modes": [],
-        "official_voting_source": null,
-        "official_voting_lookup_status": "unsupported_type",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=7&tipo=4",
+        "official_voting_lookup_status": "ok",
         "index_vote_type": "nominal",
-        "official_voting_modes_for_event": [],
-        "vote_type_validation_status": "unverified",
+        "official_voting_modes_for_event": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_vote_type": "nominal",
+        "official_vote_phase": "2ª",
+        "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PLO 7/2026",
