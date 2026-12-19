@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Diagnóstico somente de leitura das páginas oficiais de sessões e votações plenárias da ALESP.
-
-Não envia alertas nem altera o coletor principal. Registra URLs, redirecionamentos,
-links e scripts encontrados para identificar fontes oficiais reutilizáveis.
-"""
+"""Diagnóstico somente de leitura das páginas oficiais de sessões e votações plenárias da ALESP."""
 from __future__ import annotations
 
 import json
 import re
-import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -63,15 +58,27 @@ def parse_page(html: str, base_url: str) -> dict:
     for item in parser.anchors:
         href = item["href"].strip()
         if href:
-            links.append({
-                "text": " ".join(item["text"].split())[:240],
-                "url": urljoin(base_url, href),
-            })
-    return {
-        "title": " ".join(x for x in parser.title_text if x),
-        "links": links,
-        "scripts": [urljoin(base_url, src) for src in parser.scripts],
-    }
+            links.append({"text": " ".join(item["text"].split())[:240],
+                          "url": urljoin(base_url, href)})
+    return {"title": " ".join(x for x in parser.title_text if x),
+            "links": links,
+            "scripts": [urljoin(base_url, src) for src in parser.scripts]}
+
+
+def extract_bundle_routes(source: str) -> list[str]:
+    """Localiza caminhos/URLs relevantes no bundle SPA sem executar JavaScript."""
+    patterns = [
+        r"""["'`]([^"'`]{0,180}(?:api|sess[aã]o|vota[cç][aã]o|plen[aá]rio|pesquisa)[^"'`]{0,180})["'`]""",
+        r"""https?://[^"'\s<>]+""",
+    ]
+    found = []
+    for pattern in patterns:
+        for match in re.finditer(pattern, source, re.I):
+            value = match.group(1) if match.lastindex else match.group(0)
+            value = value.strip()
+            if value and value not in found:
+                found.append(value[:300])
+    return found[:250]
 
 
 def fetch_page(url: str) -> dict:
@@ -85,31 +92,40 @@ def fetch_page(url: str) -> dict:
         html = body.decode("utf-8", errors="replace")
         parsed = parse_page(html, final_url)
         return {
-            "requested_url": url,
-            "final_url": final_url,
-            "http_status": status,
-            "content_type": content_type,
-            "bytes": len(body),
-            "title": parsed["title"],
-            "links": parsed["links"][:250],
-            "scripts": parsed["scripts"][:100],
-            "session_links": [
-                link for link in parsed["links"]
-                if re.search(r"/sessao-plenaria/\d+/", link["url"])
-            ],
+            "requested_url": url, "final_url": final_url, "http_status": status,
+            "content_type": content_type, "bytes": len(body), "title": parsed["title"],
+            "links": parsed["links"][:250], "scripts": parsed["scripts"][:100],
+            "session_links": [link for link in parsed["links"]
+                              if re.search(r"/sessao-plenaria/\d+/", link["url"])],
         }
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        return {
-            "requested_url": url,
-            "status": "error",
-            "error": f"{type(exc).__name__}: {exc}",
-        }
+        return {"requested_url": url, "status": "error",
+                "error": f"{type(exc).__name__}: {exc}"}
+
+
+def inspect_bundle(url: str) -> dict:
+    try:
+        request = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            source = response.read().decode("utf-8", errors="replace")
+            return {"url": response.geturl(), "http_status": response.status,
+                    "bytes": len(source), "relevant_strings": extract_bundle_routes(source)}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"url": url, "status": "error",
+                "error": f"{type(exc).__name__}: {exc}"}
 
 
 def inspect() -> dict:
     index = fetch_page(SESSION_INDEX)
     voting = fetch_page(VOTING_PAGE)
     legacy = fetch_page(LEGACY_VOTING_PAGE)
+    bundles = []
+    seen = set()
+    for page in (index, voting):
+        for url in page.get("scripts", []):
+            if url.endswith(".js") and url not in seen:
+                seen.add(url)
+                bundles.append(inspect_bundle(url))
     session_urls = []
     for item in index.get("session_links", []):
         match = re.search(r"(/sessao-plenaria/\d+/)", item["url"])
@@ -121,12 +137,9 @@ def inspect() -> dict:
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "scope": "diagnostic_only_no_telegram_no_repository_state_changes",
-        "pages": {
-            "session_index": index,
-            "voting_tab": voting,
-            "legacy_voting_route": legacy,
-            "recent_session_details": details,
-        },
+        "pages": {"session_index": index, "voting_tab": voting,
+                  "legacy_voting_route": legacy, "recent_session_details": details},
+        "javascript_bundles": bundles,
     }
 
 
@@ -137,8 +150,11 @@ def main() -> int:
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     index = report["pages"]["session_index"]
     sessions = len(index.get("session_links", []))
-    print(f"Sessões encontradas no índice: {sessions}")
-    print(f"Detalhes consultados: {len(report['pages']['recent_session_details'])}")
+    print(f"Sessões encontradas no HTML estático: {sessions}")
+    print(f"Bundles JavaScript inspecionados: {len(report['javascript_bundles'])}")
+    for bundle in report["javascript_bundles"]:
+        print(f"Bundle: {bundle.get('http_status', bundle.get('status', 'unknown'))}; "
+              f"strings relevantes: {len(bundle.get('relevant_strings', []))}")
     for key in ("voting_tab", "legacy_voting_route"):
         page = report["pages"][key]
         print(f"{key}: {page.get('http_status', page.get('status', 'unknown'))}; "
