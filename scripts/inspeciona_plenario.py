@@ -179,8 +179,8 @@ def collect_session_records(value):
 
 
 def parse_voting_report_text(text: str) -> dict:
-    """Extrai metadados e placar de um Relatório de Verificação de Votação."""
-    normalized = text.replace("\r", "\n")
+    """Extrai metadados e placar do quadro-resumo do relatório oficial."""
+    normalized = text.replace("\r", "\n").replace("\xa0", " ")
     lines = [re.sub(r"\s+", " ", line).strip() for line in normalized.splitlines()]
     lines = [line for line in lines if line]
     title = ""
@@ -188,9 +188,7 @@ def parse_voting_report_text(text: str) -> dict:
         if "Relatório de Verificação de Votação" in line and i + 1 < len(lines):
             title = lines[i + 1]
             break
-    session = None
-    session_date = None
-    session_time = None
+    session = session_date = session_time = None
     for line in lines:
         match = re.search(r"(\d+)\s*[ªº]?\s+Sessão\s+(.+?)\s+de\s+(\d{2}/\d{2}/\d{4})(?:\s+às\s+(\d{2}:\d{2}:\d{2}))?", line, re.I)
         if match:
@@ -198,22 +196,25 @@ def parse_voting_report_text(text: str) -> dict:
             session_date = match.group(3)
             session_time = match.group(4)
             break
-    def count(label):
-        match = re.search(r"\b" + label + r"\s+(\d+)\b", normalized, re.I)
-        return int(match.group(1)) if match else None
+    summary = normalized[normalized.find("Votos Sim"):] if "Votos Sim" in normalized else ""
+    summary = summary.split("Total", 1)[0]
+    numbers = [int(value) for value in re.findall(r"(?m)^\s*(\d+)\s*$", summary)]
+    # A extração textual do PDF separa as cinco etiquetas dos respectivos valores.
+    labels = ["votes_yes", "abstentions", "votes_no", "blank_votes", "president_votes"]
+    counts = {key: (numbers[i] if i < len(numbers) else None)
+              for i, key in enumerate(labels)}
+    total_match = re.search(r"\bTotal\s+(\d+)\b", normalized, re.I)
     result = None
-    for line in lines:
-        if re.search(r"\bAprovado\b", line, re.I):
-            result = "Aprovado"
-            break
-        if re.search(r"\bRejeitado\b", line, re.I):
-            result = "Rejeitado"
-            break
-    return {"title": title, "session": session, "session_date": session_date,
-            "session_time": session_time, "votes_yes": count("Votos Sim"),
-            "votes_no": count("Votos Não"), "abstentions": count("Abstenção"),
-            "blank_votes": count("Em Branco"), "total_votes": count("Total"),
-            "result": result}
+    if re.search(r"\bAprovado\b", summary, re.I):
+        result = "Aprovado"
+    elif re.search(r"\bRejeitado\b", summary, re.I):
+        result = "Rejeitado"
+    return {
+        "title": title, "session": session, "session_date": session_date,
+        "session_time": session_time, **counts,
+        "total_votes": int(total_match.group(1)) if total_match else None,
+        "result": result,
+    }
 
 
 def fetch_pdf_probe(url: str, index: int) -> dict:
