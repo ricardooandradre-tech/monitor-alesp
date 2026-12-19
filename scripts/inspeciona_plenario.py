@@ -200,7 +200,7 @@ def parse_voting_report_text(text: str) -> dict:
     summary = summary.split("Total", 1)[0]
     numbers = [int(value) for value in re.findall(r"(?m)^\s*(\d+)\s*$", summary)]
     # A extração textual do PDF separa as cinco etiquetas dos respectivos valores.
-    labels = ["votes_yes", "abstentions", "votes_no", "blank_votes", "president_votes"]
+    labels = ["votes_yes", "votes_no", "abstentions", "blank_votes", "president_votes"]
     counts = {key: (numbers[i] if i < len(numbers) else None)
               for i, key in enumerate(labels)}
     total_match = re.search(r"\bTotal\s+(\d+)\b", normalized, re.I)
