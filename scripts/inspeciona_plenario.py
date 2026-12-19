@@ -500,19 +500,19 @@ def extract_session_decisions(session_details: list[dict]) -> list[dict]:
     for response in session_details:
         detail = response.get("payload") or {}
         summary = detail.get("ementa") or ""
-        pattern = r"(?is)(?:^|[.\\n])\\s*([^\\n.]*?\\bcoloca em votação[^\\n.]*?\\bdeclara (?:aprovado|aprovada|rejeitado|rejeitada)[^\\n.]*)"
+        pattern = r"(?is)(?:^|[.\n])\s*([^\n.]*?\bcoloca em votação[^\n.]*?\bdeclara (?:aprovado|aprovada|rejeitado|rejeitada)[^\n.]*)"
         for match in re.finditer(pattern, summary):
             raw = match.group(1).strip()
             plain = unescape(re.sub(r"<[^>]+>", " ", raw))
             plain = " ".join(plain.split())
             if not plain:
                 continue
-            outcome_match = re.search(r"declara\\s+(aprovad[oa]|rejeitad[oa])", plain, re.I)
+            outcome_match = re.search(r"declara\s+(aprovad[oa]|rejeitad[oa])", plain, re.I)
             outcome = outcome_match.group(1).lower() if outcome_match else None
             proposals = [
                 {"proposal_id": int(pid), "reference": unescape(label).strip()}
                 for pid, label in re.findall(
-                    r'<a[^>]+href="/propositura/(\\d+)"[^>]*>(.*?)</a>',
+                    r'<a[^>]+href="/propositura/(\d+)"[^>]*>(.*?)</a>',
                     raw, re.I | re.S,
                 )
             ]
@@ -527,7 +527,6 @@ def extract_session_decisions(session_details: list[dict]) -> list[dict]:
                 "nominal_individual_votes_available": False,
             })
     return decisions
-
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
