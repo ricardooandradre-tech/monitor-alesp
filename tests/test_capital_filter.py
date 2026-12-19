@@ -61,6 +61,24 @@ class CapitalFilterTests(unittest.TestCase):
 
         self.assertEqual(filtered, [])
 
+
+    def test_reports_capital_propositura_without_sending_it_as_alert(self):
+        events = [
+            {
+                "key": "propositura:1100007447",
+                "date": "18/12/2026",
+                "kind": "Nova propositura",
+                "text": "16737/2026 — Indica providências para sanar infiltrações no Hospital Universitário da USP (HU-USP) [documento 1100007447]",
+            }
+        ]
+
+        filtered, summary = coletor.filter_capital_events(events)
+
+        self.assertEqual(filtered, [])
+        self.assertEqual(summary["capital_proposituras_detected"], 1)
+        self.assertEqual(summary["capital_propositura_candidates"][0]["classification"], "direto_capital")
+        self.assertEqual(summary["excluded_from_telegram"], 1)
+
     def test_keeps_explicit_capital_reference_without_link(self):
         events = [
             {
