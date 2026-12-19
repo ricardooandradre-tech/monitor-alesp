@@ -641,7 +641,7 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
             "stage_rank": max(previous_rank, rank),
         })
 
-        if rank >= 1 and previous_rank < 1:
+        if rank == 1 and previous_rank < 1:
             current["tracking_status"] = "awaiting_second_discussion"
             current["first_discussion_date"] = candidate.get("date")
         elif rank == 2 and previous_rank < 2:
