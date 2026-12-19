@@ -1,0 +1,37 @@
+name: Inspeção das fontes de plenário ALESP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/inspeciona_plenario.py"
+      - "tests/test_inspeciona_plenario.py"
+      - ".github/workflows/inspecao-plenario.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar parser
+        run: python -m unittest tests/test_inspeciona_plenario.py
+      - name: Inspecionar páginas oficiais
+        run: python scripts/inspeciona_plenario.py
+      - name: Publicar diagnóstico como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-fontes-plenario-alesp
+          path: data/reports/plenario_probe.json
+          if-no-files-found: warn
+          retention-days: 14
