@@ -199,6 +199,33 @@ Total                 5
         self.assertEqual([p["proposal_id"] for p in decisions[0]["proposals"]], [1000625966])
 
 
+    def test_attaches_official_proposal_metadata_to_session_decisions(self):
+        decisions = [{"proposals": [
+            {"proposal_id": 123, "reference": "PL 10/26"},
+            {"proposal_id": 456, "reference": "PL 11/26"},
+        ]}]
+        details = [{
+            "proposal_id": 123,
+            "detail_endpoint": {"http_status": 200, "payload": {
+                "idProcesso": 123, "descricao": "Projeto de Lei 10/2026",
+                "resumo": "Cria equipamento público municipal.",
+                "tipoProcesso": "Projeto de Lei", "numeroProcesso": 10,
+                "anoProcesso": 2026, "autores": [{"nome": "Deputada X", "partido": "PT"}],
+                "indexadores": [{"txTesauro": "SAÚDE"}],
+                "flPropositura": True, "etapa": "Comissão",
+                "ultimaTramitacao": "Distribuído à comissão.",
+                "transformadoNorma": False, "descricaoNorma": None,
+                "flPossuiVotacaoPlenario": True,
+                "flPossuiVotacaoComissao": False,
+            }},
+        }]
+        enriched = attach_proposal_metadata(decisions, details)
+        metadata = enriched[0]["proposals"][0]["official_metadata"]
+        self.assertEqual(metadata["summary"], "Cria equipamento público municipal.")
+        self.assertEqual(metadata["authors"], [{"name": "Deputada X", "party": "PT"}])
+        self.assertEqual(metadata["indexers"], ["SAÚDE"])
+        self.assertIsNone(enriched[0]["proposals"][1].get("official_metadata"))
+
     def test_collects_unique_proposal_ids_with_limit(self):
         decisions = [{"proposals": [
             {"proposal_id": "101"}, {"proposal_id": 102},
