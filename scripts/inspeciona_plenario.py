@@ -108,8 +108,19 @@ def inspect_bundle(url: str) -> dict:
         request = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             source = response.read().decode("utf-8", errors="replace")
+            paths = sorted(set(re.findall(
+                r"""(?:\./)?(?:legis-web-files/)?[A-Za-z0-9_-]+-[A-Za-z0-9_-]+\.js""",
+                source)))
+            api_hosts = sorted(set(re.findall(
+                r"""https://[A-Za-z0-9.-]*al\.sp\.gov\.br""", source)))
+            contexts = []
+            for host in api_hosts:
+                for match in list(re.finditer(re.escape(host), source))[:8]:
+                    contexts.append(source[max(0, match.start()-350):min(len(source), match.end()+1200)])
             return {"url": response.geturl(), "http_status": response.status,
-                    "bytes": len(source), "relevant_strings": extract_bundle_routes(source)}
+                    "bytes": len(source), "relevant_strings": extract_bundle_routes(source),
+                    "referenced_js": paths[:100], "api_hosts": api_hosts,
+                    "api_contexts": contexts}
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return {"url": url, "status": "error",
                 "error": f"{type(exc).__name__}: {exc}"}
@@ -126,6 +137,17 @@ def inspect() -> dict:
             if url.endswith(".js") and url not in seen:
                 seen.add(url)
                 bundles.append(inspect_bundle(url))
+    # Inspeciona módulos lazy-load relacionados a sessões e votações.
+    chunk_urls = []
+    for bundle in bundles:
+        for path in bundle.get("referenced_js", []):
+            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados")):
+                url = urljoin(BASE + "/legis-web-files/", path.split("/")[-1])
+                if url not in seen:
+                    seen.add(url)
+                    chunk_urls.append(url)
+    for url in chunk_urls[:12]:
+        bundles.append(inspect_bundle(url))
     session_urls = []
     for item in index.get("session_links", []):
         match = re.search(r"(/sessao-plenaria/\d+/)", item["url"])
