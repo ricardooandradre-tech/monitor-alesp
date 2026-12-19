@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Testar parser
-        run: python -m unittest tests/test_inspeciona_plenario.py
+        run: python -m unittest discover -s tests -p 'test_inspeciona_plenario.py'
       - name: Inspecionar páginas oficiais
         run: python scripts/inspeciona_plenario.py
       - name: Publicar diagnóstico como artefato
