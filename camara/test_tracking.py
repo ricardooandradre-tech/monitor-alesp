@@ -38,7 +38,8 @@ class TrackingStateTests(unittest.TestCase):
         self.addCleanup(self.path_patch.stop)
 
     def run_update(self, item, timestamp):
-        return coletor_camara.update_tracking_state([item], timestamp)
+        items = item if isinstance(item, list) else [item]
+        return coletor_camara.update_tracking_state(items, timestamp)
 
     def test_first_to_second_discussion_emits_one_transition(self):
         first = candidate("approved_in_first_discussion_not_final")
