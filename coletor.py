@@ -333,6 +333,11 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
         "criterion": "Somente pareceres, deliberações e votações em comissão com referência explícita à capital ou vínculo identificável com propositura classificada para a capital. Proposituras, tramitações e reuniões isoladas não são enviadas."
     }
 
+def event_sort_key(event: dict, fallback_date):
+    """Chave estável para ordenar alertas mesmo quando a data é inválida."""
+    return (parse_event_date(event.get("date", "")) or fallback_date, event.get("kind", ""))
+
+
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -383,9 +388,10 @@ def main() -> int:
                 "Deliberação em comissão": "DELIBERAÇÃO EM COMISSÃO",
                 "Votação em comissão": "VOTAÇÃO EM COMISSÃO",
             }
+            fallback_date = target_date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
             ordered = sorted(pending, key=lambda e: (
                 {"Parecer": 0, "Deliberação em comissão": 1, "Votação em comissão": 2}.get(e["kind"], 9),
-                parse_event_date(e["date"]) or cutoff
+                event_sort_key(e, fallback_date)[0]
             ))
             send_telegram_batches(title, [
                 f"[{labels.get(e['kind'], e['kind'].upper())}] {e['date']}: {e['text']}"
