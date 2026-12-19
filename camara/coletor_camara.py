@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -69,6 +70,58 @@ def inspect_structured_payload(payload: bytes) -> dict:
                 "child_count": len(nodes),
                 "sample_xml": ET.tostring(nodes[0], encoding="unicode")[:8000] if nodes
                 else ET.tostring(root, encoding="unicode")[:8000]}
+
+
+def audit_deliberations(payload: bytes) -> dict:
+    data = json.loads(payload.decode("utf-8-sig"))
+    records = data if isinstance(data, list) else []
+    outcomes = {}
+    normalized = []
+    for item in records:
+        results = item.get("deliberacoes") or []
+        result_texts = []
+        for result in results:
+            value = str(result.get("resultado", "") if isinstance(result, dict) else result).strip()
+            if not value:
+                continue
+            result_texts.append(value)
+            key = value.split(" - ", 1)[0].strip()
+            outcomes[key] = outcomes.get(key, 0) + 1
+        if result_texts:
+            normalized.append({
+                "key": str(item.get("chave", "")),
+                "type": str(item.get("tipo", "")),
+                "number": str(item.get("numero", "")),
+                "year": str(item.get("ano", "")),
+                "reading": str(item.get("leitura", "")),
+                "results": result_texts,
+            })
+    return {
+        "projects_with_results": len(normalized),
+        "result_count": sum(len(x["results"]) for x in normalized),
+        "outcomes": outcomes,
+        "records": normalized,
+    }
+
+
+def audit_events(payload: bytes) -> dict:
+    data = json.loads(payload.decode("utf-8-sig"))
+    matters = data if isinstance(data, list) else []
+    pattern = re.compile(r"parecer|vota[cç][aã]o|votad[oa]|aprovad[oa]|rejeitad[oa]|delibera[cç][aã]o|discuss[aã]o|discutid[oa]", re.IGNORECASE)
+    matches = []
+    for matter in matters:
+        for event in matter.get("Eventos") or []:
+            description = str(event.get("Descricao", "")).strip()
+            if pattern.search(description):
+                matches.append({
+                    "type": str(matter.get("Sigla", "")),
+                    "number": str(matter.get("Numero", "")),
+                    "year": str(matter.get("Ano", "")),
+                    "summary": str(matter.get("Ementa", ""))[:500],
+                    "date": str(event.get("Data", "")),
+                    "description": description,
+                })
+    return {"matters": len(matters), "matching_events": len(matches), "candidates": matches}
 
 
 def local_name(tag: str) -> str:
@@ -206,10 +259,14 @@ def main() -> int:
             payload = fetch_payload(method, params)
             (RAW / f"{label}.json").write_bytes(payload)
             details = inspect_structured_payload(payload)
+            audit = audit_deliberations(payload)
+            report["deliberation_audit"] = audit
             report["sources"][label] = {
-                "status": "ok", "bytes": len(payload), **details
+                "status": "ok", "bytes": len(payload),
+                "format": details["format"], "top_level_type": details["top_level_type"],
+                "item_count": details["item_count"],
             }
-            print(f"[OK] {method}: formato={details['format']}")
+            print(f"[OK] {method}: {audit['projects_with_results']} matérias com resultados; {audit['result_count']} resultados")
         except Exception as exc:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
@@ -223,10 +280,14 @@ def main() -> int:
             payload = fetch_payload("MateriasEventosJSON", {"dataPesquisa": date_text})
             (RAW / f"{label}.json").write_bytes(payload)
             details = inspect_structured_payload(payload)
+            audit = audit_events(payload)
+            report.setdefault("event_audits", {})[date_text] = audit
             report["sources"][label] = {
-                "status": "ok", "bytes": len(payload), **details
+                "status": "ok", "bytes": len(payload),
+                "format": details["format"], "top_level_type": details["top_level_type"],
+                "item_count": details["item_count"],
             }
-            print(f"[OK] MateriasEventosJSON {date_text}: formato={details['format']}")
+            print(f"[OK] MateriasEventosJSON {date_text}: {audit['matters']} matérias; {audit['matching_events']} eventos candidatos")
         except Exception as exc:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
