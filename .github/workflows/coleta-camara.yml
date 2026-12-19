@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Preparar Python
         uses: actions/setup-python@v5
         with:
@@ -48,6 +50,30 @@ jobs:
           git add -f data/camara/reports
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza relatório da Câmara Municipal"
-            git pull --rebase origin main
-            git push origin HEAD:main
+
+            # Evita falha quando ALESP e Câmara publicam relatórios ao mesmo tempo.
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase origin/main; then
+                if git push origin HEAD:main; then
+                  exit 0
+                fi
+              else
+                if [ "$(git diff --name-only --diff-filter=U)" = "data/camara/reports/latest.json" ]; then
+                  git checkout --theirs -- data/camara/reports/latest.json
+                  git add data/camara/reports/latest.json
+                  GIT_EDITOR=true git rebase --continue
+                  if git push origin HEAD:main; then
+                    exit 0
+                  fi
+                else
+                  git rebase --abort
+                  echo "Conflito inesperado ao atualizar os relatórios da Câmara."
+                  exit 1
+                fi
+              fi
+            done
+
+            echo "Não foi possível publicar o relatório da Câmara após 3 tentativas."
+            exit 1
           fi
