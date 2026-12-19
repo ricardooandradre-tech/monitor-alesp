@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage, extract_session_decisions)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -140,6 +140,21 @@ Total                 5
         record = build_normalized_voting_records(sessions, documents)[0]
         self.assertEqual(record["vote_category"], "substantive_or_amendment_vote")
         self.assertEqual(record["session_summary"], "A sessão deliberou sobre matérias.")
+
+
+    def test_extracts_approved_and_rejected_decisions_from_session_summary(self):
+        sessions = [{
+            "payload": {
+                "id": 42, "titulo": "Sessão Extraordinária",
+                "dtInicio": "2026-12-19T10:00",
+                "ementa": 'Coloca em votação e declara aprovado o <a href="/propositura/123">PL 10/26</a>. Coloca em votação e declara rejeitada a emenda ao <a href="/propositura/124">PL 11/26</a>. Solicita verificação de votação.',
+            }
+        }]
+        decisions = extract_session_decisions(sessions)
+        self.assertEqual(len(decisions), 2)
+        self.assertEqual([item["outcome"] for item in decisions], ["aprovado", "rejeitada"])
+        self.assertEqual(decisions[0]["proposals"][0]["proposal_id"], 123)
+        self.assertFalse(decisions[0]["nominal_individual_votes_available"])
 
 
     def test_fetches_all_pages_for_recent_session_window(self):
