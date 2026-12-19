@@ -214,6 +214,23 @@ def parse_sessions(payload: bytes, cutoff, today) -> list[dict]:
     return sorted(unique.values(), key=lambda x: (x["date"], x["session"]))
 
 
+def xml_to_data(node: ET.Element):
+    children = list(node)
+    if not children:
+        return (node.text or "").strip()
+    result = {}
+    for child in children:
+        key = local_name(child.tag)
+        value = xml_to_data(child)
+        if key in result:
+            if not isinstance(result[key], list):
+                result[key] = [result[key]]
+            result[key].append(value)
+        else:
+            result[key] = value
+    return result
+
+
 def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
     projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
@@ -295,6 +312,58 @@ def main() -> int:
             report["sources"][name] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
             print(f"[ERRO] {name}: {exc}")
+
+    # Auditoria direcionada: consulta cada ano de apresentação dos projetos
+    # pendentes e preserva a estrutura completa dos registros XML.
+    target_projects = {
+        ("PL", "595", "2023"),
+        ("PL", "940", "2025"),
+        ("PL", "1125", "2025"),
+        ("PL", "1235", "2025"),
+        ("PL", "1393", "2025"),
+        ("PL", "1481", "2025"),
+        ("PL", "225", "2026"),
+        ("PL", "248", "2026"),
+    }
+    report["committee_target_audit"] = []
+    for target_year in ("2023", "2025", "2026"):
+        try:
+            payload = fetch_xml("ProjetosReunioesDeComissao", {
+                "ano": target_year, "tipo": "PL"
+            })
+            root = ET.fromstring(payload)
+            found = 0
+            for node in root.iter():
+                if local_name(node.tag).lower() != "projeto":
+                    continue
+                identity = (
+                    child_text(node, "Tipo"),
+                    child_text(node, "Numero"),
+                    child_text(node, "Ano"),
+                )
+                if identity not in target_projects:
+                    continue
+                found += 1
+                record = {
+                    "type": identity[0],
+                    "number": identity[1],
+                    "year": identity[2],
+                    "key": child_text(node, "Chave"),
+                    "xml_data": xml_to_data(node),
+                    "xml_sample": ET.tostring(node, encoding="unicode")[:16000],
+                }
+                report["committee_target_audit"].append(record)
+            label = f"auditoria_comissoes_PL_{target_year}"
+            report["sources"][label] = {
+                "status": "ok", "bytes": len(payload),
+                "target_projects_found": found,
+            }
+            print(f"[AUDITORIA] PLs-alvo em {target_year}: {found}")
+        except Exception as exc:
+            label = f"auditoria_comissoes_PL_{target_year}"
+            report["sources"][label] = {"status": "error", "error": str(exc)}
+            report["status"] = "partial"
+            print(f"[ERRO] {label}: {exc}")
 
     # Diagnóstico das operações JSON de deliberações plenárias e eventos.
     # A documentação distingue essas operações JSON das operações XML; por isso
