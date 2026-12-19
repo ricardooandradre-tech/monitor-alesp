@@ -20,8 +20,8 @@ Monitoramento automatizado da atividade legislativa da Assembleia Legislativa do
 
 ## Implementação atual
 
-- `coletor.py`: coleta isolada dos 7 recursos XML oficiais documentados em [FONTES.md](FONTES.md), valida HTTP/XML, guarda SHA-256 e registra metadados estruturais (raiz, tipo e quantidade de registros e campos de exemplo) para orientar a implementação do parser.
-- `.github/workflows/coleta.yml`: execução diária prevista para 08:30 de São Paulo e execução manual pelo GitHub Actions.
+- `coletor.py`: coleta isolada dos 7 recursos XML oficiais documentados em [FONTES.md](FONTES.md), valida HTTP/XML, guarda SHA-256, registra metadados estruturais e extrai amostras de registros cuja data esteja na janela móvel dos últimos 3 dias (hoje e os 2 dias anteriores, no horário de São Paulo). Essa extração é diagnóstica; ainda não gera alertas legislativos individuais.
+- `.github/workflows/coleta.yml`: execução diária às 08:30 de São Paulo, execução manual e execução automática após alterações no coletor/workflow. A frequência horária ainda não está ativada.
 - Os snapshots XML ficam em `data/raw/` (não versionados); relatórios ficam em `data/reports/`.
 - O envio Telegram usa os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
 
@@ -36,10 +36,10 @@ Nunca coloque esses valores no código, no README ou em mensagens públicas. O c
 
 ## Limitações conhecidas
 
-- Em 18/12/2026, as sete fontes foram coletadas com sucesso (7/7) e o envio ao Telegram foi confirmado. Essa validação comprova disponibilidade técnica, não a interpretação de cada evento legislativo.
-- O coletor agora inspeciona a estrutura dos XMLs com parsing incremental. A nova telemetria ainda precisa ser validada em uma execução do workflow.
+- A execução #8 confirmou a coleta das sete fontes (7/7) e validou a inspeção estrutural e a extração de amostras recentes. Isso não equivale a um sistema de alertas legislativos já validado.
+- A extração recente usa janela móvel de três dias para absorver diferenças de atualização e fuso horário. Ainda é necessário validar os resultados reais, cruzar autores e reuniões, implementar deduplicação persistente e testar links por proposição.
 - Votações nas comissões não substituem votações de plenário. A integração estruturada da página de plenário ainda está pendente.
-- O coletor preserva os arquivos originais e registra a estrutura dos registros; ainda não classifica automaticamente cada alteração por proposição nem produz alertas individuais de votação.
+- O coletor ainda não classifica eventos legislativos por proposição, não mantém histórico persistente de eventos já notificados e não produz alertas individuais de votação.
 - O portal informou mudanças nos nomes dos elementos XML a partir de 16/10/2026. Os dados são preservados sem presumir o esquema antigo.
 
 ## Fontes
@@ -52,4 +52,4 @@ Consulte [FONTES.md](FONTES.md) para a lista dos recursos confirmados e suas lim
 
 ## Estado do projeto
 
-Coletor e workflow publicados. As sete fontes e o recebimento de notificação no Telegram foram confirmados em execução real. A inspeção estrutural recém-adicionada ainda precisa passar por uma nova execução; a interpretação semântica dos eventos e os alertas legislativos detalhados continuam pendentes.
+Coletor e workflow publicados. As sete fontes, a inspeção estrutural e a extração diagnóstica de registros recentes foram executadas com sucesso. Permanecem pendentes: validação dos eventos recentes, cruzamento com autoria e reunião, deduplicação persistente, links individuais confiáveis e alertas legislativos detalhados.
