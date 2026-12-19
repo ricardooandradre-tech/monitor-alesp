@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T02:33:52.474672+00:00",
+  "collected_at": "2026-12-19T02:51:02.125465+00:00",
   "sources": [
     {
       "source": "proposituras",
@@ -843,7 +843,7 @@
           "dtPublicacao": "17/12/2026"
         }
       ],
-      "elapsed_seconds": 51.51,
+      "elapsed_seconds": 48.68,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -887,7 +887,7 @@
       "recent_window_start": "2026-12-16",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 47.43,
+      "elapsed_seconds": 43.76,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -1370,7 +1370,7 @@
           "nrOrdem": "7"
         }
       ],
-      "elapsed_seconds": 6.64,
+      "elapsed_seconds": 6.03,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -1414,14 +1414,750 @@
       "recent_window_start": "2026-12-16",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 20.28,
+      "elapsed_seconds": 33.38,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     },
     {
       "source": "tramitacao",
       "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/tramitacao.xml",
-      "status": "error",
-      "error": "OverflowError: date value out of range"
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 604428911,
+      "sha256": "e7c0c6bb45cbf2fe9b2d547fbbcf52e856445c82e8b969f6ce09616fa6a01bc4",
+      "changed": true,
+      "xml_root": "tramitacoes",
+      "xml_record_tag": "tramitacao",
+      "xml_record_count": 2472652,
+      "xml_sample_fields": [
+        "idTramitacao",
+        "idProcesso",
+        "descricao",
+        "data",
+        "nrOrdem"
+      ],
+      "xml_sample_records": [
+        {
+          "idTramitacao": "9134703",
+          "idProcesso": "166",
+          "descricao": "Publicado no Diário Oficial",
+          "data": "1996-10-10T02:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "9134702",
+          "idProcesso": "166",
+          "descricao": "Pauta de 1ª Sessão",
+          "data": "1996-10-11T02:00:00.000+00:00",
+          "nrOrdem": "2"
+        }
+      ],
+      "recent_window_start": "2026-12-16",
+      "recent_event_count": 882,
+      "recent_event_samples": [
+        {
+          "idTramitacao": "1002378847",
+          "idProcesso": "1000489576",
+          "descricao": "Esta propositura tramita exclusivamente no Alesp Sem Papel. Acesse a íntegra do processo digital no link acima.",
+          "data": "2032-05-24T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020804",
+          "idProcesso": "1000541326",
+          "descricao": "Publicado Requerimento de autoria da Deputada Professora Bebel, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "9"
+        },
+        {
+          "idTramitacao": "1100020811",
+          "idProcesso": "1000541326",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "10"
+        },
+        {
+          "idTramitacao": "1100020805",
+          "idProcesso": "1000592681",
+          "descricao": "Publicado Requerimento de autoria do Deputado Ricardo Madalena, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020810",
+          "idProcesso": "1000592681",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020802",
+          "idProcesso": "1000624491",
+          "descricao": "Publicado o Requerimento nº 3948, de 2026, de autoria da Deputada Letícia Aguiar, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo do Deputado Marcelo Aguiar. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020812",
+          "idProcesso": "1000624491",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 887/2025 (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020803",
+          "idProcesso": "1000680227",
+          "descricao": "Publicado o Requerimento nº 3962, de 2026, de autoria do Deputado Ricardo França, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo do Deputado Dr. Eduardo Nóbrega. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "20"
+        },
+        {
+          "idTramitacao": "1100020813",
+          "idProcesso": "1000680227",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 160/2026. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020816",
+          "idProcesso": "1000688666",
+          "descricao": "Publicado o Autógrafo nº 34.528. (D.A., págs. 11 a 17)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "37"
+        },
+        {
+          "idTramitacao": "1100020815",
+          "idProcesso": "1000688667",
+          "descricao": "Publicado o Autógrafo nº 34.527. (D.A., págs. 5 a 11)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "33"
+        },
+        {
+          "idTramitacao": "1100020814",
+          "idProcesso": "1100006801",
+          "descricao": "Publicado o Autógrafo nº 34.526. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "17"
+        },
+        {
+          "idTramitacao": "1100020806",
+          "idProcesso": "1100007359",
+          "descricao": "Publicado Requerimento de autoria do Deputado Jorge Caruso, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100020809",
+          "idProcesso": "1100007359",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020807",
+          "idProcesso": "1100007361",
+          "descricao": "Publicado Requerimento de autoria do Deputado Jorge Caruso, solicitando a retirada da referida propositura. (D.A., pág. 4)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "3"
+        },
+        {
+          "idTramitacao": "1100020808",
+          "idProcesso": "1100007361",
+          "descricao": "Publicado o Despacho: Deferido o pedido de retirada nos termos do artigo 176, “caput” do\nRegimento Interno;\nArquive-se. (D.A., pág. 5)",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "4"
+        },
+        {
+          "idTramitacao": "1100020626",
+          "idProcesso": "1100007406",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020628",
+          "idProcesso": "1100007407",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020630",
+          "idProcesso": "1100007408",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020632",
+          "idProcesso": "1100007409",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020634",
+          "idProcesso": "1100007410",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020636",
+          "idProcesso": "1100007411",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020638",
+          "idProcesso": "1100007412",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020640",
+          "idProcesso": "1100007413",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020642",
+          "idProcesso": "1100007414",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020644",
+          "idProcesso": "1100007415",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020646",
+          "idProcesso": "1100007416",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020648",
+          "idProcesso": "1100007417",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020650",
+          "idProcesso": "1100007418",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020652",
+          "idProcesso": "1100007419",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020654",
+          "idProcesso": "1100007420",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020656",
+          "idProcesso": "1100007421",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020658",
+          "idProcesso": "1100007422",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020681",
+          "idProcesso": "1100007423",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020683",
+          "idProcesso": "1100007424",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020685",
+          "idProcesso": "1100007425",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020717",
+          "idProcesso": "1100007426",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "1100020718",
+          "idProcesso": "1100007426",
+          "descricao": "Início da tramitação eletrônica.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020698",
+          "idProcesso": "1100007427",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020710",
+          "idProcesso": "1100007428",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020720",
+          "idProcesso": "1100007429",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020722",
+          "idProcesso": "1100007430",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020724",
+          "idProcesso": "1100007431",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020726",
+          "idProcesso": "1100007432",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020728",
+          "idProcesso": "1100007433",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020737",
+          "idProcesso": "1100007434",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020739",
+          "idProcesso": "1100007435",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020741",
+          "idProcesso": "1100007436",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020747",
+          "idProcesso": "1100007437",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020749",
+          "idProcesso": "1100007438",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020757",
+          "idProcesso": "1100007439",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020759",
+          "idProcesso": "1100007440",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020762",
+          "idProcesso": "1100007441",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020764",
+          "idProcesso": "1100007442",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020766",
+          "idProcesso": "1100007443",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020771",
+          "idProcesso": "1100007444",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020779",
+          "idProcesso": "1100007445",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020781",
+          "idProcesso": "1100007446",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020784",
+          "idProcesso": "1100007447",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020789",
+          "idProcesso": "1100007449",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020792",
+          "idProcesso": "1100007450",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020797",
+          "idProcesso": "1100007452",
+          "descricao": "Publicado no Diário Oficial em 18/12/2026.",
+          "data": "2026-12-18T03:00:00.000+00:00",
+          "nrOrdem": "2"
+        },
+        {
+          "idTramitacao": "1100020785",
+          "idProcesso": "1012399",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "47"
+        },
+        {
+          "idTramitacao": "1100020760",
+          "idProcesso": "1055633",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "40"
+        },
+        {
+          "idTramitacao": "1100020773",
+          "idProcesso": "1055648",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "53"
+        },
+        {
+          "idTramitacao": "1100020782",
+          "idProcesso": "1056724",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "41"
+        },
+        {
+          "idTramitacao": "1100020786",
+          "idProcesso": "1065165",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "55"
+        },
+        {
+          "idTramitacao": "1100020790",
+          "idProcesso": "1072147",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "39"
+        },
+        {
+          "idTramitacao": "1100020793",
+          "idProcesso": "1076825",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "53"
+        },
+        {
+          "idTramitacao": "1100020794",
+          "idProcesso": "1080224",
+          "descricao": "O presente processo foi convertido para o formato digital conforme o Termo de Virtualização Ofício SGP nº 1610/2023. Sua tramitação seguirá, exclusivamente, por meio eletrônico.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "38"
+        },
+        {
+          "idTramitacao": "1100020743",
+          "idProcesso": "1000548841",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "27"
+        },
+        {
+          "idTramitacao": "1100020745",
+          "idProcesso": "1000600171",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "23"
+        },
+        {
+          "idTramitacao": "1100020751",
+          "idProcesso": "1000604773",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "29"
+        },
+        {
+          "idTramitacao": "1100020715",
+          "idProcesso": "1000606043",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020735",
+          "idProcesso": "1000611974",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020542",
+          "idProcesso": "1000626741",
+          "descricao": "Distribuído: CCJR - Comissão de Constituição, Justiça e Redação.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "24"
+        },
+        {
+          "idTramitacao": "1100020618",
+          "idProcesso": "1000631036",
+          "descricao": "Publicada a Resolução nº 950, de 16 de dezembro de 2026. (D.A., pág. 2)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "26"
+        },
+        {
+          "idTramitacao": "1100020619",
+          "idProcesso": "1000636851",
+          "descricao": "Publicado o Requerimento nº 3930, de 2026, de autoria do Deputado Caio França, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo da Deputada Marina Helou. (D.A., pág. 26)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020620",
+          "idProcesso": "1000636851",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 1123/2025. (D.A., pág. 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020621",
+          "idProcesso": "1000670170",
+          "descricao": "Publicado o Requerimento nº 3931, de 2026, de autoria da Deputada Thainara Faria, solicitando a atribuição da coautoria do referido Projeto de Lei, com o de acordo das Deputadas Marina Helou e Leci Brandão. (D.A., pág. 26)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020622",
+          "idProcesso": "1000670170",
+          "descricao": "Publicado o Despacho: Deferido o pedido de coautoria do PL nº 1291/2025. (D.A., pág. 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020679",
+          "idProcesso": "1000673197",
+          "descricao": "Pauta de 2ª sessão (Recurso).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "24"
+        },
+        {
+          "idTramitacao": "1100020730",
+          "idProcesso": "1000673939",
+          "descricao": "Recebido do Conte Lopes, pela CCJR, com voto favorável, conclusivamente.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020713",
+          "idProcesso": "1000678288",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020734",
+          "idProcesso": "1000679732",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        },
+        {
+          "idTramitacao": "1100020777",
+          "idProcesso": "1000680751",
+          "descricao": "Recebido do Eduardo Suplicy, pela CSPAP, com voto favorável.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "16"
+        },
+        {
+          "idTramitacao": "1100020733",
+          "idProcesso": "1000682423",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020753",
+          "idProcesso": "1000682428",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020729",
+          "idProcesso": "1000686045",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020732",
+          "idProcesso": "1000688458",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020623",
+          "idProcesso": "1000688666",
+          "descricao": "Publicado o Parecer nº 1266, de 2026, da Comissão de Constituição, Justiça e Redação, propondo redação final. (D.A., págs. 29 a 34)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "34"
+        },
+        {
+          "idTramitacao": "1100020678",
+          "idProcesso": "1000688666",
+          "descricao": "Pauta de 1ª sessão (Redação).",
+          "data": "2026-12-17T17:00:00.000+00:00",
+          "nrOrdem": "35"
+        },
+        {
+          "idTramitacao": "1100020819",
+          "idProcesso": "1000688666",
+          "descricao": "Protocolado junto ao Gabinete do Senhor Governador do Estado de São Paulo, Ofício SGP s/nº, encaminhando o incluso Autógrafo nº 34.528, originário do referido Projeto de lei, aprovado por esta Assembleia, em sessão de 16 de dezembro de 2026. Prazo para sanção ou veto: 15 dias úteis.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "36"
+        },
+        {
+          "idTramitacao": "1100020818",
+          "idProcesso": "1000688667",
+          "descricao": "Protocolado junto ao Gabinete do Senhor Governador do Estado de São Paulo, Ofício SGP s/nº, encaminhando o incluso Autógrafo nº 34.527, originário do referido Projeto de lei, aprovado por esta Assembleia, em sessão de 15 de dezembro de 2026. Prazo para sanção ou veto: 15 dias úteis.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "32"
+        },
+        {
+          "idTramitacao": "1100020731",
+          "idProcesso": "1000688977",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "15"
+        },
+        {
+          "idTramitacao": "1100020686",
+          "idProcesso": "1000697022",
+          "descricao": "Entrada na CAD.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "13"
+        },
+        {
+          "idTramitacao": "1100020755",
+          "idProcesso": "1100004025",
+          "descricao": "Em fase de elaboração de minuta de autógrafo.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "21"
+        },
+        {
+          "idTramitacao": "1100020624",
+          "idProcesso": "1100004484",
+          "descricao": "Publicado o Parecer nº 1267, de 2026, da Comissão de Finanças, Orçamento e Planejamento, propondo redação final. (D.A., pág. 34 e anexo)",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "49"
+        },
+        {
+          "idTramitacao": "1100020776",
+          "idProcesso": "1100004484",
+          "descricao": "50ª Sessão Extraordinária - Aprovada a Redação Final.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "50"
+        },
+        {
+          "idTramitacao": "1100020716",
+          "idProcesso": "1100005189",
+          "descricao": "Entrada na CS.",
+          "data": "2026-12-17T03:00:00.000+00:00",
+          "nrOrdem": "14"
+        }
+      ],
+      "elapsed_seconds": 322.93,
+      "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
       "source": "reunioes_comissoes",
@@ -1501,7 +2237,7 @@
           "tipoConvocacao": "E"
         }
       ],
-      "elapsed_seconds": 2.57,
+      "elapsed_seconds": 3.0,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -1660,13 +2396,13 @@
           "caminho": "/docs/2026/9/23/"
         }
       ],
-      "elapsed_seconds": 31.32,
+      "elapsed_seconds": 39.6,
       "snapshot": "data/raw/pareceres/latest.xml"
     }
   ],
   "summary": {
     "total": 7,
-    "ok": 6,
-    "failed": 1
+    "ok": 7,
+    "failed": 0
   }
 }
