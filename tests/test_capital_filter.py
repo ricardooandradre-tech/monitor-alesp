@@ -94,13 +94,31 @@ class CapitalFilterTests(unittest.TestCase):
         self.assertEqual(filtered[0]["capital_classification"], "direto_capital")
 
 
-    def test_alert_sort_key_handles_invalid_date_without_undefined_cutoff(self):
+    def test_alert_sort_key_handles_invalid_date(self):
         from datetime import date
 
         fallback = date(2026, 12, 19)
         event = {"date": "data inválida", "kind": "Parecer"}
 
-        self.assertEqual(coletor.event_sort_key(event, fallback), (fallback, "Parecer"))
+        self.assertEqual(coletor.event_sort_key(event, fallback), (0, fallback))
+
+    def test_pending_alerts_are_sorted_by_kind_then_date(self):
+        from datetime import date
+
+        fallback = date(2026, 12, 19)
+        events = [
+            {"key": "vote", "kind": "Votação em comissão", "date": "18/12/2026"},
+            {"key": "late_opinion", "kind": "Parecer", "date": "19/12/2026"},
+            {"key": "early_opinion", "kind": "Parecer", "date": "17/12/2026"},
+            {"key": "decision", "kind": "Deliberação em comissão", "date": "18/12/2026"},
+        ]
+
+        ordered = coletor.sort_pending_events(events, fallback)
+
+        self.assertEqual(
+            [event["key"] for event in ordered],
+            ["early_opinion", "late_opinion", "decision", "vote"],
+        )
 
 
 if __name__ == "__main__":
