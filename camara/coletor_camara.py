@@ -120,9 +120,9 @@ def classify_event(matter: dict, description: str) -> str:
             summary,
         ):
             return "homenagem_aprovada"
-        return "votacao_plenaria_aprovacao"
+        return "aprovacao_plenaria_registrada"
     if "deliberação pelas comissões" in normalized:
-        return "deliberacao_comissao"
+        return "deliberacao_comissao_registrada"
     return "outro"
 
 
@@ -130,10 +130,10 @@ def audit_events(payload: bytes) -> dict:
     data = json.loads(payload.decode("utf-8-sig"))
     matters = data if isinstance(data, list) else []
     categories = {
-        "votacao_plenaria_aprovacao": [],
+        "aprovacao_plenaria_registrada": [],
         "homenagem_aprovada": [],
         "parecer_publicado": [],
-        "deliberacao_comissao": [],
+        "deliberacao_comissao_registrada": [],
         "recurso": [],
         "outro": [],
     }
@@ -148,7 +148,9 @@ def audit_events(payload: bytes) -> dict:
                 "number": str(matter.get("Numero", "")),
                 "year": str(matter.get("Ano", "")),
                 "summary": str(matter.get("Ementa", ""))[:500],
-                "date": str(event.get("Data", "")),
+                "# Data do evento de tramitação no SPLegis; não equivale à data da votação.
+                "event_recorded_at": str(event.get("Data", "")),
+                "decision_date": None,
                 "description": description,
                 "category": category,
             }
@@ -161,10 +163,10 @@ def audit_events(payload: bytes) -> dict:
         "counts": counts,
         "categories": categories,
         "classification_notes": {
-            "votacao_plenaria_aprovacao": "O motivo registra aprovação em plenário; não informa, por si só, votação nominal ou placar.",
+            "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
             "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
             "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
-            "deliberacao_comissao": "Motivo registra deliberação pelas comissões; não presumir votação nominal ou resultado específico.",
+            "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
             "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação.",
         },
     }
