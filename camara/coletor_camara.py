@@ -432,8 +432,9 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             candidate["editorial_classification"] = "substantive_review"
         else:
             candidate["editorial_classification"] = "pending_identity_or_summary"
+        matter_identity = candidate.get("matter_identity") or {}
         candidate["message_preview"] = {
-            "heading": candidate.get("matter_identity", {}).get("label") or candidate.get("title"),
+            "heading": matter_identity.get("label") or candidate.get("title"),
             "ementa": candidate.get("ementa"),
             "date": candidate.get("date"),
             "index_date": candidate.get("index_date"),
