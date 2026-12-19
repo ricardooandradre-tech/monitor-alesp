@@ -541,7 +541,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
     result = {"session_search": listing, "session_search_window": {
                   key: value for key, value in paginated.items() if key != "pages"
               }, "session_details": [],
-              "session_votes": [], "vote_details": [], "voting_documents": []}
+              "session_votes": [], "session_ementas": [], "vote_details": [], "voting_documents": []}
     records = paginated["records"]
     result["record_count_in_window"] = len(records)
     result["sample_record_keys"] = sorted(records[0].keys()) if records else []
@@ -554,6 +554,9 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
             continue
         result["session_details"].append(
             fetch_json_probe(host + f"/sessoes-plenarias/{session_id}")
+        )
+        result["session_ementas"].append(
+            fetch_json_probe(host + f"/sessoes-plenarias/{session_id}/ementa")
         )
         votes = fetch_json_probe(host + f"/sessoes-plenarias/{session_id}/votacoes")
         result["session_votes"].append(votes)
