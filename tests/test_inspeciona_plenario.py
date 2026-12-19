@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.inspeciona_plenario import extract_bundle_routes, parse_page
+from scripts.inspeciona_plenario import extract_bundle_routes, parse_page, parse_voting_report_text
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -31,6 +31,30 @@ class PlenaryPageParserTests(unittest.TestCase):
         self.assertIn("/api/sessao-plenaria", routes)
         self.assertIn("/votacoes/nominais", routes)
         self.assertNotIn("/assets/logo.svg", routes)
+
+    def test_parses_official_voting_report_scoreboard(self):
+        text = """Assembleia Legislativa do Estado de São Paulo
+Relatório de Verificação de Votação
+PL 863/26 EMENDAS
+
+48 ª Sessão Extraordinária de 16/12/2026 às 18:42:00
+Votos Sim         68
+Votos Não         0
+Abstenção         0
+Em Branco         0             Aprovado
+Total             69
+"""
+        parsed = parse_voting_report_text(text)
+        self.assertEqual(parsed["title"], "PL 863/26 EMENDAS")
+        self.assertEqual(parsed["session"], "48ª Sessão Extraordinária")
+        self.assertEqual(parsed["session_date"], "16/12/2026")
+        self.assertEqual(parsed["session_time"], "18:42:00")
+        self.assertEqual(parsed["votes_yes"], 68)
+        self.assertEqual(parsed["votes_no"], 0)
+        self.assertEqual(parsed["abstentions"], 0)
+        self.assertEqual(parsed["blank_votes"], 0)
+        self.assertEqual(parsed["total_votes"], 69)
+        self.assertEqual(parsed["result"], "Aprovado")
 
 
 if __name__ == "__main__":
