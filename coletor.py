@@ -267,6 +267,43 @@ def send_telegram_batches(title: str, lines: list[str]) -> None:
         send_telegram(batch)
 
 
+def classify_capital(text: str) -> str:
+    """Filtro conservador para destinação/impacto identificável na capital."""
+    import re, unicodedata
+    norm = unicodedata.normalize("NFKD", " ".join((text or "").split()).lower())
+    norm = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    explicit = re.search(r"municipio de sao paulo|cidade de sao paulo|capital paulista|prefeitura municipal de sao paulo|secretaria municipal de sao paulo|na capital(?: paulista)?|para a capital(?: paulista)?", norm)
+    if re.search(r"voto de congratulacoes|congratulacoes|aniversario do municipio|homenagem", norm) and re.search(r"municipio de sao paulo|cidade de sao paulo|capital paulista", norm):
+        return "homenagem_capital"
+    if re.search(r"hu-usp|hospital universitario da usp", norm) or explicit:
+        return "direto_capital"
+    return "fora_capital"
+
+def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
+    """Inclui proposições da capital e tramitações associadas ao processo."""
+    import re
+    selected = {}
+    for event in events:
+        if event["kind"] == "Nova propositura":
+            category = classify_capital(event.get("text", ""))
+            match = re.search(r"documento\\s+(\\d+)", event.get("text", ""))
+            if category in ("direto_capital", "homenagem_capital") and match:
+                selected[match.group(1)] = category
+                event["capital_classification"] = category
+    filtered = []
+    for event in events:
+        category = event.get("capital_classification") or classify_capital(event.get("text", ""))
+        match = re.search(r"Processo\\s+(\\d+)", event.get("text", ""), re.I)
+        doc = re.search(r"documento\\s+(\\d+)", event.get("text", ""), re.I)
+        linked = (match and match.group(1) in selected) or (doc and doc.group(1) in selected)
+        if category in ("direto_capital", "homenagem_capital"):
+            event["capital_classification"] = category
+            filtered.append(event)
+        elif linked:
+            event["capital_classification"] = selected.get(match.group(1) if match else doc.group(1), "direto_capital")
+            filtered.append(event)
+    return filtered, {"capital_direct": sum(e.get("capital_classification") == "direto_capital" for e in filtered), "capital_homage": sum(e.get("capital_classification") == "homenagem_capital" for e in filtered), "excluded_from_telegram": len(events)-len(filtered), "criterion": "Destinação explícita ao município ou equipamento/localidade identificável na capital; tramitações incluídas quando vinculadas a proposição classificada."}
+
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -297,9 +334,12 @@ def main() -> int:
     ok = sum(x["status"]=="ok" for x in run["sources"])
     failed = len(SOURCES)-ok
     events = build_alert_events(run,target_date)
-    pending = [e for e in events if e["key"] not in notified]
+    capital_events, capital_filter_summary = filter_capital_events(events)
+    pending = [e for e in capital_events if e["key"] not in notified]
     run["summary"] = {"total":len(SOURCES),"ok":ok,"failed":failed,"recent_events_total":len(events),
         "new_events_to_notify":len(pending),"recent_window_days":1 if target_date else 3,"recent_window_start":target_date.isoformat() if target_date else None,"recent_window_timezone":"America/Sao_Paulo"}
+    run["capital_filter_summary"] = capital_filter_summary
+    run["capital_events"] = capital_events
     run["alert_summary"] = {
         "events_by_type":{k:sum(1 for e in events if e["kind"]==k) for k in sorted({e["kind"] for e in events})},
         "pending_by_type":{k:sum(1 for e in pending if e["kind"]==k) for k in sorted({e["kind"] for e in pending})}}
@@ -308,12 +348,12 @@ def main() -> int:
     (REPORTS/"latest.json").write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     try:
         if pending:
-            title = f"Monitor ALESP — atualização legislativa\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo)\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
+            title = f"Monitor ALESP — CAPITAL DE SÃO PAULO\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo)\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
             send_telegram_batches(title,[f"[{e['kind']}] {e['date']}: {e['text']}" for e in pending])
             notified.update(e["key"] for e in pending)
             state_path.write_text(json.dumps({"updated_at":utc_now(),"keys":sorted(notified)[-20000:]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         else:
-            send_telegram(f"Monitor ALESP — coleta {run['collected_at']}\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo).\nFontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\nNenhum evento novo nessa janela.\nRelatório: {report_path.name}")
+            send_telegram(f"Monitor ALESP — coleta {run['collected_at']}\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo).\nFontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\nNenhum evento novo da capital nessa janela.\nRelatório: {report_path.name}")
     except Exception as exc:
         print(f"[ERRO] Telegram: {type(exc).__name__}: {exc}",file=sys.stderr)
         failed += 1
