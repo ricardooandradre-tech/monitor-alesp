@@ -20,8 +20,9 @@ on:
 permissions:
   contents: write
 
+# Compartilhado com o workflow da ALESP para impedir gravações concorrentes.
 concurrency:
-  group: coleta-camara
+  group: coleta-monitoramento-repositorio
   cancel-in-progress: false
 
 jobs:
@@ -55,7 +56,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza relatório da Câmara Municipal"
 
-            # Evita falha quando ALESP e Câmara publicam relatórios ao mesmo tempo.
             for attempt in 1 2 3; do
               git fetch origin main
               if git rebase origin/main; then
@@ -63,9 +63,14 @@ jobs:
                   exit 0
                 fi
               else
-                if [ "$(git diff --name-only --diff-filter=U)" = "data/camara/reports/latest.json" ]; then
+                conflicts="$(git diff --name-only --diff-filter=U)"
+                if [ "$conflicts" = "data/camara/reports/latest.json" ] || [ "$conflicts" = "$(printf 'data/camara/reports/latest.json\ndata/camara/state/tracked_matters.json')" ]; then
                   git checkout --theirs -- data/camara/reports/latest.json
                   git add data/camara/reports/latest.json
+                  if git diff --name-only --diff-filter=U | grep -qx 'data/camara/state/tracked_matters.json'; then
+                    git checkout --theirs -- data/camara/state/tracked_matters.json
+                    git add data/camara/state/tracked_matters.json
+                  fi
                   GIT_EDITOR=true git rebase --continue
                   if git push origin HEAD:main; then
                     exit 0
