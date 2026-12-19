@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -82,6 +82,41 @@ Total                 5
         self.assertTrue(validation["scoreboard_consistent"])
         self.assertEqual(validation["counts"]["obstruction"], 1)
         self.assertEqual(validation["counts"]["no_record"], 1)
+
+
+    def test_normalizes_vote_with_official_session_and_proposal_metadata(self):
+        sessions = [{
+            "payload": {
+                "id": 24240, "titulo": "46ª Sessão Extraordinária",
+                "numero": 46, "tipo": {"nome": "Sessão Extraordinária"},
+                "situacao": {"nome": "Encerrada"},
+                "dtInicio": "2026-12-15T16:50", "dtFim": "2026-12-15T20:00",
+                "legislatura": {"nuLegislatura": 20},
+            }
+        }]
+        documents = [{
+            "session_id": 24240, "proposal_id": 1000688666,
+            "proposal_type": "Projeto de Lei", "proposal_number": 413,
+            "proposal_year": 2026, "proposal_ementa": "Projeto de exemplo",
+            "vote_description": "REQ. MÉTODO DE VOTAÇÃO PL 413/26",
+            "url": "https://www.al.sp.gov.br/legis/docs/exemplo.pdf",
+            "parsed_report": {
+                "votes_yes": 45, "votes_no": 0, "abstentions": 0,
+                "blank_votes": 0, "total_votes": 46, "result": "Aprovado",
+                "individual_voting": {"individual_count": 94, "scoreboard_consistent": True},
+                "individual_records": [{"name": "Deputado Exemplo", "vote": "Sim"}],
+            },
+        }]
+        records = build_normalized_voting_records(sessions, documents)
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["session_title"], "46ª Sessão Extraordinária")
+        self.assertEqual(record["session_start"], "2026-12-15T16:50")
+        self.assertEqual(record["proposal_number"], 413)
+        self.assertEqual(record["vote_category"], "procedural_request")
+        self.assertEqual(record["scoreboard"]["votes_yes"], 45)
+        self.assertTrue(record["individual_voting"]["scoreboard_consistent"])
+        self.assertEqual(record["individual_records"][0]["name"], "Deputado Exemplo")
 
 
 if __name__ == "__main__":
