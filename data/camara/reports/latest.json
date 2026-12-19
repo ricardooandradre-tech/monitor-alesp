@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T12:10:09.848068-03:00",
+  "collected_at": "2026-12-19T12:43:12.616264-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -3584,6 +3584,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3354",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3354.html",
         "title": "Votação Nominal para Prorrogação da sessão por 240 min",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -3793,6 +3795,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3352",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html",
         "title": "Votação Nominal para PLO 7 /2026 , dos Ver EDIR SALES e RICARDO TEIXEIR...",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -4047,6 +4051,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3359.html",
         "title": "Votação Nominal para PL 886 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -4302,6 +4308,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3358",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3358.html",
         "title": "Votação Nominal para PL 859 /2026 , DA MESA DA CÂMARA",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -4537,6 +4545,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3357",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html",
         "title": "Votação Nominal para PL 806 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -4787,6 +4797,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3356",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3356.html",
         "title": "Votação Nominal para DOCREC 979 /2026 , do TCM",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -5027,6 +5039,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7055",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7055.html",
         "title": "Votação Simbólica para PL 873/2026, do  RICARDO NUNES",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -5040,6 +5054,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7056",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7056.html",
         "title": "Votação Simbólica para PL 817/2026, do  RICARDO NUNES",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -5053,6 +5069,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7057",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7057.html",
         "title": "Votação Simbólica para PR 7/2011, do  Ver. CARLOS APOLINARIO (MDB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -5066,6 +5084,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7058",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7058.html",
         "title": "Votação Simbólica para PL 531/2023, do  Ver. JAIR TATTO (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -5079,6 +5099,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7059",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7059.html",
         "title": "Votação Simbólica para PL 293/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -5092,6 +5114,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3355.html",
         "title": "Votação Nominal para PL 163 /2026, da Ver. AMANDA VETTORAZZO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -5332,6 +5356,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3353.html",
         "title": "Votação Nominal para PL 948 /2025, do Ver. GABRIEL ABREU",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -5572,6 +5598,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3202",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3202.html",
         "title": "Votação Nominal para PLO 1 /2023, dos ver. Reis, João Ananias e outros",
         "result": "Pendente de Votação",
         "vote_type": "nominal",
@@ -5809,6 +5837,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3201",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3201.html",
         "title": "Votação Nominal para Adiamento do PL 861 /2026, do EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -6034,6 +6064,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7060",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7060.html",
         "title": "Votação Simbólica para PL 736/2025, do  Ver. ELISEU GABRIEL (PSB)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6047,6 +6079,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7061",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7061.html",
         "title": "Votação Simbólica para PL 857/2025, do  Ver. RUTE COSTA (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6060,6 +6094,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7062",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7062.html",
         "title": "Votação Simbólica para PL 1288/2025, do  Ver. DR. MURILLO LIMA (PP), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6073,6 +6109,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7063",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7063.html",
         "title": "Votação Simbólica para PL 94/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6086,6 +6124,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7064",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7064.html",
         "title": "Votação Simbólica para PL 608/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6099,6 +6139,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7065",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7065.html",
         "title": "Votação Simbólica para PL 740/2025, do  Ver. LUNA ZARATTINI (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6112,6 +6154,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7066",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7066.html",
         "title": "Votação Simbólica para PL 949/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6125,6 +6169,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7067",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7067.html",
         "title": "Votação Simbólica para PL 996/2025, do  Ver. AMANDA PASCHOAL (PSOL), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6138,6 +6184,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7069",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7069.html",
         "title": "Votação Simbólica para PL 267/2016, do  Ver. JOÃO ANANIAS (PT), Ver. REIS...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6151,6 +6199,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7070",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7070.html",
         "title": "Votação Simbólica para PL 989/2025, do  Ver. HÉLIO RODRIGUES (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6164,6 +6214,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7071",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7071.html",
         "title": "Votação Simbólica para PL 469/2022, do  Ver. ELY TERUEL (MDB), Ver. JOÃO ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6177,6 +6229,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7072",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7072.html",
         "title": "Votação Simbólica para PL 460/2024, do  Ver. MANOEL DEL RIO (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6190,6 +6244,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7073",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7073.html",
         "title": "Votação Simbólica para PL 701/2025, do  Ver. AMANDA VETTORAZZO (UNIÃO), V...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6203,6 +6259,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7074",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7074.html",
         "title": "Votação Simbólica para PL 347/2026, do  Ver. EDIR SALES (PSD), Ver. ELY T...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6216,6 +6274,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7075",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7075.html",
         "title": "Votação Simbólica para PL 356/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6229,6 +6289,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7076",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7076.html",
         "title": "Votação Simbólica para PL 448/2026, do  Ver. MARCELO MESSIAS (MDB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6242,6 +6304,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7077",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7077.html",
         "title": "Votação Simbólica para PL 613/2026, do  Ver. ISAC FÉLIX (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6255,6 +6319,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7078",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7078.html",
         "title": "Votação Simbólica para PL 615/2026, do  Ver. NABIL BONDUKI (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6268,6 +6334,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7079",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7079.html",
         "title": "Votação Simbólica para PL 645/2026, do  Ver. SANDRA SANTANA (MDB)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6281,6 +6349,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7080",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7080.html",
         "title": "Votação Simbólica para PL 673/2026, do  Ver. CELSO GIANNAZI (PSOL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6294,6 +6364,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7081",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7081.html",
         "title": "Votação Simbólica para PL 826/2026, do  Ver. SILVÃO LEITE (UNIÃO)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6307,6 +6379,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7082",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7082.html",
         "title": "Votação Simbólica para PR 9/2026, do  Ver. PASTORA SANDRA ALVES (UNIÃO)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6320,6 +6394,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7083",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7083.html",
         "title": "Votação Simbólica para PR 25/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6333,6 +6409,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7084",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7084.html",
         "title": "Votação Simbólica para PDL 121/2025, do  Ver. DRA. SANDRA TADEU (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6346,6 +6424,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7085",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7085.html",
         "title": "Votação Simbólica para PDL 55/2026, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6359,6 +6439,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7086",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7086.html",
         "title": "Votação Simbólica para PDL 79/2026, do  Ver. DRA. SANDRA TADEU (PL), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6372,6 +6454,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7087",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7087.html",
         "title": "Votação Simbólica para PDL 83/2026, do  Ver. DRA. SANDRA TADEU (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6385,6 +6469,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7088",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7088.html",
         "title": "Votação Simbólica para PDL 132/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6398,6 +6484,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7089",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7089.html",
         "title": "Votação Simbólica para PDL 135/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6411,6 +6499,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7090",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7090.html",
         "title": "Votação Simbólica para PDL 136/2026, do  Ver. GILBERTO NASCIMENTO (PL), V...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6424,6 +6514,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7091",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7091.html",
         "title": "Votação Simbólica para PDL 137/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6437,6 +6529,8 @@
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7092",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7092.html",
         "title": "Votação Simbólica para PL 604/2026, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -6450,6 +6544,8 @@
       {
         "app_id": "Nominal-17_12_2026-Extraordinária-106-3211",
         "date": "17/12/2026",
+        "index_date": "17_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_17_12_2026_Extraordin%C3%A1ria_106_Nominal_3211.html",
         "title": "Votação Nominal para Suspensão dos trabalhos por 2 horas",
         "result": "Reprovado",
         "vote_type": "nominal",
@@ -6665,6 +6761,8 @@
       {
         "app_id": "Nominal-17_12_2026-Extraordinária-106-3212",
         "date": "17/12/2026",
+        "index_date": "17_12_2026",
+        "url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_17_12_2026_Extraordin%C3%A1ria_106_Nominal_3212.html",
         "title": "Votação Nominal para PL 752 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -6937,6 +7035,12 @@
     ],
     "validation_note": "A correspondência nominal valida apenas a igualdade entre o placar resumido e a lista individual capturada. Votações simbólicas não possuem lista nominal; data de índice não deve ser confundida com data de decisão sem confirmação adicional."
   },
+  "vote_enrichment_audit": {
+    "queried_matters": 45,
+    "summary_ok": 45,
+    "summary_failed_or_missing": 0,
+    "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva."
+  },
   "vote_alert_candidates": {
     "total": 47,
     "eligible_for_review": 10,
@@ -6945,6 +7049,8 @@
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3354",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3354.html",
         "title": "Votação Nominal para Prorrogação da sessão por 240 min",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -7146,11 +7252,31 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": null,
+        "ementa": null,
+        "promovente": null,
+        "matter_summary_status": "not_applicable",
+        "editorial_classification": "procedural_exclude",
+        "message_preview": {
+          "heading": "Votação Nominal para Prorrogação da sessão por 240 min",
+          "ementa": null,
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 38,
+            "Não": 0
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3354.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3352",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html",
         "title": "Votação Nominal para PLO 7 /2026 , dos Ver EDIR SALES e RICARDO TEIXEIR...",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -7397,11 +7523,37 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PLO",
+          "number": "7",
+          "year": "2026",
+          "label": "PLO 7/2026"
+        },
+        "ementa": "Altera o art. 88 da Lei Orgânica do Município de São Paulo para adequar a denominação da Guarda Civil Metropolitana à nomenclatura de Polícia Municipal de São Paulo, nos termos do art. 144 da Constituição Federal, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PLO&numero=7",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PLO 7/2026",
+          "ementa": "Altera o art. 88 da Lei Orgânica do Município de São Paulo para adequar a denominação da Guarda Civil Metropolitana à nomenclatura de Polícia Municipal de São Paulo, nos termos do art. 144 da Constituição Federal, e dá outras providências.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 47,
+            "Não": 0
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3359.html",
         "title": "Votação Nominal para PL 886 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -7648,11 +7800,37 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "886",
+          "year": "2026",
+          "label": "PL 886/2026"
+        },
+        "ementa": "Aprova novos alinhamentos viários para o perímetro da Operação Urbana Consorciada Água Espraiada, revoga parcialmente os alinhamentos de que trata a Lei nº 13.260, de 28 de dezembro de 2001, revoga os alinhamentos constantes das plantas que especifica e revoga a Lei nº 8.796, de 4 de outubro de 1978.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=886",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 886/2026",
+          "ementa": "Aprova novos alinhamentos viários para o perímetro da Operação Urbana Consorciada Água Espraiada, revoga parcialmente os alinhamentos de que trata a Lei nº 13.260, de 28 de dezembro de 2001, revoga os alinhamentos constantes das plantas que especifica e revoga a Lei nº 8.796, de 4 de outubro de 1978.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 34,
+            "Não": 13
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3359.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3358",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3358.html",
         "title": "Votação Nominal para PL 859 /2026 , DA MESA DA CÂMARA",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -7879,11 +8057,37 @@
             "voto": "Não"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "859",
+          "year": "2026",
+          "label": "PL 859/2026"
+        },
+        "ementa": "Institui a sindicância da vida pregressa como requisito para provimento dos cargos efetivos de nivel superior da Câmara Municipal de São Paulo; dispõe sobre requisitos para designação das funções gratificadas que especifica; prevê a extinção de benefício do art. 9º da Lei nº 18.208, de 19 de dezembro de 2024.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=859",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 859/2026",
+          "ementa": "Institui a sindicância da vida pregressa como requisito para provimento dos cargos efetivos de nivel superior da Câmara Municipal de São Paulo; dispõe sobre requisitos para designação das funções gratificadas que especifica; prevê a extinção de benefício do art. 9º da Lei nº 18.208, de 19 de dezembro de 2024.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 32,
+            "Não": 11
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3358.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3357",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html",
         "title": "Votação Nominal para PL 806 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -8125,11 +8329,37 @@
             "voto": "Não"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "806",
+          "year": "2026",
+          "label": "PL 806/2026"
+        },
+        "ementa": "Institui a sindicância de vida pregressa como etapa eliminatória nos concursos para provimento dos cargos das carreiras de Procurador do Município, Auditor-Fiscal Tributário Municipal, Auditor Municipal de Controle Interno e Fiscal de Posturas Municipais, regidas pelas Leis nº 10.182, de 30 de outubro de 1986, nº 15.510, de 20 de dezembro de 2011, nº 16.193, de 5 de maio de 2015, e nº 17.913, de 17 de fevereiro de 2023, respectivamente.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=806",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 806/2026",
+          "ementa": "Institui a sindicância de vida pregressa como etapa eliminatória nos concursos para provimento dos cargos das carreiras de Procurador do Município, Auditor-Fiscal Tributário Municipal, Auditor Municipal de Controle Interno e Fiscal de Posturas Municipais, regidas pelas Leis nº 10.182, de 30 de outubro de 1986, nº 15.510, de 20 de dezembro de 2011, nº 16.193, de 5 de maio de 2015, e nº 17.913, de 17 de fevereiro de 2023, respectivamente.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 28,
+            "Não": 18
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3356",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3356.html",
         "title": "Votação Nominal para DOCREC 979 /2026 , do TCM",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -8361,11 +8591,31 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": null,
+        "ementa": null,
+        "promovente": null,
+        "matter_summary_status": "not_applicable",
+        "editorial_classification": "pending_identity_or_summary",
+        "message_preview": {
+          "heading": "Votação Nominal para DOCREC 979 /2026 , do TCM",
+          "ementa": null,
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 34,
+            "Não": 10
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3356.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7055",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7055.html",
         "title": "Votação Simbólica para PL 873/2026, do  RICARDO NUNES",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -8373,11 +8623,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "873",
+          "year": "2026",
+          "label": "PL 873/2026"
+        },
+        "ementa": "Altera a Lei nº 13.614, de 2 de julho de 2003, para estabelecer medidas de prevenção de danos e de interferências entre redes e equipamentos de infraestrutura urbana durante a execução de obras e\r\nserviços em vias públicas municipais, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=873",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 873/2026",
+          "ementa": "Altera a Lei nº 13.614, de 2 de julho de 2003, para estabelecer medidas de prevenção de danos e de interferências entre redes e equipamentos de infraestrutura urbana durante a execução de obras e\r\nserviços em vias públicas municipais, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7055.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7056",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7056.html",
         "title": "Votação Simbólica para PL 817/2026, do  RICARDO NUNES",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -8385,11 +8658,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "817",
+          "year": "2026",
+          "label": "PL 817/2026"
+        },
+        "ementa": "Institui o Sistema Municipal de Cultura de São Paulo – SMC-SP, nos termos do art. 216-A da Constituição Federal e da Lei Federal nº 14.835, de 4 de abril de 2024, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=817",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 817/2026",
+          "ementa": "Institui o Sistema Municipal de Cultura de São Paulo – SMC-SP, nos termos do art. 216-A da Constituição Federal e da Lei Federal nº 14.835, de 4 de abril de 2024, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7056.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7057",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7057.html",
         "title": "Votação Simbólica para PR 7/2011, do  Ver. CARLOS APOLINARIO (MDB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -8397,11 +8693,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PR",
+          "number": "7",
+          "year": "2011",
+          "label": "PR 7/2011"
+        },
+        "ementa": "ALTERA DISPOSIÇÃO DA RESOLUÇÃO Nº 2, DE 26 DE ABRIL DE 1991, ACERCA DA PRECEDÊNCIA DAS PROPOSIÇÕES APRESENTADAS, E DÁ OUTRAS PROVIDÊNCIAS.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2011&tipo=PR&numero=7",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PR 7/2011",
+          "ementa": "ALTERA DISPOSIÇÃO DA RESOLUÇÃO Nº 2, DE 26 DE ABRIL DE 1991, ACERCA DA PRECEDÊNCIA DAS PROPOSIÇÕES APRESENTADAS, E DÁ OUTRAS PROVIDÊNCIAS.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7057.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7058",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7058.html",
         "title": "Votação Simbólica para PL 531/2023, do  Ver. JAIR TATTO (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -8409,11 +8728,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "531",
+          "year": "2023",
+          "label": "PL 531/2023"
+        },
+        "ementa": "Denomina o espaço público inominado “Praça Luiz Gonzaga Galdino”, situado no Bairro Vila Silvia – Subprefeitura Penha, e dá outras providências",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2023&tipo=PL&numero=531",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 531/2023",
+          "ementa": "Denomina o espaço público inominado “Praça Luiz Gonzaga Galdino”, situado no Bairro Vila Silvia – Subprefeitura Penha, e dá outras providências",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7058.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7059",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7059.html",
         "title": "Votação Simbólica para PL 293/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -8421,11 +8763,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "293",
+          "year": "2025",
+          "label": "PL 293/2025"
+        },
+        "ementa": "Institui a Política Municipal de Cuidados.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=293",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 293/2025",
+          "ementa": "Institui a Política Municipal de Cuidados.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Simbolica_7059.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3355.html",
         "title": "Votação Nominal para PL 163 /2026, da Ver. AMANDA VETTORAZZO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -8657,11 +9022,37 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "163",
+          "year": "2026",
+          "label": "PL 163/2026"
+        },
+        "ementa": "Dispõe sobre o fomento ao turismo da cidade de São Paulo pela autorização da comercialização e  consumo de bebidas alcoólicas em estádios e arenas esportivas no Município de São Paulo.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=163",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 163/2026",
+          "ementa": "Dispõe sobre o fomento ao turismo da cidade de São Paulo pela autorização da comercialização e  consumo de bebidas alcoólicas em estádios e arenas esportivas no Município de São Paulo.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 32,
+            "Não": 12
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3355.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3353.html",
         "title": "Votação Nominal para PL 948 /2025, do Ver. GABRIEL ABREU",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -8893,11 +9284,37 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "948",
+          "year": "2025",
+          "label": "PL 948/2025"
+        },
+        "ementa": "Altera o Código de Obras e Edificações do Município de São Paulo (Lei nº 16.642/2017 e Decreto nº 57.776/2017) para redefinir parâmetros de utilização de jiraus, ampliando a ocupação máxima permitida para 70% da área do compartimento e fixando o pé-direito máximo em 2,40m.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=948",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 948/2025",
+          "ementa": "Altera o Código de Obras e Edificações do Município de São Paulo (Lei nº 16.642/2017 e Decreto nº 57.776/2017) para redefinir parâmetros de utilização de jiraus, ampliando a ocupação máxima permitida para 70% da área do compartimento e fixando o pé-direito máximo em 2,40m.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 42,
+            "Não": 2
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3353.html"
+        }
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3201",
         "date": "16/12/2026",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3201.html",
         "title": "Votação Nominal para Adiamento do PL 861 /2026, do EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -9114,11 +9531,37 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "861",
+          "year": "2026",
+          "label": "PL 861/2026"
+        },
+        "ementa": "Autoriza a alienação, por meio de licitação, da área pública municipal localizada na Rua Comendador Nestor Pereira, nº 33, Bairro do Canindé, bem como a concessão de área pública municipal situada no mesmo bairro.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=861",
+        "editorial_classification": "procedural_exclude",
+        "message_preview": {
+          "heading": "PL 861/2026",
+          "ementa": "Autoriza a alienação, por meio de licitação, da área pública municipal localizada na Rua Comendador Nestor Pereira, nº 33, Bairro do Canindé, bem como a concessão de área pública municipal situada no mesmo bairro.",
+          "date": "16/12/2026",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 27,
+            "Não": 14
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3201.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7060",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7060.html",
         "title": "Votação Simbólica para PL 736/2025, do  Ver. ELISEU GABRIEL (PSB)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9126,11 +9569,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "736",
+          "year": "2025",
+          "label": "PL 736/2025"
+        },
+        "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir, no Calendário de Eventos da Cidade de São Paulo, o dia do Jornalista Esportivo, a ser comemorado anualmente no dia 16 de Junho e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=736",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 736/2025",
+          "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir, no Calendário de Eventos da Cidade de São Paulo, o dia do Jornalista Esportivo, a ser comemorado anualmente no dia 16 de Junho e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7060.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7061",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7061.html",
         "title": "Votação Simbólica para PL 857/2025, do  Ver. RUTE COSTA (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9138,11 +9604,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "857",
+          "year": "2025",
+          "label": "PL 857/2025"
+        },
+        "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir “O Dia do Perito Judicial”, no Calendário de Eventos do Município de São Paulo, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=857",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 857/2025",
+          "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir “O Dia do Perito Judicial”, no Calendário de Eventos do Município de São Paulo, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7061.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7062",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7062.html",
         "title": "Votação Simbólica para PL 1288/2025, do  Ver. DR. MURILLO LIMA (PP), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9150,11 +9639,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "1288",
+          "year": "2025",
+          "label": "PL 1288/2025"
+        },
+        "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007 para incluir no Calendário de Eventos da Cidade de São Paulo, a “Semana Municipal de Conscientização sobre os Direitos e os Bons-Tratos Animais” e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=1288",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 1288/2025",
+          "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007 para incluir no Calendário de Eventos da Cidade de São Paulo, a “Semana Municipal de Conscientização sobre os Direitos e os Bons-Tratos Animais” e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7062.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7063",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7063.html",
         "title": "Votação Simbólica para PL 94/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9162,11 +9674,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "94",
+          "year": "2025",
+          "label": "PL 94/2025"
+        },
+        "ementa": "Institui aulas de Libras no ambiente escolar no âmbito do Município de São Paulo e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=94",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 94/2025",
+          "ementa": "Institui aulas de Libras no ambiente escolar no âmbito do Município de São Paulo e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7063.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7064",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7064.html",
         "title": "Votação Simbólica para PL 608/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9174,11 +9709,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "608",
+          "year": "2025",
+          "label": "PL 608/2025"
+        },
+        "ementa": "Institui o Dia Municipal de Conscientização sobre o Climatério, Perimenopausa e Menopausa.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=608",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 608/2025",
+          "ementa": "Institui o Dia Municipal de Conscientização sobre o Climatério, Perimenopausa e Menopausa.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7064.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7065",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7065.html",
         "title": "Votação Simbólica para PL 740/2025, do  Ver. LUNA ZARATTINI (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9186,11 +9744,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "740",
+          "year": "2025",
+          "label": "PL 740/2025"
+        },
+        "ementa": "Cria a Rede Municipal de Cursinhos Populares no Município de São Paulo, institui o Comitê Intersetorial da Rede Municipal de Cursinhos Populares e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=740",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 740/2025",
+          "ementa": "Cria a Rede Municipal de Cursinhos Populares no Município de São Paulo, institui o Comitê Intersetorial da Rede Municipal de Cursinhos Populares e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7065.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7066",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7066.html",
         "title": "Votação Simbólica para PL 949/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9198,11 +9779,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "949",
+          "year": "2025",
+          "label": "PL 949/2025"
+        },
+        "ementa": "Altera a Lei nº 14.485 de 19 de julho de 2007, para incluir no Calendário de Eventos da cidade de São Paulo “Dia Municipal de Conscientização Sobre o Uso Racional de Plástico”, a ser celebrado anualmente no dia 05 de junho.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=949",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 949/2025",
+          "ementa": "Altera a Lei nº 14.485 de 19 de julho de 2007, para incluir no Calendário de Eventos da cidade de São Paulo “Dia Municipal de Conscientização Sobre o Uso Racional de Plástico”, a ser celebrado anualmente no dia 05 de junho.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7066.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7067",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7067.html",
         "title": "Votação Simbólica para PL 996/2025, do  Ver. AMANDA PASCHOAL (PSOL), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9210,11 +9814,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "996",
+          "year": "2025",
+          "label": "PL 996/2025"
+        },
+        "ementa": "Altera a Lei n° 14.485, de 19 de julho de 2007, para incluir no Calendário Oficial do Município de São Paulo, o \"Mês do Fevereiro Laranja e Roxo\", a ser comemorado anualmente no mês de fevereiro.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=996",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 996/2025",
+          "ementa": "Altera a Lei n° 14.485, de 19 de julho de 2007, para incluir no Calendário Oficial do Município de São Paulo, o \"Mês do Fevereiro Laranja e Roxo\", a ser comemorado anualmente no mês de fevereiro.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7067.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7069",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7069.html",
         "title": "Votação Simbólica para PL 267/2016, do  Ver. JOÃO ANANIAS (PT), Ver. REIS...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9222,11 +9849,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "267",
+          "year": "2016",
+          "label": "PL 267/2016"
+        },
+        "ementa": "DISPÕE A RESPEITO DO PROGRAMA DE VACINAÇÃO DOS PROFISSIONAIS DA EDUCAÇÃO PÚBLICA MUNICIPAL, E DÁ OUTRAS PROVIDÊNCIAS.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2016&tipo=PL&numero=267",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 267/2016",
+          "ementa": "DISPÕE A RESPEITO DO PROGRAMA DE VACINAÇÃO DOS PROFISSIONAIS DA EDUCAÇÃO PÚBLICA MUNICIPAL, E DÁ OUTRAS PROVIDÊNCIAS.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7069.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7070",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7070.html",
         "title": "Votação Simbólica para PL 989/2025, do  Ver. HÉLIO RODRIGUES (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9234,11 +9884,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "989",
+          "year": "2025",
+          "label": "PL 989/2025"
+        },
+        "ementa": "Denomina o Centro de Educação Infantil (CEI) Parque São Rafael II, localizada na Rua Senador Filinto Muller, Parque São Rafael 391-no Município de São Paulo, como “CEI Beth Carvalho”.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=989",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 989/2025",
+          "ementa": "Denomina o Centro de Educação Infantil (CEI) Parque São Rafael II, localizada na Rua Senador Filinto Muller, Parque São Rafael 391-no Município de São Paulo, como “CEI Beth Carvalho”.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7070.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7071",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7071.html",
         "title": "Votação Simbólica para PL 469/2022, do  Ver. ELY TERUEL (MDB), Ver. JOÃO ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9246,11 +9919,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "469",
+          "year": "2022",
+          "label": "PL 469/2022"
+        },
+        "ementa": "Dispõe sobre a criação do Hospital Público Veterinário de Parelheiros.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2022&tipo=PL&numero=469",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 469/2022",
+          "ementa": "Dispõe sobre a criação do Hospital Público Veterinário de Parelheiros.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7071.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7072",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7072.html",
         "title": "Votação Simbólica para PL 460/2024, do  Ver. MANOEL DEL RIO (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9258,11 +9954,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "460",
+          "year": "2024",
+          "label": "PL 460/2024"
+        },
+        "ementa": "Propõe nomeação do espaço público inominado, como Biblioteca Maria Pereira de Holanda integrado ao complexo CEU Parque do Carmo- João Cândido (Almirante Negro) Situado na Rua Guerra de Aguiar, 63-237 Jardim Nossa Senhora do Carmo, São Paulo- SP 08.270-000",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2024&tipo=PL&numero=460",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 460/2024",
+          "ementa": "Propõe nomeação do espaço público inominado, como Biblioteca Maria Pereira de Holanda integrado ao complexo CEU Parque do Carmo- João Cândido (Almirante Negro) Situado na Rua Guerra de Aguiar, 63-237 Jardim Nossa Senhora do Carmo, São Paulo- SP 08.270-000",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7072.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7073",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7073.html",
         "title": "Votação Simbólica para PL 701/2025, do  Ver. AMANDA VETTORAZZO (UNIÃO), V...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9270,11 +9989,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "701",
+          "year": "2025",
+          "label": "PL 701/2025"
+        },
+        "ementa": "Autoriza o Poder Executivo a utilizar imagens captadas pelo sistema SmartSampa para aplicação de multas por descarte irregular de resíduos sólidos a partir da identificação da placa do veículo infrator, no âmbito do Município de São Paulo.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=701",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 701/2025",
+          "ementa": "Autoriza o Poder Executivo a utilizar imagens captadas pelo sistema SmartSampa para aplicação de multas por descarte irregular de resíduos sólidos a partir da identificação da placa do veículo infrator, no âmbito do Município de São Paulo.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7073.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7074",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7074.html",
         "title": "Votação Simbólica para PL 347/2026, do  Ver. EDIR SALES (PSD), Ver. ELY T...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9282,11 +10024,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "347",
+          "year": "2026",
+          "label": "PL 347/2026"
+        },
+        "ementa": "Autoriza o Poder Executivo a instituir o Programa de Apoio ao Deslocamento Comunitário em Situações de Velório no Município de São Paulo, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=347",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 347/2026",
+          "ementa": "Autoriza o Poder Executivo a instituir o Programa de Apoio ao Deslocamento Comunitário em Situações de Velório no Município de São Paulo, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7074.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7075",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7075.html",
         "title": "Votação Simbólica para PL 356/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9294,11 +10059,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "356",
+          "year": "2026",
+          "label": "PL 356/2026"
+        },
+        "ementa": "Dispõe sobre a criação de medidas de proteção social, renegociação e readequação de débitos no âmbito dos programas habitacionais vinculados ao Sistema de Parceria para Desenvolvimento Habitacional – SPDA na cidade de São Paulo e, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=356",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 356/2026",
+          "ementa": "Dispõe sobre a criação de medidas de proteção social, renegociação e readequação de débitos no âmbito dos programas habitacionais vinculados ao Sistema de Parceria para Desenvolvimento Habitacional – SPDA na cidade de São Paulo e, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7075.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7076",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7076.html",
         "title": "Votação Simbólica para PL 448/2026, do  Ver. MARCELO MESSIAS (MDB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9306,11 +10094,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "448",
+          "year": "2026",
+          "label": "PL 448/2026"
+        },
+        "ementa": "Institui o Selo de Identificação Veicular da Pessoa com Diabetes no Município de São Paulo e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=448",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 448/2026",
+          "ementa": "Institui o Selo de Identificação Veicular da Pessoa com Diabetes no Município de São Paulo e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7076.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7077",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7077.html",
         "title": "Votação Simbólica para PL 613/2026, do  Ver. ISAC FÉLIX (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9318,11 +10129,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "613",
+          "year": "2026",
+          "label": "PL 613/2026"
+        },
+        "ementa": "Acrescenta o nome Professora Lia Felberg à EMEI Pedroso de Moraes, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=613",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 613/2026",
+          "ementa": "Acrescenta o nome Professora Lia Felberg à EMEI Pedroso de Moraes, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7077.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7078",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7078.html",
         "title": "Votação Simbólica para PL 615/2026, do  Ver. NABIL BONDUKI (PT)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9330,11 +10164,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "615",
+          "year": "2026",
+          "label": "PL 615/2026"
+        },
+        "ementa": "Denomina como Rubens Crispim Jr. o logradouro público inominado localizado entre as  Ruas João Fraissat e Armando Brussolo e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=615",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 615/2026",
+          "ementa": "Denomina como Rubens Crispim Jr. o logradouro público inominado localizado entre as  Ruas João Fraissat e Armando Brussolo e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7078.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7079",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7079.html",
         "title": "Votação Simbólica para PL 645/2026, do  Ver. SANDRA SANTANA (MDB)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9342,11 +10199,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "645",
+          "year": "2026",
+          "label": "PL 645/2026"
+        },
+        "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo a Semana Comemorativa de início do evento “Casa Cor”, a ser realizada anualmente na primeira semana de junho.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=645",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 645/2026",
+          "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo a Semana Comemorativa de início do evento “Casa Cor”, a ser realizada anualmente na primeira semana de junho.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7079.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7080",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7080.html",
         "title": "Votação Simbólica para PL 673/2026, do  Ver. CELSO GIANNAZI (PSOL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9354,11 +10234,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "673",
+          "year": "2026",
+          "label": "PL 673/2026"
+        },
+        "ementa": "Cria o Quadrilátero do Rock Nacional no bairro da Pompéia e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=673",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 673/2026",
+          "ementa": "Cria o Quadrilátero do Rock Nacional no bairro da Pompéia e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7080.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7081",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7081.html",
         "title": "Votação Simbólica para PL 826/2026, do  Ver. SILVÃO LEITE (UNIÃO)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9366,11 +10269,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "826",
+          "year": "2026",
+          "label": "PL 826/2026"
+        },
+        "ementa": "Estabelece diretrizes para a implantação de Unidades Digitais de Saúde na rede municipal de saúde, no âmbito da telemedicina disciplinada pela Lei nº 17.718, de 23 de novembro de 2021.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=826",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 826/2026",
+          "ementa": "Estabelece diretrizes para a implantação de Unidades Digitais de Saúde na rede municipal de saúde, no âmbito da telemedicina disciplinada pela Lei nº 17.718, de 23 de novembro de 2021.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7081.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7082",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7082.html",
         "title": "Votação Simbólica para PR 9/2026, do  Ver. PASTORA SANDRA ALVES (UNIÃO)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9378,11 +10304,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PR",
+          "number": "9",
+          "year": "2026",
+          "label": "PR 9/2026"
+        },
+        "ementa": "Dispõe sobre a criação da Frente Parlamentar Cristã no âmbito da Câmara Municipal de São Paulo e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PR&numero=9",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PR 9/2026",
+          "ementa": "Dispõe sobre a criação da Frente Parlamentar Cristã no âmbito da Câmara Municipal de São Paulo e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7082.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7083",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7083.html",
         "title": "Votação Simbólica para PR 25/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9390,11 +10339,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PR",
+          "number": "25",
+          "year": "2026",
+          "label": "PR 25/2026"
+        },
+        "ementa": "Institui o Programa \"Corre com a Câmara\", destinado à realização de corridas de rua promovidas pela Câmara Municipal de São Paulo, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PR&numero=25",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PR 25/2026",
+          "ementa": "Institui o Programa \"Corre com a Câmara\", destinado à realização de corridas de rua promovidas pela Câmara Municipal de São Paulo, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7083.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7084",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7084.html",
         "title": "Votação Simbólica para PDL 121/2025, do  Ver. DRA. SANDRA TADEU (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9402,11 +10374,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "121",
+          "year": "2025",
+          "label": "PDL 121/2025"
+        },
+        "ementa": "Fica revogado o Decreto Legislativo nº 4 de 18 de março de 2015, que dispõe sobre a concessão da Honraria do Titulo de Cidadão Paulistano a João Teixeira de Faria “João de Deus”, e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PDL&numero=121",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 121/2025",
+          "ementa": "Fica revogado o Decreto Legislativo nº 4 de 18 de março de 2015, que dispõe sobre a concessão da Honraria do Titulo de Cidadão Paulistano a João Teixeira de Faria “João de Deus”, e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7084.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7085",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7085.html",
         "title": "Votação Simbólica para PDL 55/2026, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9414,11 +10409,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "55",
+          "year": "2026",
+          "label": "PDL 55/2026"
+        },
+        "ementa": "Concede a honraria Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Excelentíssimo Senhor Carlos Nobre.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=55",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 55/2026",
+          "ementa": "Concede a honraria Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Excelentíssimo Senhor Carlos Nobre.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7085.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7086",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7086.html",
         "title": "Votação Simbólica para PDL 79/2026, do  Ver. DRA. SANDRA TADEU (PL), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9426,11 +10444,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "79",
+          "year": "2026",
+          "label": "PDL 79/2026"
+        },
+        "ementa": "Dispõe sobre a outorga da Salva de Prata à Secretaria Municipal de Segurança Urbana pelo Programa Smart Sampa e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=79",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 79/2026",
+          "ementa": "Dispõe sobre a outorga da Salva de Prata à Secretaria Municipal de Segurança Urbana pelo Programa Smart Sampa e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7086.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7087",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7087.html",
         "title": "Votação Simbólica para PDL 83/2026, do  Ver. DRA. SANDRA TADEU (PL)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9438,11 +10479,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "83",
+          "year": "2026",
+          "label": "PDL 83/2026"
+        },
+        "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo à Profª Débora Denise Dias Garofalo e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=83",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 83/2026",
+          "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo à Profª Débora Denise Dias Garofalo e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7087.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7088",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7088.html",
         "title": "Votação Simbólica para PDL 132/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9450,11 +10514,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "132",
+          "year": "2026",
+          "label": "PDL 132/2026"
+        },
+        "ementa": "Dispõe sobre a outorga da Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Sr. Levi Nantes de Santiago e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=132",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 132/2026",
+          "ementa": "Dispõe sobre a outorga da Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Sr. Levi Nantes de Santiago e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7088.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7089",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7089.html",
         "title": "Votação Simbólica para PDL 135/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9462,11 +10549,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "135",
+          "year": "2026",
+          "label": "PDL 135/2026"
+        },
+        "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Senhor Ricardo de Almeida e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=135",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 135/2026",
+          "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Senhor Ricardo de Almeida e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7089.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7090",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7090.html",
         "title": "Votação Simbólica para PDL 136/2026, do  Ver. GILBERTO NASCIMENTO (PL), V...",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9474,11 +10584,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "136",
+          "year": "2026",
+          "label": "PDL 136/2026"
+        },
+        "ementa": "Concede a honraria Salva de Prata ao Grupo Espártaco.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=136",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 136/2026",
+          "ementa": "Concede a honraria Salva de Prata ao Grupo Espártaco.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7090.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7091",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7091.html",
         "title": "Votação Simbólica para PDL 137/2026, do  Ver. SARGENTO NANTES (PP)",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9486,11 +10619,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PDL",
+          "number": "137",
+          "year": "2026",
+          "label": "PDL 137/2026"
+        },
+        "ementa": "Dispõe sobre a outorga da Medalha Anchieta e Diploma de Gratidão ao Sr. Arnaldo Costa Vargas e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=137",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PDL 137/2026",
+          "ementa": "Dispõe sobre a outorga da Medalha Anchieta e Diploma de Gratidão ao Sr. Arnaldo Costa Vargas e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7091.html"
+        }
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7092",
         "date": "16/12/26",
+        "index_date": "16_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7092.html",
         "title": "Votação Simbólica para PL 604/2026, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
         "result": "Aprovado",
         "vote_type": "symbolic",
@@ -9498,11 +10654,34 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "hold_for_validation"
+        "alert_status": "hold_for_validation",
+        "matter_identity": {
+          "type": "PL",
+          "number": "604",
+          "year": "2026",
+          "label": "PL 604/2026"
+        },
+        "ementa": "Institui o Programa Municipal de Desenvolvimento da Leitura, da Escrita e da Argumentação no âmbito da Rede Municipal\r\nde Ensino, cria a Semana Municipal da Leitura e da Escrita e dá outras providências.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=604",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 604/2026",
+          "ementa": "Institui o Programa Municipal de Desenvolvimento da Leitura, da Escrita e da Argumentação no âmbito da Rede Municipal\r\nde Ensino, cria a Semana Municipal da Leitura e da Escrita e dá outras providências.",
+          "date": "16/12/26",
+          "index_date": "16_12_2026",
+          "result": "Aprovado",
+          "vote_type": "symbolic",
+          "summary": {},
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Simbolica_7092.html"
+        }
       },
       {
         "app_id": "Nominal-17_12_2026-Extraordinária-106-3212",
         "date": "17/12/2026",
+        "index_date": "17_12_2026",
+        "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_17_12_2026_Extraordin%C3%A1ria_106_Nominal_3212.html",
         "title": "Votação Nominal para PL 752 /2026 , DO EXECUTIVO",
         "result": "Aprovado",
         "vote_type": "nominal",
@@ -9765,7 +10944,32 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review"
+        "alert_status": "eligible_for_review",
+        "matter_identity": {
+          "type": "PL",
+          "number": "752",
+          "year": "2026",
+          "label": "PL 752/2026"
+        },
+        "ementa": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
+        "promovente": null,
+        "matter_summary_status": "ok",
+        "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=752",
+        "editorial_classification": "substantive_review",
+        "message_preview": {
+          "heading": "PL 752/2026",
+          "ementa": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
+          "date": "17/12/2026",
+          "index_date": "17_12_2026",
+          "result": "Aprovado",
+          "vote_type": "nominal",
+          "summary": {
+            "Sim": 34,
+            "Não": 15,
+            "Abstenção": 1
+          },
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_17_12_2026_Extraordin%C3%A1ria_106_Nominal_3212.html"
+        }
       }
     ],
     "telegram_sent": false,
