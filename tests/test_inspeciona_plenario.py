@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -117,6 +118,46 @@ Total                 5
         self.assertEqual(record["scoreboard"]["votes_yes"], 45)
         self.assertTrue(record["individual_voting"]["scoreboard_consistent"])
         self.assertEqual(record["individual_records"][0]["name"], "Deputado Exemplo")
+
+
+    def test_fetches_all_pages_for_recent_session_window(self):
+        responses = [
+            {"http_status": 200, "payload": {
+                "content": [{"id": 10}, {"id": 9}],
+                "totalPages": 2, "last": False,
+            }},
+            {"http_status": 200, "payload": {
+                "content": [{"id": 8}],
+                "totalPages": 2, "last": True,
+            }},
+        ]
+        with patch("scripts.inspeciona_plenario.fetch_json_probe",
+                   side_effect=responses) as fetch:
+            result = fetch_recent_session_pages(
+                "https://api.example", "2026-12-15", "2026-12-19",
+                page_size=2, max_pages=5,
+            )
+        self.assertEqual(result["pages_requested"], 2)
+        self.assertEqual([item["id"] for item in result["records"]], [10, 9, 8])
+        self.assertFalse(result["page_limit_reached"])
+        self.assertIn("page=0", fetch.call_args_list[0].args[0])
+        self.assertIn("dataInicial=2026-12-15", fetch.call_args_list[0].args[0])
+        self.assertIn("page=1", fetch.call_args_list[1].args[0])
+
+    def test_recent_session_pagination_deduplicates_records(self):
+        responses = [
+            {"payload": {"content": [{"id": 10}], "totalPages": 2, "last": False}},
+            {"payload": {"content": [{"id": 10}, {"id": 9}],
+                         "totalPages": 2, "last": True}},
+        ]
+        with patch("scripts.inspeciona_plenario.fetch_json_probe",
+                   side_effect=responses):
+            result = fetch_recent_session_pages(
+                "https://api.example", "2026-12-15", "2026-12-19",
+                page_size=2, max_pages=5,
+            )
+        self.assertEqual([item["id"] for item in result["records"]], [10, 9])
+
 
 
 if __name__ == "__main__":
