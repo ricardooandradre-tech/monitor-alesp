@@ -1,0 +1,239 @@
+{
+  "collected_at": "2026-12-19T08:06:52.118596-03:00",
+  "year": "2026",
+  "window_start": "2026-12-17",
+  "sources": {
+    "pautas_sessoes_plenarias": {
+      "status": "ok",
+      "bytes": 2823959,
+      "recent_sessions": 0
+    },
+    "ProjetosReunioesDeComissao_PL": {
+      "status": "ok",
+      "bytes": 809272,
+      "projects": 921
+    },
+    "ProjetosReunioesDeComissao_PLO": {
+      "status": "ok",
+      "bytes": 11094,
+      "projects": 8
+    },
+    "ProjetosReunioesDeComissao_PDL": {
+      "status": "ok",
+      "bytes": 201161,
+      "projects": 151
+    },
+    "ProjetosReunioesDeComissao_PR": {
+      "status": "ok",
+      "bytes": 31330,
+      "projects": 46
+    }
+  },
+  "recent_sessions": [],
+  "committee_project_count": 1126,
+  "committee_samples": [
+    {
+      "type": "PL",
+      "number": "1",
+      "year": "2026",
+      "key": "540627",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "2",
+      "year": "2026",
+      "key": "540628",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "3",
+      "year": "2026",
+      "key": "540629",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "4",
+      "year": "2026",
+      "key": "540631",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "5",
+      "year": "2026",
+      "key": "540769",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "1",
+      "year": "2026",
+      "key": "541453",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "2",
+      "year": "2026",
+      "key": "547783",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "3",
+      "year": "2026",
+      "key": "555012",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "4",
+      "year": "2026",
+      "key": "555681",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "5",
+      "year": "2026",
+      "key": "555721",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "1",
+      "year": "2026",
+      "key": "541035",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "2",
+      "year": "2026",
+      "key": "541468",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "3",
+      "year": "2026",
+      "key": "541735",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "4",
+      "year": "2026",
+      "key": "542031",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "5",
+      "year": "2026",
+      "key": "542005",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "1",
+      "year": "2026",
+      "key": "540607",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "2",
+      "year": "2026",
+      "key": "541027",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "3",
+      "year": "2026",
+      "key": "541119",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "4",
+      "year": "2026",
+      "key": "541406",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "5",
+      "year": "2026",
+      "key": "542069",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    }
+  ],
+  "status": "ok",
+  "telegram_sent": false,
+  "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas."
+}
