@@ -393,9 +393,15 @@ def fetch_matter_summary(matter_type: str, number: str, year: str) -> dict:
 
 def fetch_splegis_voting_modes(matter_type: str, number: str, year: str) -> dict:
     """Consulta o histórico oficial de votações da matéria no SPLegis."""
-    if matter_type != "PL":
+    # Códigos de tipo confirmados em páginas oficiais do SPLegis:
+    # PL=1 e PLO=4. Outros tipos permanecem bloqueados até validação.
+    type_codes = {"PL": "1", "PLO": "4"}
+    type_code = type_codes.get(matter_type)
+    if not type_code:
         return {"status": "unsupported_type", "modes": []}
-    params = urllib.parse.urlencode({"ano": year, "comissao": "", "numero": number, "tipo": "1"})
+    params = urllib.parse.urlencode({
+        "ano": year, "comissao": "", "numero": number, "tipo": type_code
+    })
     url = "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?" + params
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=90) as response:
