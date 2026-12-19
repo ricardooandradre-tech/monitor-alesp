@@ -58,6 +58,22 @@ class TrackingStateTests(unittest.TestCase):
         self.assertEqual(len(result["transitions_detected"]), 1)
         self.assertEqual(result["transitions_detected"][0]["event"], "third_discussion_approved")
 
+    def test_duplicate_candidate_in_same_batch_emits_transition_once(self):
+        self.run_update(candidate("approved_in_first_discussion_not_final"), "2026-12-18T09:00:00-03:00")
+        second = candidate("approved_in_second_discussion")
+        result = self.run_update([second, dict(second)], "2026-12-19T09:00:00-03:00")
+        self.assertEqual(len(result["transitions_detected"]), 1)
+        state = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["matters"]["PL 886/2026"]["stage_rank"], 2)
+
+    def test_unverified_observation_does_not_regress_first_discussion_status(self):
+        self.run_update(candidate("approved_in_first_discussion_not_final"), "2026-12-18T09:00:00-03:00")
+        self.run_update(candidate("stage_unverified"), "2026-12-19T09:00:00-03:00")
+        state = json.loads(self.state_path.read_text(encoding="utf-8"))
+        matter = state["matters"]["PL 886/2026"]
+        self.assertEqual(matter["stage_rank"], 1)
+        self.assertEqual(matter["last_stage"], "approved_in_first_discussion_not_final")
+        self.assertEqual(matter["tracking_status"], "awaiting_second_discussion")
     def test_incomplete_later_observation_does_not_regress_confirmed_stage(self):
         self.run_update(candidate("approved_in_second_discussion"), "2026-12-18T09:00:00-03:00")
         incomplete = candidate("stage_unverified")
