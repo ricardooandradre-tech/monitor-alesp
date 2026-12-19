@@ -1,0 +1,53 @@
+name: Coleta Câmara Municipal SP
+
+on:
+  workflow_dispatch:
+    inputs:
+      ano:
+        description: "Ano legislativo (vazio = ano atual)"
+        required: false
+        default: ""
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "camara/**"
+      - ".github/workflows/coleta-camara.yml"
+  schedule:
+    # 12:00 UTC = 09:00 em São Paulo
+    - cron: "0 12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-camara
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar coleta exploratória
+        env:
+          CAMARA_TARGET_YEAR: ${{ inputs.ano }}
+        run: python camara/coletor_camara.py
+      - name: Salvar relatório
+        if: always()
+        run: |
+          mkdir -p data/camara/reports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/camara/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza relatório da Câmara Municipal"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
