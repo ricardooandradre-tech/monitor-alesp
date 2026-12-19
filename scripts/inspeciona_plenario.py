@@ -500,7 +500,7 @@ def extract_session_decisions(session_details: list[dict]) -> list[dict]:
     for response in session_details:
         detail = response.get("payload") or {}
         summary = detail.get("ementa") or ""
-        pattern = r"(?is)(?:^|[.\\n])\\s*([^ .\\n][^.\\n]*?coloca em votação[^.\\n]*?(?:declara aprovado|declara aprovada|declara rejeitado|declara rejeitada)[^.\\n]*)"
+        pattern = r"(?is)(?:^|[.\\n])\\s*([^\\n.]*?\\bcoloca em votação[^\\n.]*?\\bdeclara (?:aprovado|aprovada|rejeitado|rejeitada)[^\\n.]*)"
         for match in re.finditer(pattern, summary):
             raw = match.group(1).strip()
             plain = unescape(re.sub(r"<[^>]+>", " ", raw))
