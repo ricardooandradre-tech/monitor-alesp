@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T19:18:41.053910+00:00",
+  "collected_at": "2026-12-19T19:38:59.354691+00:00",
   "target_date": null,
   "sources": [
     {
@@ -1596,7 +1596,7 @@
           "dtPublicacao": "17/12/2026"
         }
       ],
-      "elapsed_seconds": 59.99,
+      "elapsed_seconds": 56.47,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -1640,7 +1640,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 36.12,
+      "elapsed_seconds": 29.44,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -1681,7 +1681,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 6.83,
+      "elapsed_seconds": 4.9,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -3935,7 +3935,7 @@
           "nrOrdem": "1"
         }
       ],
-      "elapsed_seconds": 223.91,
+      "elapsed_seconds": 250.19,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -3985,7 +3985,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 3.48,
+      "elapsed_seconds": 2.06,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -4053,7 +4053,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 23.5,
+      "elapsed_seconds": 30.69,
       "snapshot": "data/raw/pareceres/latest.xml"
     },
     {
@@ -4097,7 +4097,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 13.02,
+      "elapsed_seconds": 23.64,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     }
   ],
