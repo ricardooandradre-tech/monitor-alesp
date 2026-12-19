@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import re
 import html
 import urllib.parse
@@ -698,10 +699,19 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
     state["version"] = 1
     state["updated_at"] = collected_at
     state["matters"] = matters
-    TRACKING_STATE_PATH.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+    # Grava em arquivo temporário no mesmo diretório e substitui atomicamente
+    # para evitar deixar o JSON truncado se o processo for interrompido durante a escrita.
+    with tempfile.NamedTemporaryFile(
+        mode="w",
         encoding="utf-8",
-    )
+        dir=STATE_DIR,
+        prefix=f".{TRACKING_STATE_PATH.name}.",
+        suffix=".tmp",
+        delete=False,
+    ) as temporary_file:
+        temporary_file.write(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+        temporary_path = Path(temporary_file.name)
+    os.replace(temporary_path, TRACKING_STATE_PATH)
     counts = {}
     for item in matters.values():
         status = item.get("tracking_status", "unknown")
