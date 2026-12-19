@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T09:39:27.537022-03:00",
+  "collected_at": "2026-12-19T09:47:58.865128-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -27,6 +27,21 @@
       "status": "ok",
       "bytes": 31330,
       "projects": 46
+    },
+    "auditoria_comissoes_PL_2023": {
+      "status": "ok",
+      "bytes": 1550197,
+      "target_projects_found": 1
+    },
+    "auditoria_comissoes_PL_2025": {
+      "status": "ok",
+      "bytes": 2046370,
+      "target_projects_found": 5
+    },
+    "auditoria_comissoes_PL_2026": {
+      "status": "ok",
+      "bytes": 809272,
+      "target_projects_found": 2
     },
     "fases_deliberacao_2026": {
       "status": "ok",
@@ -304,6 +319,574 @@
   "status": "ok",
   "telegram_sent": false,
   "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
+  "committee_target_audit": [
+    {
+      "type": "PL",
+      "number": "595",
+      "year": "2023",
+      "key": "460110",
+      "xml_data": {
+        "Chave": "460110",
+        "Tipo": "PL",
+        "Numero": "595",
+        "Ano": "2023",
+        "Encaminhamentos": {
+          "Encaminhamento": [
+            {
+              "Sequencia": "1",
+              "Data": "2023-10-18T18:48:08",
+              "Comissoes": {
+                "Comissao": [
+                  {
+                    "Chave": "131863",
+                    "Ordem": "1",
+                    "Nome": "CCJ",
+                    "Relator": "Ver. ALESSANDRO GUEDES (PT)",
+                    "NomePolitico": "ALESSANDRO GUEDES",
+                    "NomeCompleto": "ALESSANDRO GUEDES DOS SANTOS",
+                    "Relatorio": {
+                      "Numero": "785",
+                      "Ano": "2024"
+                    },
+                    "DataParecer": "2024-05-22T14:00:00",
+                    "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                  },
+                  {
+                    "Chave": "133423",
+                    "Ordem": "2",
+                    "Nome": "URB",
+                    "Relator": "Ver. DANILO DO POSTO DE SAÚDE (PODE)",
+                    "NomePolitico": "DANILO DO POSTO DE SAÚDE",
+                    "NomeCompleto": "DANILO ERRERIA CORTEZ DE SOUZA"
+                  }
+                ]
+              }
+            },
+            {
+              "Sequencia": "2",
+              "Data": "2025-02-18T16:51:40",
+              "Comissoes": {
+                "Comissao": [
+                  {
+                    "Chave": "138124",
+                    "Ordem": "3",
+                    "Nome": "FIN",
+                    "Relator": "Ver. ANA CAROLINA OLIVEIRA (PODE)",
+                    "NomePolitico": "ANA CAROLINA OLIVEIRA",
+                    "NomeCompleto": "ANA CAROLINA CUNHA DE OLIVEIRA FRANCOMANO",
+                    "Relatorio": {
+                      "Numero": "2458",
+                      "Ano": "2026"
+                    },
+                    "DataParecer": "2026-12-16T10:30:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  },
+                  {
+                    "Chave": "135923",
+                    "Ordem": "1",
+                    "Nome": "URB",
+                    "Relator": "Ver. DR. MURILLO LIMA (PP)",
+                    "NomePolitico": "DR. MURILLO LIMA",
+                    "NomeCompleto": "MURILLO DE OLIVEIRA LIMA",
+                    "Relatorio": {
+                      "Numero": "828",
+                      "Ano": "2025"
+                    },
+                    "DataParecer": "2025-05-28T13:00:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  },
+                  {
+                    "Chave": "137300",
+                    "Ordem": "2",
+                    "Nome": "EDUC",
+                    "Relator": "Ver. GEORGE HATO (MDB)",
+                    "NomePolitico": "GEORGE HATO",
+                    "NomeCompleto": "GEORGE VATUTIN HATO",
+                    "Relatorio": {
+                      "Numero": "1445",
+                      "Ano": "2025"
+                    },
+                    "DataParecer": "2025-08-13T14:00:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>460110</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>595</ns0:Numero>\n    <ns0:Ano>2023</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2023-10-18T18:48:08</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>131863</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. ALESSANDRO GUEDES (PT)</ns0:Relator>\n            <ns0:NomePolitico>ALESSANDRO GUEDES</ns0:NomePolitico>\n            <ns0:NomeCompleto>ALESSANDRO GUEDES DOS SANTOS</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>785</ns0:Numero>\n              <ns0:Ano>2024</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2024-05-22T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>133423</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n            <ns0:Relator>Ver. DANILO DO POSTO DE SAÚDE (PODE)</ns0:Relator>\n            <ns0:NomePolitico>DANILO DO POSTO DE SAÚDE</ns0:NomePolitico>\n            <ns0:NomeCompleto>DANILO ERRERIA CORTEZ DE SOUZA</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>2</ns0:Sequencia>\n        <ns0:Data>2025-02-18T16:51:40</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>138124</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. ANA CAROLINA OLIVEIRA (PODE)</ns0:Relator>\n            <ns0:NomePolitico>ANA CAROLINA OLIVEIRA</ns0:NomePolitico>\n            <ns0:NomeCompleto>ANA CAROLINA CUNHA DE OLIVEIRA FRANCOMANO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2458</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>135923</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n            <ns0:Relator>Ver. DR. MURILLO LIMA (PP)</ns0:Relator>\n            <ns0:NomePolitico>DR. MURILLO LIMA</ns0:NomePolitico>\n            <ns0:NomeCompleto>MURILLO DE OLIVEIRA LIMA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>828</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-05-28T13:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>137300</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. GEORGE HATO (MDB)</ns0:Relator>\n            <ns0:NomePolitico>GEORGE HATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GEORGE VATUTIN HATO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1445</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-08-13T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "940",
+      "year": "2025",
+      "key": "523007",
+      "xml_data": {
+        "Chave": "523007",
+        "Tipo": "PL",
+        "Numero": "940",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-08-21T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "138660",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. ALESSANDRO GUEDES (PT)",
+                  "NomePolitico": "ALESSANDRO GUEDES",
+                  "NomeCompleto": "ALESSANDRO GUEDES DOS SANTOS",
+                  "Relatorio": {
+                    "Numero": "2868",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-11-26T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141571",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. MAJOR PALUMBO (PP)",
+                  "NomePolitico": "MAJOR PALUMBO",
+                  "NomeCompleto": "MARCOS DAS NEVES PALUMBO",
+                  "Relatorio": {
+                    "Numero": "2390",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "139729",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. GEORGE HATO (MDB)",
+                  "NomePolitico": "GEORGE HATO",
+                  "NomeCompleto": "GEORGE VATUTIN HATO",
+                  "Relatorio": {
+                    "Numero": "1140",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>523007</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>940</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-08-21T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>138660</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. ALESSANDRO GUEDES (PT)</ns0:Relator>\n            <ns0:NomePolitico>ALESSANDRO GUEDES</ns0:NomePolitico>\n            <ns0:NomeCompleto>ALESSANDRO GUEDES DOS SANTOS</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2868</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-11-26T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141571</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. MAJOR PALUMBO (PP)</ns0:Relator>\n            <ns0:NomePolitico>MAJOR PALUMBO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MARCOS DAS NEVES PALUMBO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2390</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139729</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. GEORGE HATO (MDB)</ns0:Relator>\n            <ns0:NomePolitico>GEORGE HATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GEORGE VATUTIN HATO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1140</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1125",
+      "year": "2025",
+      "key": "528285",
+      "xml_data": {
+        "Chave": "528285",
+        "Tipo": "PL",
+        "Numero": "1125",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-09-24T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139240",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "2793",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-11-26T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141561",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2446",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "139727",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. ADRILLES JORGE (UNIÃO)",
+                  "NomePolitico": "ADRILLES JORGE",
+                  "NomeCompleto": "Adrilles Reis Jorge",
+                  "Relatorio": {
+                    "Numero": "1166",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>528285</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1125</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-09-24T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139240</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2793</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-11-26T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141561</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2446</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139727</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. ADRILLES JORGE (UNIÃO)</ns0:Relator>\n            <ns0:NomePolitico>ADRILLES JORGE</ns0:NomePolitico>\n            <ns0:NomeCompleto>Adrilles Reis Jorge</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1166</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1235",
+      "year": "2025",
+      "key": "531106",
+      "xml_data": {
+        "Chave": "531106",
+        "Tipo": "PL",
+        "Numero": "1235",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-10-16T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139361",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "3015",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-12-10T14:00:00",
+                  "Conclusao": "LEGALIDADE"
+                },
+                {
+                  "Chave": "141233",
+                  "Ordem": "4",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2447",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL"
+                },
+                {
+                  "Chave": "139937",
+                  "Ordem": "2",
+                  "Nome": "ECON",
+                  "Relator": "Ver. KENJI ITO (PODE)",
+                  "NomePolitico": "KENJI ITO",
+                  "NomeCompleto": "MÁRCIO KENJI ITO",
+                  "Relatorio": {
+                    "Numero": "281",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-04-01T13:00:00",
+                  "Conclusao": "FAVORÁVEL"
+                },
+                {
+                  "Chave": "140740",
+                  "Ordem": "3",
+                  "Nome": "SAUDE",
+                  "Relator": "Ver. ROBERTO TRÍPOLI (PV)",
+                  "NomePolitico": "ROBERTO TRÍPOLI",
+                  "NomeCompleto": "JOSE ROBERTO N. A. TRIPOLI",
+                  "Relatorio": {
+                    "Numero": "674",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-06T14:00:00",
+                  "Conclusao": "FAVORÁVEL"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>531106</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1235</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-10-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139361</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>3015</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-12-10T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141233</ns0:Chave>\n            <ns0:Ordem>4</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2447</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139937</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>ECON</ns0:Nome>\n            <ns0:Relator>Ver. KENJI ITO (PODE)</ns0:Relator>\n            <ns0:NomePolitico>KENJI ITO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MÁRCIO KENJI ITO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>281</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-04-01T13:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>140740</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>SAUDE</ns0:Nome>\n            <ns0:Relator>Ver. ROBERTO TRÍPOLI (PV)</ns0:Relator>\n            <ns0:NomePolitico>ROBERTO TRÍPOLI</ns0:NomePolitico>\n            <ns0:NomeCompleto>JOSE ROBERTO N. A. TRIPOLI</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>674</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-06T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1393",
+      "year": "2025",
+      "key": "535248",
+      "xml_data": {
+        "Chave": "535248",
+        "Tipo": "PL",
+        "Numero": "1393",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-11-12T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139673",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. THAMMY MIRANDA (PSD)",
+                  "NomePolitico": "THAMMY MIRANDA",
+                  "NomeCompleto": "THAMMY BRITO DE MIRANDA E SILV",
+                  "Relatorio": {
+                    "Numero": "3148",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2026-04-15T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141564",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2448",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "140881",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1071",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>535248</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1393</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-11-12T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139673</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. THAMMY MIRANDA (PSD)</ns0:Relator>\n            <ns0:NomePolitico>THAMMY MIRANDA</ns0:NomePolitico>\n            <ns0:NomeCompleto>THAMMY BRITO DE MIRANDA E SILV</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>3148</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-04-15T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141564</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2448</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>140881</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1071</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1481",
+      "year": "2025",
+      "key": "537658",
+      "xml_data": {
+        "Chave": "537658",
+        "Tipo": "PL",
+        "Numero": "1481",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-12-04T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140143",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. LUCAS PAVANATO (PL)",
+                  "NomePolitico": "LUCAS PAVANATO",
+                  "NomeCompleto": "LUCAS PAVANATO DE OLIVEIRA",
+                  "Relatorio": {
+                    "Numero": "955",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-27T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142243",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2449",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141450",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. CRIS MONTEIRO (NOVO)",
+                  "NomePolitico": "CRIS MONTEIRO",
+                  "NomeCompleto": "CRISTINA PEREIRA MONTEIRO",
+                  "Relatorio": {
+                    "Numero": "1670",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>537658</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1481</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-12-04T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140143</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. LUCAS PAVANATO (PL)</ns0:Relator>\n            <ns0:NomePolitico>LUCAS PAVANATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>LUCAS PAVANATO DE OLIVEIRA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>955</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-27T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142243</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2449</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141450</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. CRIS MONTEIRO (NOVO)</ns0:Relator>\n            <ns0:NomePolitico>CRIS MONTEIRO</ns0:NomePolitico>\n            <ns0:NomeCompleto>CRISTINA PEREIRA MONTEIRO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1670</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "225",
+      "year": "2026",
+      "key": "545281",
+      "xml_data": {
+        "Chave": "545281",
+        "Tipo": "PL",
+        "Numero": "225",
+        "Ano": "2026",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2026-03-19T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140563",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "498",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142246",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. ANDRÉ SANTOS (REPUBLICANOS)",
+                  "NomePolitico": "ANDRÉ SANTOS",
+                  "NomeCompleto": "ANDRÉ LUIZ SANTOS ESTEVES",
+                  "Relatorio": {
+                    "Numero": "2387",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141585",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1740",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>545281</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>225</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-03-19T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140563</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>498</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142246</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. ANDRÉ SANTOS (REPUBLICANOS)</ns0:Relator>\n            <ns0:NomePolitico>ANDRÉ SANTOS</ns0:NomePolitico>\n            <ns0:NomeCompleto>ANDRÉ LUIZ SANTOS ESTEVES</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2387</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141585</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1740</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "248",
+      "year": "2026",
+      "key": "546334",
+      "xml_data": {
+        "Chave": "546334",
+        "Tipo": "PL",
+        "Numero": "248",
+        "Ano": "2026",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2026-04-16T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140833",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "746",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-13T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142250",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. MAJOR PALUMBO (PP)",
+                  "NomePolitico": "MAJOR PALUMBO",
+                  "NomeCompleto": "MARCOS DAS NEVES PALUMBO",
+                  "Relatorio": {
+                    "Numero": "2465",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141236",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1683",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>546334</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>248</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-04-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140833</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>746</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-13T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142250</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. MAJOR PALUMBO (PP)</ns0:Relator>\n            <ns0:NomePolitico>MAJOR PALUMBO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MARCOS DAS NEVES PALUMBO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2465</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141236</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1683</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    }
+  ],
   "deliberation_audit": {
     "projects_with_results": 162,
     "result_count": 206,
