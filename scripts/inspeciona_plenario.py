@@ -503,11 +503,6 @@ def extract_session_decisions(session_ementas: list[dict],
         if detail.get("id") is not None:
             titles[detail["id"]] = detail.get("titulo")
     decisions = []
-    decision_pattern = re.compile(
-        r"(?is)\bcoloca em votação\b.*?\bdeclara\s+"
-        r"(aprovad[oa]s?|rejeitad[oa]s?)\b"
-        r".*?(?=\bcoloca em votação\b|$)"
-    )
     proposal_pattern = re.compile(
         r'<a[^>]+href="/propositura/(\d+)"[^>]*>(.*?)</a>', re.I | re.S
     )
@@ -517,12 +512,14 @@ def extract_session_decisions(session_ementas: list[dict],
             continue
         for row in rows:
             raw = row.get("ementa") or ""
-            for match in decision_pattern.finditer(raw):
-                segment = match.group(0).strip()
+            for segment in re.split(r"(?i)(?=\\bcoloca em votação\\b)", raw):
+                if not re.match(r"(?i)^\\s*coloca em votação\\b", segment):
+                    continue
+                segment = segment.strip()
                 plain = unescape(re.sub(r"<[^>]+>", " ", segment))
                 plain = " ".join(plain.split())
                 outcome_match = re.search(
-                    r"\bdeclara\s+(aprovad[oa]s?|rejeitad[oa]s?)\b",
+                    r"\\bdeclara\\s+(aprovad[oa]s?|rejeitad[oa]s?)\\b",
                     plain, re.I
                 )
                 if not outcome_match:
