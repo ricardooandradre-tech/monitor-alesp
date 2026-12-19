@@ -123,7 +123,7 @@ def inspect_bundle(url: str) -> dict:
                 for marker in ("sessao-plenaria-api", "votacao-deputados")
             ) else None
             endpoint_contexts = []
-            for marker in ("sessoes-plenarias", "/votacao/", "votacoes"):
+            for marker in ("sessoes-plenarias", "/votacao/", "votacoes", "propositura", "proposicao", "documento", "processo"):
                 for match in list(re.finditer(re.escape(marker), source, re.I))[:12]:
                     endpoint_contexts.append(source[max(0, match.start()-500):min(len(source), match.end()+900)])
             return {"url": response.geturl(), "http_status": response.status,
@@ -639,7 +639,7 @@ def inspect() -> dict:
     chunk_urls = []
     for bundle in bundles:
         for path in bundle.get("referenced_js", []):
-            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view")):
+            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view", "processo-view", "documento-view")):
                 url = urljoin(BASE + "/legis-web-files/", path.split("/")[-1])
                 if url not in seen:
                     seen.add(url)
