@@ -34,6 +34,43 @@ def fetch_xml(method: str, params: dict[str, str]) -> bytes:
     ET.fromstring(payload)
     return payload
 
+def fetch_payload(method: str, params: dict[str, str]) -> bytes:
+    """Obtém a resposta sem presumir XML: operações com sufixo JSON retornam JSON."""
+    query = urllib.parse.urlencode(params)
+    url = f"{BASE}/{method}?{query}"
+    req = urllib.request.Request(url, headers=HEADERS, headers=None) if False else urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=90) as response:
+        payload = response.read()
+        content_type = response.headers.get("Content-Type", "")
+    if not payload:
+        raise RuntimeError(f"{method}: resposta vazia")
+    return payload
+
+
+def inspect_structured_payload(payload: bytes) -> dict:
+    """Registra tipo e amostra sem classificar eventos antes de validar o esquema."""
+    text = payload.decode("utf-8-sig", errors="replace").strip()
+    try:
+        data = json.loads(text)
+        if isinstance(data, list):
+            sample = data[:2]
+            count = len(data)
+        elif isinstance(data, dict):
+            sample = data
+            count = len(data)
+        else:
+            sample = data
+            count = None
+        return {"format": "json", "top_level_type": type(data).__name__,
+                "item_count": count, "sample": sample}
+    except json.JSONDecodeError:
+        root = ET.fromstring(payload)
+        nodes = list(root)
+        return {"format": "xml", "root": local_name(root.tag),
+                "child_count": len(nodes),
+                "sample_xml": ET.tostring(nodes[0], encoding="unicode")[:8000] if nodes
+                else ET.tostring(root, encoding="unicode")[:8000]}
+
 
 def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
@@ -160,22 +197,20 @@ def main() -> int:
             report["status"] = "partial"
             print(f"[ERRO] {name}: {exc}")
 
-    # Diagnóstico de deliberações plenárias e eventos recentes.
-    # Mantém os XMLs brutos e registra a estrutura antes de qualquer classificação.
+    # Diagnóstico das operações JSON de deliberações plenárias e eventos.
+    # A documentação distingue essas operações JSON das operações XML; por isso
+    # a resposta é inspecionada sem forçar ET.fromstring.
     for method, params, label in (
         ("FasesDeDeliberacaoJSON", {"ano": year}, f"fases_deliberacao_{year}"),
     ):
         try:
-            payload = fetch_xml(method, params)
-            (RAW / f"{label}.xml").write_bytes(payload)
-            root = ET.fromstring(payload)
-            nodes = [n for n in root.iter() if local_name(n.tag).lower() in {"projeto", "deliberacao", "fase"}]
+            payload = fetch_payload(method, params)
+            (RAW / f"{label}.json").write_bytes(payload)
+            details = inspect_structured_payload(payload)
             report["sources"][label] = {
-                "status": "ok", "bytes": len(payload), "candidate_nodes": len(nodes),
-                "root": local_name(root.tag),
-                "sample_xml": ET.tostring(nodes[0], encoding="unicode")[:8000] if nodes else ET.tostring(root, encoding="unicode")[:8000],
+                "status": "ok", "bytes": len(payload), **details
             }
-            print(f"[OK] {method}: {len(nodes)} nós candidatos")
+            print(f"[OK] {method}: formato={details['format']}")
         except Exception as exc:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
@@ -186,15 +221,13 @@ def main() -> int:
         date_text = event_date.isoformat()
         label = f"eventos_{date_text}"
         try:
-            payload = fetch_xml("MateriasEventosJSON", {"dataPesquisa": date_text})
-            (RAW / f"{label}.xml").write_bytes(payload)
-            root = ET.fromstring(payload)
-            materias = [n for n in root.iter() if local_name(n.tag).lower() == "materia"]
+            payload = fetch_payload("MateriasEventosJSON", {"dataPesquisa": date_text})
+            (RAW / f"{label}.json").write_bytes(payload)
+            details = inspect_structured_payload(payload)
             report["sources"][label] = {
-                "status": "ok", "bytes": len(payload), "materias": len(materias),
-                "sample_xml": ET.tostring(materias[0], encoding="unicode")[:8000] if materias else ET.tostring(root, encoding="unicode")[:3000],
+                "status": "ok", "bytes": len(payload), **details
             }
-            print(f"[OK] MateriasEventosJSON {date_text}: {len(materias)} matérias")
+            print(f"[OK] MateriasEventosJSON {date_text}: formato={details['format']}")
         except Exception as exc:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
