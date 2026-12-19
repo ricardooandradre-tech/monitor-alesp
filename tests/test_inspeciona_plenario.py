@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.inspeciona_plenario import extract_bundle_routes, parse_page, parse_voting_report_text
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -58,6 +58,30 @@ Total                 69
         self.assertEqual(parsed["president_votes"], 1)
         self.assertEqual(parsed["total_votes"], 69)
         self.assertEqual(parsed["result"], "Aprovado")
+
+
+    def test_extracts_both_columns_of_individual_votes_and_reconciles_scoreboard(self):
+        text = """Parlamentar                          Partido       Voto                Parlamentar                          Partido     Voto
+L  ANA CAROLINA SERRA                FED PSDB/CIDSim                     BRUNO ZAMBELLI                     PL           Não
+   CARLOS GIANNAZI                   FED PSOL/REDENão                    CONTE LOPES                        PL           Obstrução
+   PAULA B. FEMINISTA                FED PSOL/REDESim                    ANDRÉ DO PRADO                     PL           ---
+Votos Sim             2
+Votos Não             2
+Abstenção             0
+Total                 5
+"""
+        records = parse_individual_voting_records(text)
+        self.assertEqual(len(records), 6)
+        self.assertEqual(records[0]["name"], "ANA CAROLINA SERRA")
+        self.assertEqual(records[0]["marker"], "L")
+        self.assertEqual(records[0]["party"], "FED PSDB/CID")
+        self.assertEqual(records[0]["vote"], "Sim")
+        self.assertEqual(records[1]["name"], "BRUNO ZAMBELLI")
+        scoreboard = {"votes_yes": 2, "votes_no": 2, "abstentions": 0}
+        validation = validate_individual_voting_records(records, scoreboard)
+        self.assertTrue(validation["scoreboard_consistent"])
+        self.assertEqual(validation["counts"]["obstruction"], 1)
+        self.assertEqual(validation["counts"]["no_record"], 1)
 
 
 if __name__ == "__main__":
