@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.inspeciona_plenario import parse_page
+from scripts.inspeciona_plenario import extract_bundle_routes, parse_page
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -24,6 +24,13 @@ class PlenaryPageParserTests(unittest.TestCase):
                             "https://www.al.sp.gov.br/sessao-plenaria/24249/")
         self.assertEqual(parsed["links"][0]["url"],
                          "https://www.al.sp.gov.br/sessao-plenaria/documento.pdf")
+
+    def test_extracts_relevant_routes_from_spa_bundle(self):
+        source = 'const a="/api/sessao-plenaria"; const b="/votacoes/nominais"; const c="/assets/logo.svg";'
+        routes = extract_bundle_routes(source)
+        self.assertIn("/api/sessao-plenaria", routes)
+        self.assertIn("/votacoes/nominais", routes)
+        self.assertNotIn("/assets/logo.svg", routes)
 
 
 if __name__ == "__main__":
