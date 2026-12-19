@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T08:34:16.075986-03:00",
+  "collected_at": "2026-12-19T08:35:49.975445-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -29,20 +29,129 @@
       "projects": 46
     },
     "fases_deliberacao_2026": {
-      "status": "error",
-      "error": "syntax error: line 1, column 0"
+      "status": "ok",
+      "bytes": 55166,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 162,
+      "sample": [
+        {
+          "chave": "541735",
+          "tipo": "PDL",
+          "_tipo": 2,
+          "numero": 3,
+          "ano": 2026,
+          "leitura": "2026-02-12T00:00:00",
+          "deliberacoes": [
+            {
+              "resultado": "Aprovado em discussão única - Sessão Virtual 11, Legislatura 19 em 07/05/2026."
+            }
+          ]
+        },
+        {
+          "chave": "542005",
+          "tipo": "PDL",
+          "_tipo": 2,
+          "numero": 5,
+          "ano": 2026,
+          "leitura": "2026-02-24T00:00:00",
+          "deliberacoes": [
+            {
+              "resultado": "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+            }
+          ]
+        }
+      ]
     },
     "eventos_2026-12-19": {
-      "status": "error",
-      "error": "syntax error: line 1, column 0"
+      "status": "ok",
+      "bytes": 2,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 0,
+      "sample": []
     },
     "eventos_2026-12-18": {
-      "status": "error",
-      "error": "syntax error: line 1, column 0"
+      "status": "ok",
+      "bytes": 58122,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 95,
+      "sample": [
+        {
+          "Tipo": 15,
+          "Sigla": "DOCREC",
+          "Numero": 1474,
+          "Ano": 2026,
+          "Ementa": "",
+          "Eventos": [
+            {
+              "Data": "2026-12-18T15:18:00",
+              "Descricao": "Matéria DOCREC 1474/2026: recebida na área SGP25 (enviada da área SGP22)."
+            },
+            {
+              "Data": "2026-12-18T15:19:00",
+              "Descricao": "Matéria DOCREC 1474/2026: tramitada da área SGP25 para a área ARQUIVO.  Motivo: Encerrado-VEREADORES CIENTIFICADOS."
+            }
+          ],
+          "Autores": []
+        },
+        {
+          "Tipo": 15,
+          "Sigla": "DOCREC",
+          "Numero": 1476,
+          "Ano": 2026,
+          "Ementa": "",
+          "Eventos": [
+            {
+              "Data": "2026-12-18T15:18:00",
+              "Descricao": "Matéria DOCREC 1476/2026: recebida na área SGP25 (enviada da área SGP22)."
+            },
+            {
+              "Data": "2026-12-18T15:19:00",
+              "Descricao": "Matéria DOCREC 1476/2026: tramitada da área SGP25 para a área ARQUIVO.  Motivo: Encerrado-VEREADORES CIENTIFICADOS."
+            }
+          ],
+          "Autores": []
+        }
+      ]
     },
     "eventos_2026-12-17": {
-      "status": "error",
-      "error": "syntax error: line 1, column 0"
+      "status": "ok",
+      "bytes": 45726,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 89,
+      "sample": [
+        {
+          "Tipo": 15,
+          "Sigla": "DOCREC",
+          "Numero": 1505,
+          "Ano": 2026,
+          "Ementa": "",
+          "Eventos": [
+            {
+              "Data": "2026-12-17T13:01:00",
+              "Descricao": "Matéria DOCREC 1505/2026: tramitada da área SGP22 para a área SGP23. "
+            }
+          ],
+          "Autores": []
+        },
+        {
+          "Tipo": 15,
+          "Sigla": "DOCREC",
+          "Numero": 1506,
+          "Ano": 2026,
+          "Ementa": "",
+          "Eventos": [
+            {
+              "Data": "2026-12-17T16:29:00",
+              "Descricao": "Matéria DOCREC 1506/2026: tramitada da área SGP22 para a área SGP25.  Obs: Para ciência dos vereadores desta Casa."
+            }
+          ],
+          "Autores": []
+        }
+      ]
     }
   },
   "recent_sessions": [],
@@ -289,7 +398,7 @@
       }
     ]
   },
-  "status": "partial",
+  "status": "ok",
   "telegram_sent": false,
   "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas."
 }
