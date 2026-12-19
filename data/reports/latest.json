@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-18T23:38:26.646726+00:00",
+  "collected_at": "2026-12-19T02:13:21.231346+00:00",
   "sources": [
     {
       "source": "proposituras",
@@ -11,7 +11,17 @@
       "sha256": "a68354e2f7ea2dd48ebba7aca18b1c0ac1ea1b3d6c156c2f84da33ecf36c604b",
       "changed": true,
       "xml_root": "proposituras",
-      "elapsed_seconds": 57.4,
+      "xml_record_tag": "propositura",
+      "xml_record_count": 444565,
+      "xml_sample_fields": [
+        "idDocumento",
+        "ementa",
+        "nroLegislativo",
+        "anoLegislativo",
+        "idNatureza",
+        "dtPublicacao"
+      ],
+      "elapsed_seconds": 54.5,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -24,7 +34,17 @@
       "sha256": "ca6716f8229d575cd529faf194b0921b1152cc12b06f542d9bd76ba9f32bef76",
       "changed": true,
       "xml_root": "autores",
-      "elapsed_seconds": 28.1,
+      "xml_record_tag": "autor",
+      "xml_record_count": 392785,
+      "xml_sample_fields": [
+        "idProcesso",
+        "idAutor",
+        "idAutoria",
+        "nomeAutor",
+        "tipoAutor",
+        "tipoAutoria"
+      ],
+      "elapsed_seconds": 27.29,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -37,7 +57,16 @@
       "sha256": "d4e347055fccab1fa90771eeab593461408c6558295c5731011b73686dead3db",
       "changed": true,
       "xml_root": "reunioesDeliberacao",
-      "elapsed_seconds": 5.93,
+      "xml_record_tag": "reuniaoDeliberacao",
+      "xml_record_count": 33325,
+      "xml_sample_fields": [
+        "deliberacao",
+        "dtReuniao",
+        "idProcesso",
+        "idReuniao",
+        "nrOrdem"
+      ],
+      "elapsed_seconds": 4.7,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -50,7 +79,17 @@
       "sha256": "175222890eb87a0a781fd07116aa1c856508e6cafcb01eff644af0e25bc4f39e",
       "changed": true,
       "xml_root": "reunioesVotacao",
-      "elapsed_seconds": 12.73,
+      "xml_record_tag": "reuniaoVotacao",
+      "xml_record_count": 215111,
+      "xml_sample_fields": [
+        "idReuniao",
+        "idComissao",
+        "idProcesso",
+        "idDeputado",
+        "deputado",
+        "voto"
+      ],
+      "elapsed_seconds": 18.77,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     },
     {
@@ -63,7 +102,16 @@
       "sha256": "e7c0c6bb45cbf2fe9b2d547fbbcf52e856445c82e8b969f6ce09616fa6a01bc4",
       "changed": true,
       "xml_root": "tramitacoes",
-      "elapsed_seconds": 111.44,
+      "xml_record_tag": "tramitacao",
+      "xml_record_count": 2472652,
+      "xml_sample_fields": [
+        "idTramitacao",
+        "idProcesso",
+        "descricao",
+        "data",
+        "nrOrdem"
+      ],
+      "elapsed_seconds": 136.26,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -76,7 +124,19 @@
       "sha256": "aec0726fbf51ca47aaead0784f9a7e25e9c1ba97d8e8cbcf06f0bb71bb1e3c1a",
       "changed": true,
       "xml_root": "reunioesComissao",
-      "elapsed_seconds": 1.95,
+      "xml_record_tag": "reuniaoComissao",
+      "xml_record_count": 7211,
+      "xml_sample_fields": [
+        "situacao",
+        "data",
+        "idComissao",
+        "idPauta",
+        "idReuniao",
+        "presidente",
+        "nrConvocacao",
+        "tipoConvocacao"
+      ],
+      "elapsed_seconds": 2.17,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -89,7 +149,25 @@
       "sha256": "593701a2d693fa5b9495fcb73b9cb37a240f4ce9316790de287d8253d4a4bd49",
       "changed": true,
       "xml_root": "pareceresPropositura",
-      "elapsed_seconds": 25.42,
+      "xml_record_tag": "parecerPropositura",
+      "xml_record_count": 122944,
+      "xml_sample_fields": [
+        "idParecerGeral",
+        "idDocPrincipal",
+        "tpParecer",
+        "dtEntrada",
+        "nrParecer",
+        "nrAnoParecer",
+        "dsParecer",
+        "idComissao",
+        "siglaComissao",
+        "flRelatorEspecial",
+        "nmTipoParecer",
+        "idDocumento",
+        "nmArquivo",
+        "caminho"
+      ],
+      "elapsed_seconds": 25.83,
       "snapshot": "data/raw/pareceres/latest.xml"
     }
   ],
