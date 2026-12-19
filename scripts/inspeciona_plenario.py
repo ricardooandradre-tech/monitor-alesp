@@ -198,16 +198,21 @@ def parse_voting_report_text(text: str) -> dict:
             break
     summary = normalized[normalized.find("Votos Sim"):] if "Votos Sim" in normalized else ""
     summary = summary.split("Total", 1)[0]
-    numbers = [int(value) for value in re.findall(r"(?m)^\s*(\d+)\s*$", summary)]
-    # A extração textual do PDF separa as cinco etiquetas dos respectivos valores.
-    labels = ["votes_yes", "votes_no", "abstentions", "blank_votes", "president_votes"]
-    counts = {key: (numbers[i] if i < len(numbers) else None)
-              for i, key in enumerate(labels)}
+    def summary_count(label):
+        match = re.search(r"(?m)^\s*" + re.escape(label) + r"\s+(\d+)\b", summary, re.I)
+        return int(match.group(1)) if match else None
+    counts = {
+        "votes_yes": summary_count("Votos Sim"),
+        "votes_no": summary_count("Votos Não"),
+        "abstentions": summary_count("Abstenção"),
+        "blank_votes": summary_count("Em Branco"),
+        "president_votes": summary_count("Presidente"),
+    }
     total_match = re.search(r"\bTotal\s+(\d+)\b", normalized, re.I)
     result = None
-    if re.search(r"\bAprovado\b", summary, re.I):
+    if re.search(r"\bAprovado\b", normalized, re.I):
         result = "Aprovado"
-    elif re.search(r"\bRejeitado\b", summary, re.I):
+    elif re.search(r"\bRejeitado\b", normalized, re.I):
         result = "Rejeitado"
     return {
         "title": title, "session": session, "session_date": session_date,
@@ -240,7 +245,7 @@ def fetch_pdf_probe(url: str, index: int) -> dict:
             try:
                 import io
                 from pypdf import PdfReader
-                pdf_text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(body)).pages)
+                pdf_text = "\n".join(page.extract_text(extraction_mode="layout") or "" for page in PdfReader(io.BytesIO(body)).pages)
                 parsed_report = parse_voting_report_text(pdf_text)
             except Exception as exc:
                 parsed_report = {"parse_error": f"{type(exc).__name__}: {exc}"}
