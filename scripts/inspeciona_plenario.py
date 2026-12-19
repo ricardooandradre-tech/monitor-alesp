@@ -178,6 +178,44 @@ def collect_session_records(value):
     return []
 
 
+def parse_voting_report_text(text: str) -> dict:
+    """Extrai metadados e placar de um Relatório de Verificação de Votação."""
+    normalized = text.replace("\r", "\n")
+    lines = [re.sub(r"\s+", " ", line).strip() for line in normalized.splitlines()]
+    lines = [line for line in lines if line]
+    title = ""
+    for i, line in enumerate(lines):
+        if "Relatório de Verificação de Votação" in line and i + 1 < len(lines):
+            title = lines[i + 1]
+            break
+    session = None
+    session_date = None
+    session_time = None
+    for line in lines:
+        match = re.search(r"(\d+)\s*[ªº]?\s+Sessão\s+(.+?)\s+de\s+(\d{2}/\d{2}/\d{4})(?:\s+às\s+(\d{2}:\d{2}:\d{2}))?", line, re.I)
+        if match:
+            session = f"{match.group(1)}ª Sessão {match.group(2)}"
+            session_date = match.group(3)
+            session_time = match.group(4)
+            break
+    def count(label):
+        match = re.search(r"\b" + label + r"\s+(\d+)\b", normalized, re.I)
+        return int(match.group(1)) if match else None
+    result = None
+    for line in lines:
+        if re.search(r"\bAprovado\b", line, re.I):
+            result = "Aprovado"
+            break
+        if re.search(r"\bRejeitado\b", line, re.I):
+            result = "Rejeitado"
+            break
+    return {"title": title, "session": session, "session_date": session_date,
+            "session_time": session_time, "votes_yes": count("Votos Sim"),
+            "votes_no": count("Votos Não"), "abstentions": count("Abstenção"),
+            "blank_votes": count("Em Branco"), "total_votes": count("Total"),
+            "result": result}
+
+
 def fetch_pdf_probe(url: str, index: int) -> dict:
     """Baixa amostra de documento oficial de votação para inspeção posterior."""
     request = urllib.request.Request(url, headers={
