@@ -343,7 +343,11 @@ def event_sort_key(event: dict, fallback_date):
 
 
 def sort_pending_events(events: list[dict], fallback_date):
-    """Ordena alertas por prioridade editorial e data, sem depender de estado global."""
+    """Ordena alertas por prioridade editorial e data, sem depender de estado global.
+
+    A ordenação é determinística: primeiro pareceres, depois deliberações e,
+    por último, votações; dentro de cada tipo, os eventos mais antigos vêm antes.
+    """
     return sorted(events, key=lambda event: event_sort_key(event, fallback_date))
 
 
