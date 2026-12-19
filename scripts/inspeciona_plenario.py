@@ -512,14 +512,14 @@ def extract_session_decisions(session_ementas: list[dict],
             continue
         for row in rows:
             raw = row.get("ementa") or ""
-            for segment in re.split(r"(?i)(?=\\bcoloca em votação\\b)", raw):
-                if not re.match(r"(?i)^\\s*coloca em votação\\b", segment):
+            for segment in re.split(r"(?i)(?=\bcoloca em votação\b)", raw):
+                if not re.match(r"(?i)^\s*coloca em votação\b", segment):
                     continue
                 segment = segment.strip()
                 plain = unescape(re.sub(r"<[^>]+>", " ", segment))
                 plain = " ".join(plain.split())
                 outcome_match = re.search(
-                    r"\\bdeclara\\s+(aprovad[oa]s?|rejeitad[oa]s?)\\b",
+                    r"\bdeclara\s+(aprovad[oa]s?|rejeitad[oa]s?)\b",
                     plain, re.I
                 )
                 if not outcome_match:
@@ -531,8 +531,8 @@ def extract_session_decisions(session_ementas: list[dict],
                 ]
                 normalized_outcome = outcome_match.group(1).lower()
                 procedural = bool(re.search(
-                    r"\\brequerimento(?:s)?\\s+(?:de|do)\\s+m[eé]todo de vota[cç][aã]o"
-                    r"|\\brequerimento de prefer[eê]ncia",
+                    r"\brequerimento(?:s)?\s+(?:de|do)\s+m[eé]todo de vota[cç][aã]o"
+                    r"|\brequerimento de prefer[eê]ncia",
                     plain, re.I
                 ))
                 decisions.append({
