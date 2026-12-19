@@ -347,6 +347,59 @@ def fetch_pdf_probe(url: str, index: int) -> dict:
         return {"url": url, "status": "error", "error": str(exc)}
 
 
+
+def build_normalized_voting_records(session_details: list[dict],
+                                    voting_documents: list[dict]) -> list[dict]:
+    """Relaciona cada relatório de votação aos metadados oficiais da sessão."""
+    sessions = {}
+    for item in session_details:
+        detail = item.get("payload") or {}
+        session_id = detail.get("id")
+        if session_id is not None:
+            session_type = detail.get("tipo") or {}
+            session_status = detail.get("situacao") or {}
+            sessions[session_id] = {
+                "session_id": session_id,
+                "session_title": detail.get("titulo"),
+                "session_number": detail.get("numero"),
+                "session_type": session_type.get("nome") if isinstance(session_type, dict) else session_type,
+                "session_start": detail.get("dtInicio"),
+                "session_end": detail.get("dtFim"),
+                "session_status": session_status.get("nome") if isinstance(session_status, dict) else session_status,
+                "legislature": (detail.get("legislatura") or {}).get("nuLegislatura"),
+            }
+    normalized = []
+    for document in voting_documents:
+        parsed = document.get("parsed_report") or {}
+        session = sessions.get(document.get("session_id"), {})
+        description = document.get("vote_description") or parsed.get("title")
+        category = (
+            "procedural_request"
+            if re.search(r"\bREQ\.?\b|REQUERIMENTO|MÉTODO DE VOTAÇÃO", description or "", re.I)
+            else "substantive_or_amendment_vote"
+        )
+        normalized.append({
+            **session,
+            "proposal_id": document.get("proposal_id"),
+            "proposal_type": document.get("proposal_type"),
+            "proposal_number": document.get("proposal_number"),
+            "proposal_year": document.get("proposal_year"),
+            "proposal_ementa": document.get("proposal_ementa"),
+            "vote_description": description,
+            "vote_category": category,
+            "document_url": document.get("url"),
+            "scoreboard": {
+                key: parsed.get(key) for key in (
+                    "votes_yes", "votes_no", "abstentions", "blank_votes",
+                    "president_votes", "total_votes", "result",
+                )
+            },
+            "individual_voting": parsed.get("individual_voting"),
+            "individual_records": parsed.get("individual_records", []),
+        })
+    return normalized
+
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
@@ -394,6 +447,9 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
                 document["proposal_ementa"] = vote.get("ementaProposicao")
                 document["vote_description"] = vote.get("descricao")
                 result["voting_documents"].append(document)
+    result["normalized_voting_records"] = build_normalized_voting_records(
+        result["session_details"], result["voting_documents"]
+    )
     return result
 
 def inspect() -> dict:
