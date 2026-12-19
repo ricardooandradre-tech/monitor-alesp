@@ -82,6 +82,9 @@ def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
     projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
     samples = []
+    schema = []
+    for node in projects[:3]:
+        schema.append({"tag": local_name(node.tag), "attributes": dict(node.attrib), "children": [local_name(ch.tag) for ch in list(node)], "xml_sample": ET.tostring(node, encoding="unicode")[:5000]})
     for node in projects[:5]:
         samples.append({
             "type": child_text(node, "Tipo"),
@@ -99,7 +102,7 @@ def summarize_projects(payload: bytes) -> dict:
                 if local_name(child.tag).lower() == "deliberacao"
             ],
         })
-    return {"project_count": len(projects), "samples": samples}
+    return {"project_count": len(projects), "samples": samples, "schema": schema}
 
 
 def main() -> int:
@@ -116,6 +119,7 @@ def main() -> int:
         "recent_sessions": [],
         "committee_project_count": 0,
         "committee_samples": [],
+        "schema_samples": {},
         "status": "ok",
         "telegram_sent": False,
         "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
@@ -143,6 +147,9 @@ def main() -> int:
             summary = summarize_projects(payload)
             report["committee_project_count"] += summary["project_count"]
             report["committee_samples"].extend(summary["samples"])
+            if kind == "PL":
+                report["schema_samples"][name] = summary["schema"]
+                print("[SCHEMA] " + json.dumps(summary["schema"], ensure_ascii=False)[:12000])
             report["sources"][name] = {
                 "status": "ok", "bytes": len(payload),
                 "projects": summary["project_count"],
