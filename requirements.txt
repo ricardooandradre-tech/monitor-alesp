@@ -1,1 +1,2 @@
-# O coletor usa apenas a biblioteca padrão do Python.
+# Dependência para leitura dos relatórios PDF oficiais da ALESP.
+pypdf>=5,<7
