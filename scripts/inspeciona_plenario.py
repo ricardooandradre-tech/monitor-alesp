@@ -222,6 +222,91 @@ def parse_voting_report_text(text: str) -> dict:
     }
 
 
+
+VOTING_PARTIES = (
+    "FED PT/PC DO B/PV", "FED UNIÃO/PROGR", "FED PSDB/CID",
+    "FED PSOL/REDE", "FED PRD/SOLID", "REPUBLICANOS",
+    "PODEMOS", "MISSÃO", "MDB", "NOVO", "PSB", "PSD", "PL",
+)
+VOTING_PARTY_RE = re.compile(
+    "(" + "|".join(re.escape(item) for item in sorted(VOTING_PARTIES, key=len, reverse=True)) + ")",
+    re.I,
+)
+VOTING_STATUS_RE = re.compile(r"(Obstrução|Licenciado|Sim|Não|---)\s*$", re.I)
+
+
+def parse_voting_side(text: str) -> dict | None:
+    """Interpreta uma das duas colunas de parlamentares do PDF."""
+    text = text.strip()
+    if not text:
+        return None
+    party_match = VOTING_PARTY_RE.search(text)
+    if not party_match:
+        return None
+    status_match = VOTING_STATUS_RE.search(text[party_match.end():])
+    if not status_match:
+        return None
+    prefix = text[:party_match.start()].strip()
+    marker = None
+    marker_match = re.match(r"^([LPG])\s+", prefix, re.I)
+    if marker_match:
+        marker = marker_match.group(1).upper()
+        prefix = prefix[marker_match.end():].strip()
+    name = re.sub(r"\s+", " ", prefix).strip()
+    if not name:
+        return None
+    return {
+        "name": name,
+        "marker": marker,
+        "party": party_match.group(1),
+        "vote": status_match.group(1),
+    }
+
+
+def parse_individual_voting_records(text: str) -> list[dict]:
+    """Extrai os parlamentares das duas colunas sem misturar partido e voto."""
+    records = []
+    in_table = False
+    for line in text.splitlines():
+        if "Parlamentar" in line and "Partido" in line and "Voto" in line:
+            in_table = True
+            continue
+        if in_table and re.search(r"^\s*Votos Sim\b", line):
+            break
+        if not in_table:
+            continue
+        # Os PDFs oficiais usam duas colunas alinhadas; a segunda começa
+        # aproximadamente na posição 64 do texto extraído em modo layout.
+        for cell in (line[:64], line[64:]):
+            record = parse_voting_side(cell)
+            if record:
+                records.append(record)
+    return records
+
+
+def validate_individual_voting_records(records: list[dict], scoreboard: dict) -> dict:
+    """Compara os votos nominais extraídos com o quadro-resumo oficial."""
+    counts = {
+        "votes_yes": sum(item["vote"] == "Sim" for item in records),
+        "votes_no": sum(item["vote"] == "Não" for item in records),
+        "abstentions": sum(item["vote"] == "Abstenção" for item in records),
+        "obstruction": sum(item["vote"] == "Obstrução" for item in records),
+        "licensed": sum(item["vote"] == "Licenciado" for item in records),
+        "no_record": sum(item["vote"] == "---" for item in records),
+    }
+    checks = {
+        key: counts[key] == scoreboard.get(key)
+        for key in ("votes_yes", "votes_no", "abstentions")
+        if scoreboard.get(key) is not None
+    }
+    return {
+        "individual_count": len(records),
+        "counts": counts,
+        "scoreboard_checks": checks,
+        "scoreboard_consistent": bool(checks) and all(checks.values()),
+    }
+
+
 def fetch_pdf_probe(url: str, index: int) -> dict:
     """Baixa amostra de documento oficial de votação para inspeção posterior."""
     request = urllib.request.Request(url, headers={
@@ -247,6 +332,11 @@ def fetch_pdf_probe(url: str, index: int) -> dict:
                 from pypdf import PdfReader
                 pdf_text = "\n".join(page.extract_text(extraction_mode="layout") or "" for page in PdfReader(io.BytesIO(body)).pages)
                 parsed_report = parse_voting_report_text(pdf_text)
+                individual_records = parse_individual_voting_records(pdf_text)
+                parsed_report["individual_voting"] = validate_individual_voting_records(
+                    individual_records, parsed_report
+                )
+                parsed_report["individual_records"] = individual_records
             except Exception as exc:
                 parsed_report = {"parse_error": f"{type(exc).__name__}: {exc}"}
         return {"url": url, "final_url": final_url, "http_status": status,
