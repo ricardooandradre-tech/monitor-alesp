@@ -520,6 +520,65 @@ def main() -> int:
             report["status"] = "partial"
             print(f"[ERRO] MateriasEventosJSON {date_text}: {exc}")
 
+    # Integra a auditoria da fonte oficial de votações executada imediatamente
+    # antes deste coletor no workflow. Não transforma registros simbólicos em
+    # votações nominais nem presume resultado quando o detalhe não o informa.
+    vote_audit_path = RAW / "votacoes_nominais_audit.json"
+    if vote_audit_path.exists():
+        try:
+            vote_audit = json.loads(vote_audit_path.read_text(encoding="utf-8"))
+            vote_records = vote_audit.get("records", [])
+            nominal = [r for r in vote_records if str(r.get("app_id", "")).startswith("Nominal-")]
+            symbolic = [r for r in vote_records if str(r.get("app_id", "")).startswith("Simbolica-")]
+            report["voting_audit"] = {
+                "source": vote_audit.get("source"),
+                "daily_status": vote_audit.get("daily_status", []),
+                "records_found": len(vote_records),
+                "details_ok": vote_audit.get("details_ok", 0),
+                "details_failed": vote_audit.get("details_failed", 0),
+                "nominal_count": len(nominal),
+                "nominal_consistency_counts": {
+                    status: sum(1 for r in nominal if r.get("consistency_status") == status)
+                    for status in ("match", "mismatch", "insufficient_data")
+                },
+                "symbolic_count": len(symbolic),
+                "symbolic_results": {
+                    result: sum(1 for r in symbolic if r.get("result") == result)
+                    for result in sorted({r.get("result") for r in symbolic if r.get("result")})
+                },
+                "records": [
+                    {
+                        "app_id": r.get("app_id"),
+                        "date": r.get("date"),
+                        "title": r.get("title"),
+                        "result": r.get("result"),
+                        "vote_type": "nominal" if r in nominal else "symbolic",
+                        "summary": r.get("summary"),
+                        "summary_total": r.get("summary_total"),
+                        "vote_count": r.get("vote_count"),
+                        "vote_counts_from_detail": r.get("vote_counts_from_detail"),
+                        "consistency_status": r.get("consistency_status"),
+                        "votes": r.get("votes", []) if r in nominal else [],
+                    }
+                    for r in vote_records
+                ],
+                "validation_note": (
+                    "A correspondência nominal valida apenas a igualdade entre o placar "
+                    "resumido e a lista individual capturada. Votações simbólicas não "
+                    "possuem lista nominal; data de índice não deve ser confundida com "
+                    "data de decisão sem confirmação adicional."
+                ),
+            }
+        except Exception as exc:
+            report["voting_audit"] = {"status": "error", "error": str(exc)}
+            report["status"] = "partial"
+    else:
+        report["voting_audit"] = {
+            "status": "missing",
+            "note": "Arquivo da auditoria de votações não foi produzido antes do coletor.",
+        }
+        report["status"] = "partial"
+
     report_path = REPORTS / "latest.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     dated = REPORTS / f"{datetime.now(TZ):%Y%m%dT%H%M%S}.json"
