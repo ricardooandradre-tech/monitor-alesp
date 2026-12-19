@@ -332,7 +332,7 @@ def main() -> int:
                 "format": details["format"], "top_level_type": details["top_level_type"],
                 "item_count": details["item_count"],
             }
-            print(f"[OK] MateriasEventosJSON {date_text}: {audit['matters']} matérias; {audit['matching_events']} eventos candidatos")
+            print(f"[OK] MateriasEventosJSON {date_text}: {audit['matters']} matérias; {audit['classified_events']} eventos candidatos")
         except Exception as exc:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
