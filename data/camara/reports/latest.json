@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T11:58:12.598598-03:00",
+  "collected_at": "2026-12-19T12:00:03.294067-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -6936,5 +6936,2839 @@
       }
     ],
     "validation_note": "A correspondência nominal valida apenas a igualdade entre o placar resumido e a lista individual capturada. Votações simbólicas não possuem lista nominal; data de índice não deve ser confundida com data de decisão sem confirmação adicional."
+  },
+  "vote_alert_candidates": {
+    "total": 47,
+    "eligible_for_review": 47,
+    "hold_for_validation": 0,
+    "records": [
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3354",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para Prorrogação da sessão por 240 min",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 38,
+          "Não": 0
+        },
+        "summary_total": 38,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3352",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PLO 7 /2026 , dos Ver EDIR SALES e RICARDO TEIXEIR...",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 47,
+          "Não": 0
+        },
+        "summary_total": 47,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PL 886 /2026 , DO EXECUTIVO",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 34,
+          "Não": 13
+        },
+        "summary_total": 47,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3358",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PL 859 /2026 , DA MESA DA CÂMARA",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 32,
+          "Não": 11
+        },
+        "summary_total": 43,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Não"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3357",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PL 806 /2026 , DO EXECUTIVO",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 28,
+          "Não": 18
+        },
+        "summary_total": 46,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Não"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-104-3356",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para DOCREC 979 /2026 , do TCM",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 34,
+          "Não": 10
+        },
+        "summary_total": 44,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANA CAROLINA OLIVEIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-104-7055",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 873/2026, do  RICARDO NUNES",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-104-7056",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 817/2026, do  RICARDO NUNES",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-104-7057",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PR 7/2011, do  Ver. CARLOS APOLINARIO (MDB), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-104-7058",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 531/2023, do  Ver. JAIR TATTO (PT)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-104-7059",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 293/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PL 163 /2026, da Ver. AMANDA VETTORAZZO",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 32,
+          "Não": 12
+        },
+        "summary_total": 44,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANA CAROLINA OLIVEIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Não"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ELISEU GABRIEL",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "HÉLIO RODRIGUES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para PL 948 /2025, do Ver. GABRIEL ABREU",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 42,
+          "Não": 2
+        },
+        "summary_total": 44,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANA CAROLINA OLIVEIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "HÉLIO RODRIGUES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-16_12_2026-Extraordinária-105-3201",
+        "date": "16/12/2026",
+        "title": "Votação Nominal para Adiamento do PL 861 /2026, do EXECUTIVO",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 27,
+          "Não": 14
+        },
+        "summary_total": 41,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANA CAROLINA OLIVEIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Não"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Não"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "HÉLIO RODRIGUES",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Não"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7060",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 736/2025, do  Ver. ELISEU GABRIEL (PSB)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7061",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 857/2025, do  Ver. RUTE COSTA (PL)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7062",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 1288/2025, do  Ver. DR. MURILLO LIMA (PP), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7063",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 94/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7064",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 608/2025, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7065",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 740/2025, do  Ver. LUNA ZARATTINI (PT)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7066",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 949/2025, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7067",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 996/2025, do  Ver. AMANDA PASCHOAL (PSOL), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7069",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 267/2016, do  Ver. JOÃO ANANIAS (PT), Ver. REIS...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7070",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 989/2025, do  Ver. HÉLIO RODRIGUES (PT)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7071",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 469/2022, do  Ver. ELY TERUEL (MDB), Ver. JOÃO ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7072",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 460/2024, do  Ver. MANOEL DEL RIO (PT)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7073",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 701/2025, do  Ver. AMANDA VETTORAZZO (UNIÃO), V...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7074",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 347/2026, do  Ver. EDIR SALES (PSD), Ver. ELY T...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7075",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 356/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7076",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 448/2026, do  Ver. MARCELO MESSIAS (MDB), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7077",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 613/2026, do  Ver. ISAC FÉLIX (PL)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7078",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 615/2026, do  Ver. NABIL BONDUKI (PT)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7079",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 645/2026, do  Ver. SANDRA SANTANA (MDB)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7080",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 673/2026, do  Ver. CELSO GIANNAZI (PSOL)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7081",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 826/2026, do  Ver. SILVÃO LEITE (UNIÃO)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7082",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PR 9/2026, do  Ver. PASTORA SANDRA ALVES (UNIÃO)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7083",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PR 25/2026, do  Ver. ALESSANDRO GUEDES (PT), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7084",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 121/2025, do  Ver. DRA. SANDRA TADEU (PL)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7085",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 55/2026, do  Ver. MARINA BRAGANTE (PSB), Ver. ...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7086",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 79/2026, do  Ver. DRA. SANDRA TADEU (PL), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7087",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 83/2026, do  Ver. DRA. SANDRA TADEU (PL)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7088",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 132/2026, do  Ver. SARGENTO NANTES (PP)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7089",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 135/2026, do  Ver. SARGENTO NANTES (PP)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7090",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 136/2026, do  Ver. GILBERTO NASCIMENTO (PL), V...",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7091",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PDL 137/2026, do  Ver. SARGENTO NANTES (PP)",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Simbolica-16_12_2026-Extraordinária-105-7092",
+        "date": "16/12/26",
+        "title": "Votação Simbólica para PL 604/2026, do  Ver. ADRILLES JORGE (UNIÃO), Ver....",
+        "result": "Aprovado",
+        "vote_type": "symbolic",
+        "summary": {},
+        "summary_total": 0,
+        "consistency_status": "insufficient_data",
+        "votes": [],
+        "alert_status": "eligible_for_review"
+      },
+      {
+        "app_id": "Nominal-17_12_2026-Extraordinária-106-3212",
+        "date": "17/12/2026",
+        "title": "Votação Nominal para PL 752 /2026 , DO EXECUTIVO",
+        "result": "Aprovado",
+        "vote_type": "nominal",
+        "summary": {
+          "Sim": 34,
+          "Não": 15,
+          "Abstenção": 1
+        },
+        "summary_total": 50,
+        "consistency_status": "match",
+        "votes": [
+          {
+            "vereador": "ADRILLES JORGE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ALESSANDRO GUEDES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA PASCHOAL",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "AMANDA VETTORAZZO",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANA CAROLINA OLIVEIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ANDRÉ SANTOS",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "CELSO GIANNAZI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "CRIS MONTEIRO",
+            "partido": "NOVO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DANILO DO POSTO DE SAÚDE",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DHEISON SILVA",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "DR. MILTON FERREIRA",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DR. MURILLO LIMA",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "DRA. SANDRA TADEU",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "EDIR SALES",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ELY TERUEL",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "FABIO RIVA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GABRIEL ABREU",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GEORGE HATO",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "GILBERTO NASCIMENTO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "HÉLIO RODRIGUES",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "ISAC FÉLIX",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "JANAINA PASCHOAL",
+            "partido": "PP",
+            "voto": "Abstenção"
+          },
+          {
+            "vereador": "JOÃO ANANIAS",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "JOÃO JORGE",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "KEIT LIMA",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "KENJI ITO",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUANA ALVES",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "LUCAS PAVANATO",
+            "partido": "PL",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "LUNA ZARATTINI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "MAJOR PALUMBO",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARCELO MESSIAS",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "MARINA BRAGANTE",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "NABIL BONDUKI",
+            "partido": "PT",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PASTORA SANDRA ALVES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "PROFESSOR TONINHO VESPOLI",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "PROFESSORA SILVIA FERRARO",
+            "partido": "PSOL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RENATA FALZONI",
+            "partido": "PSB",
+            "voto": "Não"
+          },
+          {
+            "vereador": "RICARDO TEIXEIRA",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RODRIGO GOULART",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "RUBINHO NUNES",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANDRA SANTANA",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SANSÃO PEREIRA",
+            "partido": "REPUBLICANOS",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SARGENTO NANTES",
+            "partido": "PP",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIDNEY CRUZ",
+            "partido": "MDB",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVÃO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SILVINHO LEITE",
+            "partido": "UNIÃO",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SIMONE GANEM",
+            "partido": "PODE",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "SONAIRA FERNANDES",
+            "partido": "PL",
+            "voto": "Não"
+          },
+          {
+            "vereador": "THAMMY MIRANDA",
+            "partido": "PSD",
+            "voto": "Sim"
+          },
+          {
+            "vereador": "ZOE MARTÍNEZ",
+            "partido": "PL",
+            "voto": "Sim"
+          }
+        ],
+        "alert_status": "eligible_for_review"
+      }
+    ],
+    "telegram_sent": false,
+    "note": "Candidatos preparados a partir do resultado oficial da votação. A elegibilidade indica consistência técnica do registro, não aprovação editorial final nem autorização para envio."
   }
 }
