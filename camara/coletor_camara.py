@@ -448,6 +448,34 @@ def main() -> int:
         report["committee_target_audit"]
     )
 
+    # Consulta direcionada do serviço de comissões designadas, que aceita número
+    # específico de matéria. Objetivo: comparar os dados resumidos com a trilha
+    # de encaminhamentos sem presumir que designação equivale a deliberação.
+    report["targeted_commission_designations"] = []
+    for target_type, target_number, target_year in sorted(target_projects):
+        try:
+            payload = fetch_xml("ProjetosComissoesDesignadas", {
+                "ano": target_year, "tipo": target_type, "numero": target_number
+            })
+            (RAW / f"comissoes_designadas_{target_type}_{target_number}_{target_year}.xml").write_bytes(payload)
+            root = ET.fromstring(payload)
+            projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
+            report["targeted_commission_designations"].append({
+                "matter": f"{target_type} {target_number}/{target_year}",
+                "status": "ok",
+                "project_count": len(projects),
+                "xml_sample": ET.tostring(projects[0], encoding="unicode")[:20000] if projects else ET.tostring(root, encoding="unicode")[:20000],
+            })
+            print(f"[AUDITORIA DIRECIONADA] {target_type} {target_number}/{target_year}: {len(projects)} projeto(s)")
+        except Exception as exc:
+            report["targeted_commission_designations"].append({
+                "matter": f"{target_type} {target_number}/{target_year}",
+                "status": "error",
+                "error": str(exc),
+            })
+            report["status"] = "partial"
+            print(f"[ERRO] consulta direcionada {target_type} {target_number}/{target_year}: {exc}")
+
     # Diagnóstico das operações JSON de deliberações plenárias e eventos.
     # A documentação distingue essas operações JSON das operações XML; por isso
     # a resposta é inspecionada sem forçar ET.fromstring.
