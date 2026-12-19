@@ -14,7 +14,8 @@ import time
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -45,6 +46,8 @@ def parse_event_date(value: str):
         return None
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.year < 1900 or parsed.year > datetime.now(ZoneInfo("America/Sao_Paulo")).year + 1:
+            return None
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed.astimezone(ZoneInfo("America/Sao_Paulo")).date()
@@ -54,7 +57,10 @@ def parse_event_date(value: str):
         pass
     for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
         try:
-            return datetime.strptime(value[:10], fmt).date()
+            parsed = datetime.strptime(value[:10], fmt).date()
+            if parsed.year < 1900 or parsed.year > datetime.now(ZoneInfo("America/Sao_Paulo")).year + 1:
+                return None
+            return parsed
         except (ValueError, OverflowError, OSError):
             continue
     return None
@@ -75,12 +81,11 @@ RECENT_KEEP_FIELDS = {
     "pareceres": ("idParecerGeral", "idDocPrincipal", "tpParecer", "dtEntrada", "nrParecer", "nrAnoParecer", "dsParecer", "idComissao", "siglaComissao", "nmTipoParecer", "idDocumento", "nmArquivo", "caminho"),
 }
 
-def inspect_xml(payload: bytes, source_name: str) -> dict:
-    """Inspeciona estrutura e extrai amostra de eventos recentes em parsing incremental."""
-    from datetime import timedelta
-    from zoneinfo import ZoneInfo
+def inspect_xml(payload: bytes, source_name: str, recent_meeting_ids=None) -> dict:
+    """Inspeciona XML e extrai todos os eventos recentes."""
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
     cutoff = today - timedelta(days=2)
+    recent_meeting_ids = set(recent_meeting_ids or [])
     date_field = RECENT_DATE_FIELDS.get(source_name)
     keep_fields = RECENT_KEEP_FIELDS.get(source_name, ())
     depth = 0
@@ -107,11 +112,13 @@ def inspect_xml(payload: bytes, source_name: str) -> dict:
                 sample_records.append({k: v[:300] for k, v in children.items()})
             if date_field:
                 event_date = parse_event_date(children.get(date_field, ""))
-                if event_date and event_date >= cutoff:
+                if event_date and cutoff <= event_date <= today:
                     recent_records.append({
                         key: children.get(key, "")[:600]
                         for key in keep_fields
                     })
+            elif source_name == "votacoes_comissoes" and children.get("idReuniao", "") in recent_meeting_ids:
+                recent_records.append({key: children.get(key, "")[:300] for key in RECENT_KEEP_FIELDS["votacoes_comissoes"]})
             elem.clear()
         depth -= 1
     recent_records.sort(
@@ -124,10 +131,10 @@ def inspect_xml(payload: bytes, source_name: str) -> dict:
         "xml_sample_records": sample_records,
         "recent_window_start": cutoff.isoformat(),
         "recent_event_count": len(recent_records),
-        "recent_event_samples": recent_records[:100],
+        "recent_event_samples": recent_records,
     }
 
-def fetch(name: str, url: str) -> dict:
+def fetch(name: str, url: str, recent_meeting_ids=None) -> dict:
     started = time.monotonic()
     request = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
@@ -139,7 +146,7 @@ def fetch(name: str, url: str) -> dict:
     if not payload:
         raise RuntimeError("Resposta vazia")
     # Os recursos publicados como XML devem ser XML bem-formado.
-    schema = inspect_xml(payload, name)
+    schema = inspect_xml(payload, name, recent_meeting_ids)
     digest = hashlib.sha256(payload).hexdigest()
     folder = RAW / name
     folder.mkdir(parents=True, exist_ok=True)
@@ -192,33 +199,121 @@ def send_telegram(text: str) -> None:
     message_id = result.get("result", {}).get("message_id")
     print(f"[OK] Telegram: mensagem aceita pela API (message_id={message_id})")
 
+def build_alert_events(run: dict) -> list[dict]:
+    by_name = {x.get("source"): x for x in run["sources"]}
+    def rows(name):
+        return by_name.get(name, {}).get("recent_event_samples", [])
+    events = []
+    for r in rows("proposituras"):
+        key = "propositura:" + (r.get("idDocumento") or "")
+        if not key.endswith(":"):
+            events.append({"key":key,"date":r.get("dtPublicacao",""),"kind":"Nova propositura",
+                "text":f"{r.get('nroLegislativo','?')}/{r.get('anoLegislativo','')} — {r.get('ementa','')} [documento {r.get('idDocumento')}]"})
+    for r in rows("tramitacao"):
+        desc = " ".join((r.get("descricao") or "").split())
+        if not desc or "convertido para o formato digital" in desc.lower():
+            continue
+        key = "tramitacao:" + (r.get("idTramitacao") or "")
+        if not key.endswith(":"):
+            events.append({"key":key,"date":r.get("data",""),"kind":"Tramitação",
+                "text":f"Processo {r.get('idProcesso','?')}: {desc} (ordem {r.get('nrOrdem','?')})"})
+    for r in rows("deliberacoes_comissoes"):
+        key = "deliberacao:" + ":".join([r.get("idReuniao",""),r.get("idProcesso",""),r.get("nrOrdem","")])
+        if key != "deliberacao:::":
+            events.append({"key":key,"date":r.get("dtReuniao",""),"kind":"Deliberação em comissão",
+                "text":f"Processo {r.get('idProcesso','?')}: {r.get('deliberacao','')} (reunião {r.get('idReuniao','?')})"})
+    for r in rows("reunioes_comissoes"):
+        key = "reuniao:" + (r.get("idReuniao") or "")
+        if not key.endswith(":"):
+            events.append({"key":key,"date":r.get("data",""),"kind":"Reunião de comissão",
+                "text":f"Reunião {r.get('idReuniao')}: {r.get('situacao','')}; comissão {r.get('idComissao','?')}; presidente {r.get('presidente','')}."})
+    meeting_dates = {r.get("idReuniao"):r.get("data","") for r in rows("reunioes_comissoes")}
+    grouped = {}
+    for r in rows("votacoes_comissoes"):
+        grouped.setdefault((r.get("idReuniao",""),r.get("idProcesso","")),[]).append(r)
+    for (meeting, process), votes in grouped.items():
+        counts = {}
+        for v in votes:
+            label = v.get("voto") or "Não informado"
+            counts[label] = counts.get(label,0)+1
+        summary = "; ".join(f"{k}: {v}" for k,v in sorted(counts.items()))
+        names = "; ".join(f"{v.get('deputado','?')}: {v.get('voto','?')}" for v in votes[:10])
+        events.append({"key":f"votacao:{meeting}:{process}","date":meeting_dates.get(meeting,""),
+            "kind":"Votação em comissão","text":f"Processo {process}; reunião {meeting}. {summary}. Votos nominais: {names}"})
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    cutoff = today - timedelta(days=2)
+    for r in rows("pareceres"):
+        d = parse_event_date(r.get("dtEntrada",""))
+        if d and cutoff <= d <= today:
+            events.append({"key":"parecer:"+r.get("idParecerGeral","")+":"+r.get("idDocumento",""),
+                "date":r.get("dtEntrada",""),"kind":"Parecer",
+                "text":f"Processo {r.get('idDocPrincipal','?')}: {r.get('nmTipoParecer') or r.get('dsParecer') or 'parecer registrado'}; comissão {r.get('siglaComissao') or r.get('idComissao') or '?'}."})
+    events.sort(key=lambda e:(parse_event_date(e["date"]) or cutoff,e["kind"]),reverse=True)
+    return events
+
+
+def send_telegram_batches(title: str, lines: list[str]) -> None:
+    batches, current = [], title
+    for line in lines:
+        candidate = current + "\n\n" + line
+        if len(candidate) > 3500 and current != title:
+            batches.append(current)
+            current = title + "\n\n" + line
+        else:
+            current = candidate
+    if current:
+        batches.append(current)
+    for batch in batches:
+        send_telegram(batch)
+
+
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
-    run = {"collected_at": utc_now(), "sources": [], "summary": {}}
-    for name, url in SOURCES.items():
-        try:
-            item = fetch(name, url)
-            print(f"[OK] {name}: {item['bytes']} bytes; changed={item['changed']}; records={item['xml_record_count']}")
-        except Exception as exc:
-            item = {"source": name, "url": url, "status": "error",
-                    "error": f"{type(exc).__name__}: {exc}"}
-            print(f"[ERRO] {name}: {item['error']}", file=sys.stderr)
-        run["sources"].append(item)
-    ok = sum(x["status"] == "ok" for x in run["sources"])
-    failed = len(run["sources"]) - ok
-    run["summary"] = {"total": len(SOURCES), "ok": ok, "failed": failed}
-    report_path = REPORTS / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + ".json")
-    report_path.write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    latest = REPORTS / "latest.json"
-    latest.write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    message = (f"Monitor ALESP — coleta {run['collected_at']}\n"
-               f"Fontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\n"
-               f"Relatório: {report_path.name}")
+    state_dir = ROOT / "data" / "state"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    state_path = state_dir / "notified_events.json"
     try:
-        send_telegram(message)
+        state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        state = {}
+    notified = set(state.get("keys", []))
+    run = {"collected_at":utc_now(),"sources":[],"summary":{}}
+    recent_meeting_ids = []
+    order = [(n,u) for n,u in SOURCES.items() if n != "votacoes_comissoes"]
+    order.append(("votacoes_comissoes",SOURCES["votacoes_comissoes"]))
+    for name,url in order:
+        try:
+            item = fetch(name,url,recent_meeting_ids)
+            print(f"[OK] {name}: {item['bytes']} bytes; registros={item['xml_record_count']}; recentes={item['recent_event_count']}")
+            if name == "reunioes_comissoes":
+                recent_meeting_ids = [x.get("idReuniao") for x in item.get("recent_event_samples",[]) if x.get("idReuniao")]
+        except Exception as exc:
+            item = {"source":name,"url":url,"status":"error","error":f"{type(exc).__name__}: {exc}"}
+            print(f"[ERRO] {name}: {item['error']}",file=sys.stderr)
+        run["sources"].append(item)
+    ok = sum(x["status"]=="ok" for x in run["sources"])
+    failed = len(SOURCES)-ok
+    events = build_alert_events(run)
+    pending = [e for e in events if e["key"] not in notified]
+    run["summary"] = {"total":len(SOURCES),"ok":ok,"failed":failed,"recent_events_total":len(events),
+        "new_events_to_notify":len(pending),"recent_window_days":3,"recent_window_timezone":"America/Sao_Paulo"}
+    run["alert_summary"] = {
+        "events_by_type":{k:sum(1 for e in events if e["kind"]==k) for k in sorted({e["kind"] for e in events})},
+        "pending_by_type":{k:sum(1 for e in pending if e["kind"]==k) for k in sorted({e["kind"] for e in pending})}}
+    report_path = REPORTS / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+".json")
+    report_path.write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (REPORTS/"latest.json").write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    try:
+        if pending:
+            title = f"Monitor ALESP — atualização legislativa\nJanela: últimos 3 dias (horário de São Paulo)\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
+            send_telegram_batches(title,[f"[{e['kind']}] {e['date']}: {e['text']}" for e in pending])
+            notified.update(e["key"] for e in pending)
+            state_path.write_text(json.dumps({"updated_at":utc_now(),"keys":sorted(notified)[-20000:]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        else:
+            send_telegram(f"Monitor ALESP — coleta {run['collected_at']}\nFontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\nNenhum evento novo nos últimos 3 dias.\nRelatório: {report_path.name}")
     except Exception as exc:
-        print(f"[ERRO] Telegram: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"[ERRO] Telegram: {type(exc).__name__}: {exc}",file=sys.stderr)
         failed += 1
     return 1 if failed else 0
 
