@@ -2,6 +2,12 @@ name: Coleta ALESP
 
 on:
   workflow_dispatch:
+    inputs:
+      data:
+        description: "Data exata a consultar (AAAA-MM-DD); vazio usa os últimos 3 dias"
+        required: false
+        default: "2026-12-18"
+        type: string
   push:
     branches: [main]
     paths:
@@ -35,6 +41,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MONITOR_TARGET_DATE: ${{ inputs.data }}
         run: python coletor.py
       - name: Salvar relatório
         if: always()
