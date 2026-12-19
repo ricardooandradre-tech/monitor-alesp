@@ -1,0 +1,3542 @@
+{
+  "collected_at": "2026-12-19T11:27:02.060259-03:00",
+  "year": "2026",
+  "window_start": "2026-12-17",
+  "sources": {
+    "pautas_sessoes_plenarias": {
+      "status": "ok",
+      "bytes": 2823959,
+      "recent_sessions": 0
+    },
+    "ProjetosReunioesDeComissao_PL": {
+      "status": "ok",
+      "bytes": 809272,
+      "projects": 921
+    },
+    "ProjetosReunioesDeComissao_PLO": {
+      "status": "ok",
+      "bytes": 11094,
+      "projects": 8
+    },
+    "ProjetosReunioesDeComissao_PDL": {
+      "status": "ok",
+      "bytes": 201161,
+      "projects": 151
+    },
+    "ProjetosReunioesDeComissao_PR": {
+      "status": "ok",
+      "bytes": 31330,
+      "projects": 46
+    },
+    "auditoria_comissoes_PL_2023": {
+      "status": "ok",
+      "bytes": 1550197,
+      "target_projects_found": 1
+    },
+    "auditoria_comissoes_PL_2025": {
+      "status": "ok",
+      "bytes": 2046370,
+      "target_projects_found": 5
+    },
+    "auditoria_comissoes_PL_2026": {
+      "status": "ok",
+      "bytes": 809272,
+      "target_projects_found": 2
+    },
+    "fases_deliberacao_2026": {
+      "status": "ok",
+      "bytes": 55166,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 162
+    },
+    "eventos_2026-12-19": {
+      "status": "ok",
+      "bytes": 2,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 0
+    },
+    "eventos_2026-12-18": {
+      "status": "ok",
+      "bytes": 58122,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 95
+    },
+    "eventos_2026-12-17": {
+      "status": "ok",
+      "bytes": 45726,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 89
+    }
+  },
+  "recent_sessions": [],
+  "committee_project_count": 1126,
+  "committee_samples": [
+    {
+      "type": "PL",
+      "number": "1",
+      "year": "2026",
+      "key": "540627",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "2",
+      "year": "2026",
+      "key": "540628",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "3",
+      "year": "2026",
+      "key": "540629",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "4",
+      "year": "2026",
+      "key": "540631",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "5",
+      "year": "2026",
+      "key": "540769",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "1",
+      "year": "2026",
+      "key": "541453",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "2",
+      "year": "2026",
+      "key": "547783",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "3",
+      "year": "2026",
+      "key": "555012",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "4",
+      "year": "2026",
+      "key": "555681",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "5",
+      "year": "2026",
+      "key": "555721",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "1",
+      "year": "2026",
+      "key": "541035",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "2",
+      "year": "2026",
+      "key": "541468",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "3",
+      "year": "2026",
+      "key": "541735",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "4",
+      "year": "2026",
+      "key": "542031",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "5",
+      "year": "2026",
+      "key": "542005",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "1",
+      "year": "2026",
+      "key": "540607",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "2",
+      "year": "2026",
+      "key": "541027",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "3",
+      "year": "2026",
+      "key": "541119",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "4",
+      "year": "2026",
+      "key": "541406",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "5",
+      "year": "2026",
+      "key": "542069",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    }
+  ],
+  "schema_samples": {
+    "ProjetosReunioesDeComissao_PL": [
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540627</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140680</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. SILVÃO LEITE (UNIÃO)</ns0:Relator>\n            <ns0:NomePolitico>SILVÃO LEITE</ns0:NomePolitico>\n            <ns0:NomeCompleto>SILVIO ANTONIO DE AZEVEDO</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      },
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540628</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>2</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>141300</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. DR. MILTON FERREIRA (PODE)</ns0:Relator>\n            <ns0:NomePolitico>DR. MILTON FERREIRA</ns0:NomePolitico>\n            <ns0:NomeCompleto>MILTON FERREIRA DA SILVA</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      },
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540629</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>3</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>141301</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      }
+    ]
+  },
+  "status": "ok",
+  "telegram_sent": false,
+  "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
+  "committee_target_audit": [
+    {
+      "type": "PL",
+      "number": "595",
+      "year": "2023",
+      "key": "460110",
+      "xml_data": {
+        "Chave": "460110",
+        "Tipo": "PL",
+        "Numero": "595",
+        "Ano": "2023",
+        "Encaminhamentos": {
+          "Encaminhamento": [
+            {
+              "Sequencia": "1",
+              "Data": "2023-10-18T18:48:08",
+              "Comissoes": {
+                "Comissao": [
+                  {
+                    "Chave": "131863",
+                    "Ordem": "1",
+                    "Nome": "CCJ",
+                    "Relator": "Ver. ALESSANDRO GUEDES (PT)",
+                    "NomePolitico": "ALESSANDRO GUEDES",
+                    "NomeCompleto": "ALESSANDRO GUEDES DOS SANTOS",
+                    "Relatorio": {
+                      "Numero": "785",
+                      "Ano": "2024"
+                    },
+                    "DataParecer": "2024-05-22T14:00:00",
+                    "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                  },
+                  {
+                    "Chave": "133423",
+                    "Ordem": "2",
+                    "Nome": "URB",
+                    "Relator": "Ver. DANILO DO POSTO DE SAÚDE (PODE)",
+                    "NomePolitico": "DANILO DO POSTO DE SAÚDE",
+                    "NomeCompleto": "DANILO ERRERIA CORTEZ DE SOUZA"
+                  }
+                ]
+              }
+            },
+            {
+              "Sequencia": "2",
+              "Data": "2025-02-18T16:51:40",
+              "Comissoes": {
+                "Comissao": [
+                  {
+                    "Chave": "138124",
+                    "Ordem": "3",
+                    "Nome": "FIN",
+                    "Relator": "Ver. ANA CAROLINA OLIVEIRA (PODE)",
+                    "NomePolitico": "ANA CAROLINA OLIVEIRA",
+                    "NomeCompleto": "ANA CAROLINA CUNHA DE OLIVEIRA FRANCOMANO",
+                    "Relatorio": {
+                      "Numero": "2458",
+                      "Ano": "2026"
+                    },
+                    "DataParecer": "2026-12-16T10:30:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  },
+                  {
+                    "Chave": "135923",
+                    "Ordem": "1",
+                    "Nome": "URB",
+                    "Relator": "Ver. DR. MURILLO LIMA (PP)",
+                    "NomePolitico": "DR. MURILLO LIMA",
+                    "NomeCompleto": "MURILLO DE OLIVEIRA LIMA",
+                    "Relatorio": {
+                      "Numero": "828",
+                      "Ano": "2025"
+                    },
+                    "DataParecer": "2025-05-28T13:00:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  },
+                  {
+                    "Chave": "137300",
+                    "Ordem": "2",
+                    "Nome": "EDUC",
+                    "Relator": "Ver. GEORGE HATO (MDB)",
+                    "NomePolitico": "GEORGE HATO",
+                    "NomeCompleto": "GEORGE VATUTIN HATO",
+                    "Relatorio": {
+                      "Numero": "1445",
+                      "Ano": "2025"
+                    },
+                    "DataParecer": "2025-08-13T14:00:00",
+                    "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "ALESSANDRO GUEDES DOS SANTOS",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. ALESSANDRO GUEDES (PT)",
+          "data_parecer_metadata": "2024-05-22T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "785",
+          "report_year": "2024",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "DANILO ERRERIA CORTEZ DE SOUZA",
+          "commission_code": "URB",
+          "rapporteur": "Ver. DANILO DO POSTO DE SAÚDE (PODE)",
+          "data_parecer_metadata": null,
+          "conclusion_metadata": null,
+          "report_number": null,
+          "report_year": null,
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "ANA CAROLINA CUNHA DE OLIVEIRA FRANCOMANO",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. ANA CAROLINA OLIVEIRA (PODE)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2458",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "MURILLO DE OLIVEIRA LIMA",
+          "commission_code": "URB",
+          "rapporteur": "Ver. DR. MURILLO LIMA (PP)",
+          "data_parecer_metadata": "2025-05-28T13:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "828",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GEORGE VATUTIN HATO",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. GEORGE HATO (MDB)",
+          "data_parecer_metadata": "2025-08-13T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1445",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>460110</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>595</ns0:Numero>\n    <ns0:Ano>2023</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2023-10-18T18:48:08</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>131863</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. ALESSANDRO GUEDES (PT)</ns0:Relator>\n            <ns0:NomePolitico>ALESSANDRO GUEDES</ns0:NomePolitico>\n            <ns0:NomeCompleto>ALESSANDRO GUEDES DOS SANTOS</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>785</ns0:Numero>\n              <ns0:Ano>2024</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2024-05-22T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>133423</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n            <ns0:Relator>Ver. DANILO DO POSTO DE SAÚDE (PODE)</ns0:Relator>\n            <ns0:NomePolitico>DANILO DO POSTO DE SAÚDE</ns0:NomePolitico>\n            <ns0:NomeCompleto>DANILO ERRERIA CORTEZ DE SOUZA</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>2</ns0:Sequencia>\n        <ns0:Data>2025-02-18T16:51:40</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>138124</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. ANA CAROLINA OLIVEIRA (PODE)</ns0:Relator>\n            <ns0:NomePolitico>ANA CAROLINA OLIVEIRA</ns0:NomePolitico>\n            <ns0:NomeCompleto>ANA CAROLINA CUNHA DE OLIVEIRA FRANCOMANO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2458</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>135923</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n            <ns0:Relator>Ver. DR. MURILLO LIMA (PP)</ns0:Relator>\n            <ns0:NomePolitico>DR. MURILLO LIMA</ns0:NomePolitico>\n            <ns0:NomeCompleto>MURILLO DE OLIVEIRA LIMA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>828</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-05-28T13:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>137300</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. GEORGE HATO (MDB)</ns0:Relator>\n            <ns0:NomePolitico>GEORGE HATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GEORGE VATUTIN HATO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1445</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-08-13T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "940",
+      "year": "2025",
+      "key": "523007",
+      "xml_data": {
+        "Chave": "523007",
+        "Tipo": "PL",
+        "Numero": "940",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-08-21T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "138660",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. ALESSANDRO GUEDES (PT)",
+                  "NomePolitico": "ALESSANDRO GUEDES",
+                  "NomeCompleto": "ALESSANDRO GUEDES DOS SANTOS",
+                  "Relatorio": {
+                    "Numero": "2868",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-11-26T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141571",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. MAJOR PALUMBO (PP)",
+                  "NomePolitico": "MAJOR PALUMBO",
+                  "NomeCompleto": "MARCOS DAS NEVES PALUMBO",
+                  "Relatorio": {
+                    "Numero": "2390",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "139729",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. GEORGE HATO (MDB)",
+                  "NomePolitico": "GEORGE HATO",
+                  "NomeCompleto": "GEORGE VATUTIN HATO",
+                  "Relatorio": {
+                    "Numero": "1140",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "ALESSANDRO GUEDES DOS SANTOS",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. ALESSANDRO GUEDES (PT)",
+          "data_parecer_metadata": "2025-11-26T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "2868",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "MARCOS DAS NEVES PALUMBO",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. MAJOR PALUMBO (PP)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2390",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GEORGE VATUTIN HATO",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. GEORGE HATO (MDB)",
+          "data_parecer_metadata": "2026-06-17T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1140",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>523007</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>940</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-08-21T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>138660</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. ALESSANDRO GUEDES (PT)</ns0:Relator>\n            <ns0:NomePolitico>ALESSANDRO GUEDES</ns0:NomePolitico>\n            <ns0:NomeCompleto>ALESSANDRO GUEDES DOS SANTOS</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2868</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-11-26T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141571</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. MAJOR PALUMBO (PP)</ns0:Relator>\n            <ns0:NomePolitico>MAJOR PALUMBO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MARCOS DAS NEVES PALUMBO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2390</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139729</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. GEORGE HATO (MDB)</ns0:Relator>\n            <ns0:NomePolitico>GEORGE HATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GEORGE VATUTIN HATO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1140</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1125",
+      "year": "2025",
+      "key": "528285",
+      "xml_data": {
+        "Chave": "528285",
+        "Tipo": "PL",
+        "Numero": "1125",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-09-24T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139240",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "2793",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-11-26T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141561",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2446",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "139727",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. ADRILLES JORGE (UNIÃO)",
+                  "NomePolitico": "ADRILLES JORGE",
+                  "NomeCompleto": "Adrilles Reis Jorge",
+                  "Relatorio": {
+                    "Numero": "1166",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "JANAINA CONCEIÇÃO PASCHOAL",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. JANAINA PASCHOAL (PP)",
+          "data_parecer_metadata": "2025-11-26T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "2793",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GILBERTO NASCIMENTO SILVA JR.",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. GILBERTO NASCIMENTO (PL)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2446",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "Adrilles Reis Jorge",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. ADRILLES JORGE (UNIÃO)",
+          "data_parecer_metadata": "2026-06-17T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1166",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>528285</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1125</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-09-24T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139240</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2793</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-11-26T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141561</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2446</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139727</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. ADRILLES JORGE (UNIÃO)</ns0:Relator>\n            <ns0:NomePolitico>ADRILLES JORGE</ns0:NomePolitico>\n            <ns0:NomeCompleto>Adrilles Reis Jorge</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1166</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1235",
+      "year": "2025",
+      "key": "531106",
+      "xml_data": {
+        "Chave": "531106",
+        "Tipo": "PL",
+        "Numero": "1235",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-10-16T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139361",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "3015",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2025-12-10T14:00:00",
+                  "Conclusao": "LEGALIDADE"
+                },
+                {
+                  "Chave": "141233",
+                  "Ordem": "4",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2447",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL"
+                },
+                {
+                  "Chave": "139937",
+                  "Ordem": "2",
+                  "Nome": "ECON",
+                  "Relator": "Ver. KENJI ITO (PODE)",
+                  "NomePolitico": "KENJI ITO",
+                  "NomeCompleto": "MÁRCIO KENJI ITO",
+                  "Relatorio": {
+                    "Numero": "281",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-04-01T13:00:00",
+                  "Conclusao": "FAVORÁVEL"
+                },
+                {
+                  "Chave": "140740",
+                  "Ordem": "3",
+                  "Nome": "SAUDE",
+                  "Relator": "Ver. ROBERTO TRÍPOLI (PV)",
+                  "NomePolitico": "ROBERTO TRÍPOLI",
+                  "NomeCompleto": "JOSE ROBERTO N. A. TRIPOLI",
+                  "Relatorio": {
+                    "Numero": "674",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-06T14:00:00",
+                  "Conclusao": "FAVORÁVEL"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "JANAINA CONCEIÇÃO PASCHOAL",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. JANAINA PASCHOAL (PP)",
+          "data_parecer_metadata": "2025-12-10T14:00:00",
+          "conclusion_metadata": "LEGALIDADE",
+          "report_number": "3015",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GILBERTO NASCIMENTO SILVA JR.",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. GILBERTO NASCIMENTO (PL)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL",
+          "report_number": "2447",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "MÁRCIO KENJI ITO",
+          "commission_code": "ECON",
+          "rapporteur": "Ver. KENJI ITO (PODE)",
+          "data_parecer_metadata": "2026-04-01T13:00:00",
+          "conclusion_metadata": "FAVORÁVEL",
+          "report_number": "281",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "JOSE ROBERTO N. A. TRIPOLI",
+          "commission_code": "SAUDE",
+          "rapporteur": "Ver. ROBERTO TRÍPOLI (PV)",
+          "data_parecer_metadata": "2026-05-06T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL",
+          "report_number": "674",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>531106</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1235</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-10-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139361</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>3015</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2025-12-10T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141233</ns0:Chave>\n            <ns0:Ordem>4</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2447</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>139937</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>ECON</ns0:Nome>\n            <ns0:Relator>Ver. KENJI ITO (PODE)</ns0:Relator>\n            <ns0:NomePolitico>KENJI ITO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MÁRCIO KENJI ITO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>281</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-04-01T13:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>140740</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>SAUDE</ns0:Nome>\n            <ns0:Relator>Ver. ROBERTO TRÍPOLI (PV)</ns0:Relator>\n            <ns0:NomePolitico>ROBERTO TRÍPOLI</ns0:NomePolitico>\n            <ns0:NomeCompleto>JOSE ROBERTO N. A. TRIPOLI</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>674</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-06T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1393",
+      "year": "2025",
+      "key": "535248",
+      "xml_data": {
+        "Chave": "535248",
+        "Tipo": "PL",
+        "Numero": "1393",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-11-12T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "139673",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. THAMMY MIRANDA (PSD)",
+                  "NomePolitico": "THAMMY MIRANDA",
+                  "NomeCompleto": "THAMMY BRITO DE MIRANDA E SILV",
+                  "Relatorio": {
+                    "Numero": "3148",
+                    "Ano": "2025"
+                  },
+                  "DataParecer": "2026-04-15T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "141564",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2448",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "140881",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1071",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "THAMMY BRITO DE MIRANDA E SILV",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. THAMMY MIRANDA (PSD)",
+          "data_parecer_metadata": "2026-04-15T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "3148",
+          "report_year": "2025",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GILBERTO NASCIMENTO SILVA JR.",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. GILBERTO NASCIMENTO (PL)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2448",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "SENIVAL PEREIRA DE MOURA",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. SENIVAL MOURA (PT)",
+          "data_parecer_metadata": "2026-06-17T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1071",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>535248</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1393</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-11-12T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>139673</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. THAMMY MIRANDA (PSD)</ns0:Relator>\n            <ns0:NomePolitico>THAMMY MIRANDA</ns0:NomePolitico>\n            <ns0:NomeCompleto>THAMMY BRITO DE MIRANDA E SILV</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>3148</ns0:Numero>\n              <ns0:Ano>2025</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-04-15T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141564</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2448</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>140881</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1071</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "1481",
+      "year": "2025",
+      "key": "537658",
+      "xml_data": {
+        "Chave": "537658",
+        "Tipo": "PL",
+        "Numero": "1481",
+        "Ano": "2025",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2025-12-04T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140143",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. LUCAS PAVANATO (PL)",
+                  "NomePolitico": "LUCAS PAVANATO",
+                  "NomeCompleto": "LUCAS PAVANATO DE OLIVEIRA",
+                  "Relatorio": {
+                    "Numero": "955",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-27T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142243",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. GILBERTO NASCIMENTO (PL)",
+                  "NomePolitico": "GILBERTO NASCIMENTO",
+                  "NomeCompleto": "GILBERTO NASCIMENTO SILVA JR.",
+                  "Relatorio": {
+                    "Numero": "2449",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141450",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. CRIS MONTEIRO (NOVO)",
+                  "NomePolitico": "CRIS MONTEIRO",
+                  "NomeCompleto": "CRISTINA PEREIRA MONTEIRO",
+                  "Relatorio": {
+                    "Numero": "1670",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "LUCAS PAVANATO DE OLIVEIRA",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. LUCAS PAVANATO (PL)",
+          "data_parecer_metadata": "2026-05-27T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "955",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "GILBERTO NASCIMENTO SILVA JR.",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. GILBERTO NASCIMENTO (PL)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2449",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "CRISTINA PEREIRA MONTEIRO",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. CRIS MONTEIRO (NOVO)",
+          "data_parecer_metadata": "2026-09-23T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1670",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>537658</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1481</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-12-04T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140143</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. LUCAS PAVANATO (PL)</ns0:Relator>\n            <ns0:NomePolitico>LUCAS PAVANATO</ns0:NomePolitico>\n            <ns0:NomeCompleto>LUCAS PAVANATO DE OLIVEIRA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>955</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-27T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142243</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. GILBERTO NASCIMENTO (PL)</ns0:Relator>\n            <ns0:NomePolitico>GILBERTO NASCIMENTO</ns0:NomePolitico>\n            <ns0:NomeCompleto>GILBERTO NASCIMENTO SILVA JR.</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2449</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141450</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. CRIS MONTEIRO (NOVO)</ns0:Relator>\n            <ns0:NomePolitico>CRIS MONTEIRO</ns0:NomePolitico>\n            <ns0:NomeCompleto>CRISTINA PEREIRA MONTEIRO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1670</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "225",
+      "year": "2026",
+      "key": "545281",
+      "xml_data": {
+        "Chave": "545281",
+        "Tipo": "PL",
+        "Numero": "225",
+        "Ano": "2026",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2026-03-19T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140563",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "498",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-06-17T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142246",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. ANDRÉ SANTOS (REPUBLICANOS)",
+                  "NomePolitico": "ANDRÉ SANTOS",
+                  "NomeCompleto": "ANDRÉ LUIZ SANTOS ESTEVES",
+                  "Relatorio": {
+                    "Numero": "2387",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141585",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1740",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "JANAINA CONCEIÇÃO PASCHOAL",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. JANAINA PASCHOAL (PP)",
+          "data_parecer_metadata": "2026-06-17T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "498",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "ANDRÉ LUIZ SANTOS ESTEVES",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. ANDRÉ SANTOS (REPUBLICANOS)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2387",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "SENIVAL PEREIRA DE MOURA",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. SENIVAL MOURA (PT)",
+          "data_parecer_metadata": "2026-09-23T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1740",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>545281</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>225</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-03-19T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140563</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>498</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-06-17T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142246</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. ANDRÉ SANTOS (REPUBLICANOS)</ns0:Relator>\n            <ns0:NomePolitico>ANDRÉ SANTOS</ns0:NomePolitico>\n            <ns0:NomeCompleto>ANDRÉ LUIZ SANTOS ESTEVES</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2387</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141585</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1740</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    },
+    {
+      "type": "PL",
+      "number": "248",
+      "year": "2026",
+      "key": "546334",
+      "xml_data": {
+        "Chave": "546334",
+        "Tipo": "PL",
+        "Numero": "248",
+        "Ano": "2026",
+        "Encaminhamentos": {
+          "Encaminhamento": {
+            "Sequencia": "1",
+            "Data": "2026-04-16T23:59:59",
+            "Comissoes": {
+              "Comissao": [
+                {
+                  "Chave": "140833",
+                  "Ordem": "1",
+                  "Nome": "CCJ",
+                  "Relator": "Ver. JANAINA PASCHOAL (PP)",
+                  "NomePolitico": "JANAINA PASCHOAL",
+                  "NomeCompleto": "JANAINA CONCEIÇÃO PASCHOAL",
+                  "Relatorio": {
+                    "Numero": "746",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-05-13T14:00:00",
+                  "Conclusao": "LEGALIDADE COM SUBSTITUTIVO"
+                },
+                {
+                  "Chave": "142250",
+                  "Ordem": "3",
+                  "Nome": "FIN",
+                  "Relator": "Ver. MAJOR PALUMBO (PP)",
+                  "NomePolitico": "MAJOR PALUMBO",
+                  "NomeCompleto": "MARCOS DAS NEVES PALUMBO",
+                  "Relatorio": {
+                    "Numero": "2465",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-12-16T10:30:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                },
+                {
+                  "Chave": "141236",
+                  "Ordem": "2",
+                  "Nome": "EDUC",
+                  "Relator": "Ver. SENIVAL MOURA (PT)",
+                  "NomePolitico": "SENIVAL MOURA",
+                  "NomeCompleto": "SENIVAL PEREIRA DE MOURA",
+                  "Relatorio": {
+                    "Numero": "1683",
+                    "Ano": "2026"
+                  },
+                  "DataParecer": "2026-09-23T14:00:00",
+                  "Conclusao": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "committee_report_metadata": [
+        {
+          "commission": "JANAINA CONCEIÇÃO PASCHOAL",
+          "commission_code": "CCJ",
+          "rapporteur": "Ver. JANAINA PASCHOAL (PP)",
+          "data_parecer_metadata": "2026-05-13T14:00:00",
+          "conclusion_metadata": "LEGALIDADE COM SUBSTITUTIVO",
+          "report_number": "746",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "MARCOS DAS NEVES PALUMBO",
+          "commission_code": "FIN",
+          "rapporteur": "Ver. MAJOR PALUMBO (PP)",
+          "data_parecer_metadata": "2026-12-16T10:30:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "2465",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        },
+        {
+          "commission": "SENIVAL PEREIRA DE MOURA",
+          "commission_code": "EDUC",
+          "rapporteur": "Ver. SENIVAL MOURA (PT)",
+          "data_parecer_metadata": "2026-09-23T14:00:00",
+          "conclusion_metadata": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA",
+          "report_number": "1683",
+          "report_year": "2026",
+          "verification_status": "metadata_only",
+          "decision_date": null,
+          "verification_note": "Metadados do serviço de reuniões; não comprovam, isoladamente, reunião, deliberação, publicação ou resultado de votação."
+        }
+      ],
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>546334</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>248</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-04-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140833</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>746</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-05-13T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>LEGALIDADE COM SUBSTITUTIVO</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>142250</ns0:Chave>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n            <ns0:Relator>Ver. MAJOR PALUMBO (PP)</ns0:Relator>\n            <ns0:NomePolitico>MAJOR PALUMBO</ns0:NomePolitico>\n            <ns0:NomeCompleto>MARCOS DAS NEVES PALUMBO</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>2465</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-12-16T10:30:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Chave>141236</ns0:Chave>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n            <ns0:Relator>Ver. SENIVAL MOURA (PT)</ns0:Relator>\n            <ns0:NomePolitico>SENIVAL MOURA</ns0:NomePolitico>\n            <ns0:NomeCompleto>SENIVAL PEREIRA DE MOURA</ns0:NomeCompleto>\n            <ns0:Relatorio>\n              <ns0:Numero>1683</ns0:Numero>\n              <ns0:Ano>2026</ns0:Ano>\n            </ns0:Relatorio>\n            <ns0:DataParecer>2026-09-23T14:00:00</ns0:DataParecer>\n            <ns0:Conclusao>FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA</ns0:Conclusao>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+    }
+  ],
+  "committee_metadata_audit": {
+    "metadata_records": 27,
+    "shared_timestamps": [
+      {
+        "commission": "CCJ",
+        "shared_metadata_datetime": "2025-11-26T14:00:00",
+        "matter_count": 2,
+        "matters": [
+          {
+            "matter": "PL 940/2025",
+            "report_number": "2868",
+            "report_year": "2025",
+            "conclusion": "LEGALIDADE COM SUBSTITUTIVO"
+          },
+          {
+            "matter": "PL 1125/2025",
+            "report_number": "2793",
+            "report_year": "2025",
+            "conclusion": "LEGALIDADE COM SUBSTITUTIVO"
+          }
+        ],
+        "warning": "Data/horário repetidos em múltiplas matérias; pode ser lote cadastral. Não comprova reunião ou votação conjunta."
+      },
+      {
+        "commission": "EDUC",
+        "shared_metadata_datetime": "2026-06-17T14:00:00",
+        "matter_count": 3,
+        "matters": [
+          {
+            "matter": "PL 940/2025",
+            "report_number": "1140",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 1125/2025",
+            "report_number": "1166",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 1393/2025",
+            "report_number": "1071",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          }
+        ],
+        "warning": "Data/horário repetidos em múltiplas matérias; pode ser lote cadastral. Não comprova reunião ou votação conjunta."
+      },
+      {
+        "commission": "EDUC",
+        "shared_metadata_datetime": "2026-09-23T14:00:00",
+        "matter_count": 3,
+        "matters": [
+          {
+            "matter": "PL 1481/2025",
+            "report_number": "1670",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 225/2026",
+            "report_number": "1740",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 248/2026",
+            "report_number": "1683",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          }
+        ],
+        "warning": "Data/horário repetidos em múltiplas matérias; pode ser lote cadastral. Não comprova reunião ou votação conjunta."
+      },
+      {
+        "commission": "FIN",
+        "shared_metadata_datetime": "2026-12-16T10:30:00",
+        "matter_count": 8,
+        "matters": [
+          {
+            "matter": "PL 595/2023",
+            "report_number": "2458",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 940/2025",
+            "report_number": "2390",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 1125/2025",
+            "report_number": "2446",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 1235/2025",
+            "report_number": "2447",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL"
+          },
+          {
+            "matter": "PL 1393/2025",
+            "report_number": "2448",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 1481/2025",
+            "report_number": "2449",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 225/2026",
+            "report_number": "2387",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          },
+          {
+            "matter": "PL 248/2026",
+            "report_number": "2465",
+            "report_year": "2026",
+            "conclusion": "FAVORÁVEL AO SUBSTITUTIVO DA COMISSÃO DE JUSTIÇA"
+          }
+        ],
+        "warning": "Data/horário repetidos em múltiplas matérias; pode ser lote cadastral. Não comprova reunião ou votação conjunta."
+      }
+    ],
+    "note": "Auditoria de consistência dos metadados; coincidência temporal não é prova de deliberação."
+  },
+  "targeted_commission_designations": [
+    {
+      "matter": "PL 1125/2025",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1125</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-09-24T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 1235/2025",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1235</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-10-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>ECON</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>SAUDE</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>4</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 1393/2025",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1393</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-11-12T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 1481/2025",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1481</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-12-04T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 225/2026",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>225</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-03-19T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 248/2026",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>248</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-04-16T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 595/2023",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>595</ns0:Numero>\n    <ns0:Ano>2023</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2023-10-18T18:48:08</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>4</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>2</ns0:Sequencia>\n        <ns0:Data>2025-02-18T16:51:40</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>URB</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    },
+    {
+      "matter": "PL 940/2025",
+      "status": "ok",
+      "project_count": 1,
+      "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>940</ns0:Numero>\n    <ns0:Ano>2025</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2025-08-21T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>2</ns0:Ordem>\n            <ns0:Nome>EDUC</ns0:Nome>\n          </ns0:Comissao>\n          <ns0:Comissao>\n            <ns0:Ordem>3</ns0:Ordem>\n            <ns0:Nome>FIN</ns0:Nome>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n"
+    }
+  ],
+  "deliberation_audit": {
+    "projects_with_results": 162,
+    "result_count": 206,
+    "outcomes": {
+      "Aprovado em discussão única": 71,
+      "Aprovado em 1ª Discussão": 88,
+      "Aprovado em 2ª Discussão": 29,
+      "Aprovado com emendas em 2ª Discussão": 8,
+      "Aprovada a redação final em 3ª Discussão": 7,
+      "Aprovado por pareceres em 06/10/2026.": 1,
+      "Aprovado com emendas em 1ª Discussão": 1,
+      "Aprovado por pareceres em 09/12/2026.": 1
+    },
+    "records": [
+      {
+        "key": "541735",
+        "type": "PDL",
+        "number": "3",
+        "year": "2026",
+        "reading": "2026-02-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 11, Legislatura 19 em 07/05/2026."
+        ]
+      },
+      {
+        "key": "542005",
+        "type": "PDL",
+        "number": "5",
+        "year": "2026",
+        "reading": "2026-02-24T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "542007",
+        "type": "PDL",
+        "number": "6",
+        "year": "2026",
+        "reading": "2026-02-24T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 78, Legislatura 19 em 29/04/2026."
+        ]
+      },
+      {
+        "key": "542369",
+        "type": "PDL",
+        "number": "8",
+        "year": "2026",
+        "reading": "2026-03-04T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "542550",
+        "type": "PDL",
+        "number": "9",
+        "year": "2026",
+        "reading": "2026-03-04T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "542651",
+        "type": "PDL",
+        "number": "10",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 71, Legislatura 19 em 11/03/2026."
+        ]
+      },
+      {
+        "key": "542723",
+        "type": "PDL",
+        "number": "11",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 74, Legislatura 19 em 01/04/2026."
+        ]
+      },
+      {
+        "key": "542728",
+        "type": "PDL",
+        "number": "12",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 71, Legislatura 19 em 11/03/2026."
+        ]
+      },
+      {
+        "key": "542729",
+        "type": "PDL",
+        "number": "13",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 71, Legislatura 19 em 11/03/2026."
+        ]
+      },
+      {
+        "key": "542808",
+        "type": "PDL",
+        "number": "14",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "542809",
+        "type": "PDL",
+        "number": "15",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "543626",
+        "type": "PDL",
+        "number": "16",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "543797",
+        "type": "PDL",
+        "number": "17",
+        "year": "2026",
+        "reading": "2026-03-11T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 73, Legislatura 19 em 25/03/2026."
+        ]
+      },
+      {
+        "key": "544801",
+        "type": "PDL",
+        "number": "18",
+        "year": "2026",
+        "reading": "2026-03-17T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "544903",
+        "type": "PDL",
+        "number": "19",
+        "year": "2026",
+        "reading": "2026-03-17T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "545153",
+        "type": "PDL",
+        "number": "21",
+        "year": "2026",
+        "reading": "2026-03-18T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "545959",
+        "type": "PDL",
+        "number": "23",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "546193",
+        "type": "PDL",
+        "number": "24",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "546194",
+        "type": "PDL",
+        "number": "25",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "546195",
+        "type": "PDL",
+        "number": "26",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "546196",
+        "type": "PDL",
+        "number": "27",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "546298",
+        "type": "PDL",
+        "number": "29",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "546350",
+        "type": "PDL",
+        "number": "30",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "546689",
+        "type": "PDL",
+        "number": "31",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "547881",
+        "type": "PDL",
+        "number": "35",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "547899",
+        "type": "PDL",
+        "number": "36",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "548270",
+        "type": "PDL",
+        "number": "38",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "548847",
+        "type": "PDL",
+        "number": "40",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "549032",
+        "type": "PDL",
+        "number": "43",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "549735",
+        "type": "PDL",
+        "number": "44",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "549758",
+        "type": "PDL",
+        "number": "45",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "549803",
+        "type": "PDL",
+        "number": "47",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "549998",
+        "type": "PDL",
+        "number": "49",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "550010",
+        "type": "PDL",
+        "number": "51",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 93, Legislatura 19 em 23/09/2026."
+        ]
+      },
+      {
+        "key": "550019",
+        "type": "PDL",
+        "number": "52",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "550121",
+        "type": "PDL",
+        "number": "53",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "550158",
+        "type": "PDL",
+        "number": "54",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "550230",
+        "type": "PDL",
+        "number": "55",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "550238",
+        "type": "PDL",
+        "number": "56",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "550239",
+        "type": "PDL",
+        "number": "57",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "550892",
+        "type": "PDL",
+        "number": "59",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "550908",
+        "type": "PDL",
+        "number": "60",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "550931",
+        "type": "PDL",
+        "number": "61",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "550936",
+        "type": "PDL",
+        "number": "62",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "551135",
+        "type": "PDL",
+        "number": "63",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "551637",
+        "type": "PDL",
+        "number": "65",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "552058",
+        "type": "PDL",
+        "number": "67",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "552256",
+        "type": "PDL",
+        "number": "68",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "552199",
+        "type": "PDL",
+        "number": "70",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 93, Legislatura 19 em 23/09/2026."
+        ]
+      },
+      {
+        "key": "552212",
+        "type": "PDL",
+        "number": "71",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "552564",
+        "type": "PDL",
+        "number": "72",
+        "year": "2026",
+        "reading": "2026-05-21T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "552972",
+        "type": "PDL",
+        "number": "73",
+        "year": "2026",
+        "reading": "2026-05-26T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "553462",
+        "type": "PDL",
+        "number": "74",
+        "year": "2026",
+        "reading": "2026-05-26T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "554003",
+        "type": "PDL",
+        "number": "76",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "555141",
+        "type": "PDL",
+        "number": "79",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "555649",
+        "type": "PDL",
+        "number": "83",
+        "year": "2026",
+        "reading": "2026-06-18T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "556952",
+        "type": "PDL",
+        "number": "86",
+        "year": "2026",
+        "reading": "2026-08-04T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "558347",
+        "type": "PDL",
+        "number": "91",
+        "year": "2026",
+        "reading": "2026-08-11T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "558461",
+        "type": "PDL",
+        "number": "92",
+        "year": "2026",
+        "reading": "2026-08-11T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "559490",
+        "type": "PDL",
+        "number": "94",
+        "year": "2026",
+        "reading": "2026-08-18T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "561569",
+        "type": "PDL",
+        "number": "99",
+        "year": "2026",
+        "reading": "2026-09-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "561570",
+        "type": "PDL",
+        "number": "100",
+        "year": "2026",
+        "reading": "2026-09-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "564263",
+        "type": "PDL",
+        "number": "107",
+        "year": "2026",
+        "reading": "2026-10-20T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "564567",
+        "type": "PDL",
+        "number": "110",
+        "year": "2026",
+        "reading": "2026-10-27T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "564678",
+        "type": "PDL",
+        "number": "112",
+        "year": "2026",
+        "reading": "2026-10-27T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "564851",
+        "type": "PDL",
+        "number": "114",
+        "year": "2026",
+        "reading": "2026-10-27T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "566779",
+        "type": "PDL",
+        "number": "124",
+        "year": "2026",
+        "reading": "2026-11-24T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "568274",
+        "type": "PDL",
+        "number": "132",
+        "year": "2026",
+        "reading": "2026-12-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "568457",
+        "type": "PDL",
+        "number": "135",
+        "year": "2026",
+        "reading": "2026-12-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "568458",
+        "type": "PDL",
+        "number": "136",
+        "year": "2026",
+        "reading": "2026-12-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "568459",
+        "type": "PDL",
+        "number": "137",
+        "year": "2026",
+        "reading": "2026-12-08T00:00:00",
+        "results": [
+          "Aprovado em discussão única - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "540792",
+        "type": "PL",
+        "number": "8",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 93, Legislatura 19 em 23/09/2026."
+        ]
+      },
+      {
+        "key": "540793",
+        "type": "PL",
+        "number": "9",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026."
+        ]
+      },
+      {
+        "key": "540950",
+        "type": "PL",
+        "number": "24",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "540953",
+        "type": "PL",
+        "number": "25",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "540986",
+        "type": "PL",
+        "number": "27",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "541037",
+        "type": "PL",
+        "number": "34",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 12, Legislatura 19 em 18/06/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 13, Legislatura 19 em 26/08/2026."
+        ]
+      },
+      {
+        "key": "541052",
+        "type": "PL",
+        "number": "38",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "541102",
+        "type": "PL",
+        "number": "47",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "541156",
+        "type": "PL",
+        "number": "54",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 13, Legislatura 19 em 26/08/2026."
+        ]
+      },
+      {
+        "key": "541175",
+        "type": "PL",
+        "number": "59",
+        "year": "2026",
+        "reading": "2026-02-03T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "541424",
+        "type": "PL",
+        "number": "69",
+        "year": "2026",
+        "reading": "2026-02-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 11, Legislatura 19 em 07/05/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 91, Legislatura 19 em 19/08/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 147, Legislatura 19 em 08/09/2026."
+        ]
+      },
+      {
+        "key": "541722",
+        "type": "PL",
+        "number": "86",
+        "year": "2026",
+        "reading": "2026-02-12T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "541882",
+        "type": "PL",
+        "number": "99",
+        "year": "2026",
+        "reading": "2026-02-24T00:00:00",
+        "results": [
+          "Aprovado por pareceres em 06/10/2026."
+        ]
+      },
+      {
+        "key": "541996",
+        "type": "PL",
+        "number": "116",
+        "year": "2026",
+        "reading": "2026-02-24T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "542073",
+        "type": "PL",
+        "number": "119",
+        "year": "2026",
+        "reading": "2026-02-25T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 12, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "542076",
+        "type": "PL",
+        "number": "120",
+        "year": "2026",
+        "reading": "2026-02-25T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "542083",
+        "type": "PL",
+        "number": "122",
+        "year": "2026",
+        "reading": "2026-02-26T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "542120",
+        "type": "PL",
+        "number": "125",
+        "year": "2026",
+        "reading": "2026-02-26T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "542195",
+        "type": "PL",
+        "number": "132",
+        "year": "2026",
+        "reading": "2026-02-26T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "542366",
+        "type": "PL",
+        "number": "141",
+        "year": "2026",
+        "reading": "2026-03-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 72, Legislatura 19 em 18/03/2026."
+        ]
+      },
+      {
+        "key": "542396",
+        "type": "PL",
+        "number": "145",
+        "year": "2026",
+        "reading": "2026-03-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "542636",
+        "type": "PL",
+        "number": "154",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "542662",
+        "type": "PL",
+        "number": "155",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado com emendas em 1ª Discussão - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 91, Legislatura 19 em 19/08/2026."
+        ]
+      },
+      {
+        "key": "542687",
+        "type": "PL",
+        "number": "157",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "542836",
+        "type": "PL",
+        "number": "163",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "543077",
+        "type": "PL",
+        "number": "169",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "543095",
+        "type": "PL",
+        "number": "172",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "543611",
+        "type": "PL",
+        "number": "183",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 72, Legislatura 19 em 18/03/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 135, Legislatura 19 em 18/06/2026."
+        ]
+      },
+      {
+        "key": "543629",
+        "type": "PL",
+        "number": "185",
+        "year": "2026",
+        "reading": "2026-03-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "544517",
+        "type": "PL",
+        "number": "190",
+        "year": "2026",
+        "reading": "2026-03-17T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "544694",
+        "type": "PL",
+        "number": "205",
+        "year": "2026",
+        "reading": "2026-03-17T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "545585",
+        "type": "PL",
+        "number": "228",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "545944",
+        "type": "PL",
+        "number": "238",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "546307",
+        "type": "PL",
+        "number": "246",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 12, Legislatura 19 em 18/06/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 13, Legislatura 19 em 26/08/2026."
+        ]
+      },
+      {
+        "key": "546748",
+        "type": "PL",
+        "number": "252",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 93, Legislatura 19 em 23/09/2026."
+        ]
+      },
+      {
+        "key": "547344",
+        "type": "PL",
+        "number": "261",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 83, Legislatura 19 em 27/05/2026."
+        ]
+      },
+      {
+        "key": "547559",
+        "type": "PL",
+        "number": "264",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "548068",
+        "type": "PL",
+        "number": "277",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 14, Legislatura 19 em 28/10/2026."
+        ]
+      },
+      {
+        "key": "548440",
+        "type": "PL",
+        "number": "288",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "548615",
+        "type": "PL",
+        "number": "296",
+        "year": "2026",
+        "reading": "2026-04-15T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "548864",
+        "type": "PL",
+        "number": "298",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 78, Legislatura 19 em 29/04/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 80, Legislatura 19 em 13/05/2026."
+        ]
+      },
+      {
+        "key": "548865",
+        "type": "PL",
+        "number": "299",
+        "year": "2026",
+        "reading": "",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 84, Legislatura 19 em 16/06/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 88, Legislatura 19 em 24/06/2026."
+        ]
+      },
+      {
+        "key": "549357",
+        "type": "PL",
+        "number": "314",
+        "year": "2026",
+        "reading": "2026-04-28T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "550008",
+        "type": "PL",
+        "number": "339",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "550333",
+        "type": "PL",
+        "number": "347",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "550595",
+        "type": "PL",
+        "number": "354",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 79, Legislatura 19 em 06/05/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 81, Legislatura 19 em 13/05/2026."
+        ]
+      },
+      {
+        "key": "550601",
+        "type": "PL",
+        "number": "356",
+        "year": "2026",
+        "reading": "2026-05-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "550745",
+        "type": "PL",
+        "number": "357",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "550890",
+        "type": "PL",
+        "number": "361",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 93, Legislatura 19 em 23/09/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 163, Legislatura 19 em 18/11/2026."
+        ]
+      },
+      {
+        "key": "552231",
+        "type": "PL",
+        "number": "385",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "552326",
+        "type": "PL",
+        "number": "388",
+        "year": "2026",
+        "reading": "2026-05-19T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 82, Legislatura 19 em 20/05/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 85, Legislatura 19 em 17/06/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 136, Legislatura 19 em 23/06/2026."
+        ]
+      },
+      {
+        "key": "553329",
+        "type": "PL",
+        "number": "417",
+        "year": "2026",
+        "reading": "2026-05-26T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 12, Legislatura 19 em 18/06/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 90, Legislatura 19 em 12/08/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 143, Legislatura 19 em 25/08/2026."
+        ]
+      },
+      {
+        "key": "553925",
+        "type": "PL",
+        "number": "422",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "554877",
+        "type": "PL",
+        "number": "448",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "555096",
+        "type": "PL",
+        "number": "465",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 85, Legislatura 19 em 17/06/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 87, Legislatura 19 em 24/06/2026."
+        ]
+      },
+      {
+        "key": "555097",
+        "type": "PL",
+        "number": "466",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 85, Legislatura 19 em 17/06/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 87, Legislatura 19 em 24/06/2026."
+        ]
+      },
+      {
+        "key": "555390",
+        "type": "PL",
+        "number": "493",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026."
+        ]
+      },
+      {
+        "key": "555398",
+        "type": "PL",
+        "number": "495",
+        "year": "2026",
+        "reading": "2026-06-16T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 85, Legislatura 19 em 17/06/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 87, Legislatura 19 em 24/06/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Extraordinária 88, Legislatura 19 em 24/06/2026."
+        ]
+      },
+      {
+        "key": "556307",
+        "type": "PL",
+        "number": "521",
+        "year": "2026",
+        "reading": "2026-06-23T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "556597",
+        "type": "PL",
+        "number": "526",
+        "year": "2026",
+        "reading": "2026-08-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 91, Legislatura 19 em 19/08/2026.",
+          "Aprovado com emendas em 2ª Discussão - Sessão Extraordinária 92, Legislatura 19 em 02/09/2026.",
+          "Aprovada a redação final em 3ª Discussão - Sessão Ordinária 161, Legislatura 19 em 10/11/2026."
+        ]
+      },
+      {
+        "key": "556645",
+        "type": "PL",
+        "number": "531",
+        "year": "2026",
+        "reading": "2026-08-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "557973",
+        "type": "PL",
+        "number": "604",
+        "year": "2026",
+        "reading": "2026-08-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "558045",
+        "type": "PL",
+        "number": "606",
+        "year": "2026",
+        "reading": "2026-08-04T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 89, Legislatura 19 em 05/08/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 91, Legislatura 19 em 19/08/2026."
+        ]
+      },
+      {
+        "key": "558229",
+        "type": "PL",
+        "number": "613",
+        "year": "2026",
+        "reading": "2026-08-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "558252",
+        "type": "PL",
+        "number": "614",
+        "year": "2026",
+        "reading": "2026-08-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026.",
+          "Aprovado em 2ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "558253",
+        "type": "PL",
+        "number": "615",
+        "year": "2026",
+        "reading": "2026-08-05T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "559020",
+        "type": "PL",
+        "number": "651",
+        "year": "2026",
+        "reading": "2026-08-18T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "559958",
+        "type": "PL",
+        "number": "673",
+        "year": "2026",
+        "reading": "2026-08-25T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "561262",
+        "type": "PL",
+        "number": "699",
+        "year": "2026",
+        "reading": "2026-09-02T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 96, Legislatura 19 em 04/11/2026."
+        ]
+      },
+      {
+        "key": "562544",
+        "type": "PL",
+        "number": "736",
+        "year": "2026",
+        "reading": "2026-09-22T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 95, Legislatura 19 em 28/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 96, Legislatura 19 em 04/11/2026."
+        ]
+      },
+      {
+        "key": "563443",
+        "type": "PL",
+        "number": "748",
+        "year": "2026",
+        "reading": "2026-10-06T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "563580",
+        "type": "PL",
+        "number": "752",
+        "year": "2026",
+        "reading": "",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 99, Legislatura 19 em 02/12/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 106, Legislatura 19 em 17/12/2026."
+        ]
+      },
+      {
+        "key": "563977",
+        "type": "PL",
+        "number": "761",
+        "year": "2026",
+        "reading": "2026-10-13T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "563978",
+        "type": "PL",
+        "number": "762",
+        "year": "2026",
+        "reading": "2026-10-13T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "563982",
+        "type": "PL",
+        "number": "766",
+        "year": "2026",
+        "reading": "2026-10-13T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Virtual 15, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "564453",
+        "type": "PL",
+        "number": "775",
+        "year": "2026",
+        "reading": "2026-10-20T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 99, Legislatura 19 em 02/12/2026."
+        ]
+      },
+      {
+        "key": "564790",
+        "type": "PL",
+        "number": "789",
+        "year": "2026",
+        "reading": "2026-10-27T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "565580",
+        "type": "PL",
+        "number": "805",
+        "year": "2026",
+        "reading": "2026-11-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 97, Legislatura 19 em 11/11/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "565581",
+        "type": "PL",
+        "number": "806",
+        "year": "2026",
+        "reading": "2026-11-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 101, Legislatura 19 em 09/12/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "566022",
+        "type": "PL",
+        "number": "817",
+        "year": "2026",
+        "reading": "2026-11-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 101, Legislatura 19 em 09/12/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "566297",
+        "type": "PL",
+        "number": "826",
+        "year": "2026",
+        "reading": "2026-11-11T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 105, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "566494",
+        "type": "PL",
+        "number": "831",
+        "year": "2026",
+        "reading": "2026-11-18T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "566830",
+        "type": "PL",
+        "number": "839",
+        "year": "2026",
+        "reading": "2026-11-24T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 100, Legislatura 19 em 08/12/2026."
+        ]
+      },
+      {
+        "key": "567081",
+        "type": "PL",
+        "number": "859",
+        "year": "2026",
+        "reading": "2026-11-24T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 101, Legislatura 19 em 09/12/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "567082",
+        "type": "PL",
+        "number": "860",
+        "year": "2026",
+        "reading": "2026-11-24T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 101, Legislatura 19 em 09/12/2026."
+        ]
+      },
+      {
+        "key": "567239",
+        "type": "PL",
+        "number": "861",
+        "year": "2026",
+        "reading": "2026-11-25T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 99, Legislatura 19 em 02/12/2026."
+        ]
+      },
+      {
+        "key": "567998",
+        "type": "PL",
+        "number": "873",
+        "year": "2026",
+        "reading": "2026-12-02T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 101, Legislatura 19 em 09/12/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "568630",
+        "type": "PL",
+        "number": "886",
+        "year": "2026",
+        "reading": "2026-12-08T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "565719",
+        "type": "PLO",
+        "number": "7",
+        "year": "2026",
+        "reading": "2026-11-10T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 97, Legislatura 19 em 11/11/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 104, Legislatura 19 em 16/12/2026."
+        ]
+      },
+      {
+        "key": "551458",
+        "type": "PR",
+        "number": "12",
+        "year": "2026",
+        "reading": "2026-05-12T00:00:00",
+        "results": [
+          "Aprovado em 1ª Discussão - Sessão Extraordinária 94, Legislatura 19 em 14/10/2026.",
+          "Aprovado em 2ª Discussão - Sessão Extraordinária 98, Legislatura 19 em 25/11/2026."
+        ]
+      },
+      {
+        "key": "558725",
+        "type": "PR",
+        "number": "25",
+        "year": "2026",
+        "reading": "2026-08-11T00:00:00",
+        "results": [
+          "Aprovado por pareceres em 09/12/2026."
+        ]
+      }
+    ]
+  },
+  "event_audits": {
+    "2026-12-19": {
+      "matters": 0,
+      "classified_events": 0,
+      "counts": {
+        "aprovacao_plenaria_registrada": 0,
+        "homenagem_aprovada": 0,
+        "parecer_publicado": 0,
+        "deliberacao_comissao_registrada": 0,
+        "recurso": 0,
+        "outro": 0
+      },
+      "categories": {
+        "aprovacao_plenaria_registrada": [],
+        "homenagem_aprovada": [],
+        "parecer_publicado": [],
+        "deliberacao_comissao_registrada": [],
+        "recurso": [],
+        "outro": []
+      },
+      "classification_notes": {
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
+        "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
+        "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
+        "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
+      }
+    },
+    "2026-12-18": {
+      "matters": 95,
+      "classified_events": 27,
+      "counts": {
+        "aprovacao_plenaria_registrada": 11,
+        "homenagem_aprovada": 7,
+        "parecer_publicado": 1,
+        "deliberacao_comissao_registrada": 8,
+        "recurso": 0,
+        "outro": 0
+      },
+      "categories": {
+        "aprovacao_plenaria_registrada": [
+          {
+            "type": "PL",
+            "number": "531",
+            "year": "2023",
+            "summary": "Denomina o espaço público inominado “Praça Luiz Gonzaga Galdino”, situado no Bairro Vila Silvia – Subprefeitura Penha, e dá outras providências",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 531/2023: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "94",
+            "year": "2025",
+            "summary": "Institui aulas de Libras no ambiente escolar no âmbito do Município de São Paulo e dá outras providências.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 94/2025: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "752",
+            "year": "2026",
+            "summary": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 752/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "806",
+            "year": "2026",
+            "summary": "Institui a sindicância de vida pregressa como etapa eliminatória nos concursos para provimento dos cargos das carreiras de Procurador do Município, Auditor-Fiscal Tributário Municipal, Auditor Municipal de Controle Interno e Fiscal de Posturas Municipais, regidas pelas Leis nº 10.182, de 30 de outubro de 1986, nº 15.510, de 20 de dezembro de 2011, nº 16.193, de 5 de maio de 2015, e nº 17.913, de 17 de fevereiro de 2023, respectivamente.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 806/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "817",
+            "year": "2026",
+            "summary": "Institui o Sistema Municipal de Cultura de São Paulo – SMC-SP, nos termos do art. 216-A da Constituição Federal e da Lei Federal nº 14.835, de 4 de abril de 2024, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 817/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "859",
+            "year": "2026",
+            "summary": "Institui a sindicância da vida pregressa como requisito para provimento dos cargos efetivos de nivel superior da Câmara Municipal de São Paulo; dispõe sobre requisitos para designação das funções gratificadas que especifica; prevê a extinção de benefício do art. 9º da Lei nº 18.208, de 19 de dezembro de 2024.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 859/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "873",
+            "year": "2026",
+            "summary": "Altera a Lei nº 13.614, de 2 de julho de 2003, para estabelecer medidas de prevenção de danos e de interferências entre redes e equipamentos de infraestrutura urbana durante a execução de obras e\r\nserviços em vias públicas municipais, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PL 873/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PLO",
+            "number": "7",
+            "year": "2026",
+            "summary": "Altera o art. 88 da Lei Orgânica do Município de São Paulo para adequar a denominação da Guarda Civil Metropolitana à nomenclatura de Polícia Municipal de São Paulo, nos termos do art. 144 da Constituição Federal, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PLO 7/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PR",
+            "number": "7",
+            "year": "2011",
+            "summary": "ALTERA DISPOSIÇÃO DA RESOLUÇÃO Nº 2, DE 26 DE ABRIL DE 1991, ACERCA DA PRECEDÊNCIA DAS PROPOSIÇÕES APRESENTADAS, E DÁ OUTRAS PROVIDÊNCIAS.",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
+            "description": "Matéria PR 7/2011: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PR",
+            "number": "9",
+            "year": "2026",
+            "summary": "Dispõe sobre a criação da Frente Parlamentar Cristã no âmbito da Câmara Municipal de São Paulo e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PR 9/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "aprovacao_plenaria_registrada"
+          },
+          {
+            "type": "PR",
+            "number": "25",
+            "year": "2026",
+            "summary": "Institui o Programa \"Corre com a Câmara\", destinado à realização de corridas de rua promovidas pela Câmara Municipal de São Paulo, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PR 25/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "aprovacao_plenaria_registrada"
+          }
+        ],
+        "homenagem_aprovada": [
+          {
+            "type": "PDL",
+            "number": "55",
+            "year": "2026",
+            "summary": "Concede a honraria Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Excelentíssimo Senhor Carlos Nobre.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 55/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "79",
+            "year": "2026",
+            "summary": "Dispõe sobre a outorga da Salva de Prata à Secretaria Municipal de Segurança Urbana pelo Programa Smart Sampa e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 79/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "83",
+            "year": "2026",
+            "summary": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo à Profª Débora Denise Dias Garofalo e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 83/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "132",
+            "year": "2026",
+            "summary": "Dispõe sobre a outorga da Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Sr. Levi Nantes de Santiago e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 132/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "135",
+            "year": "2026",
+            "summary": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Senhor Ricardo de Almeida e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 135/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "136",
+            "year": "2026",
+            "summary": "Concede a honraria Salva de Prata ao Grupo Espártaco.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 136/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          },
+          {
+            "type": "PDL",
+            "number": "137",
+            "year": "2026",
+            "summary": "Dispõe sobre a outorga da Medalha Anchieta e Diploma de Gratidão ao Sr. Arnaldo Costa Vargas e dá outras providências.",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
+            "description": "Matéria PDL 137/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
+            "category": "homenagem_aprovada"
+          }
+        ],
+        "parecer_publicado": [
+          {
+            "type": "PL",
+            "number": "816",
+            "year": "2017",
+            "summary": "DISPÕE SOBRE A OBRIGATORIEDADE DE NOTIFICAÇÃO AOS PAIS OU RESPONSÁVEIS SOBRE A REALIZAÇÃO DE QUALQUER ATIVIDADE DENTRO OU FORA DO ESTABELECIMENTO DE ENSINO, SUA NATUREZA, SUA CORRELAÇÃO COM A BASE NACIONAL CURRICULAR COMUM E SEU OBJETIVO DIDÁTICO PEDAGÓGICO.",
+            "event_recorded_at": "2026-12-18T16:44:00",
+            "decision_date": null,
+            "description": "Matéria PL 816/2017: tramitada da área FIN para a área SGP21.  Motivo: Com pareceres publicados.",
+            "category": "parecer_publicado"
+          }
+        ],
+        "deliberacao_comissao_registrada": [
+          {
+            "type": "PL",
+            "number": "595",
+            "year": "2023",
+            "summary": "Fica denominada como Praça João Oliboni a praça inominada, que fica na altura do Número 30 da Rua Catarina Vieira, Vila Dalila, no Distrito da Penha- Prefeitura Regional da Penha.",
+            "event_recorded_at": "2026-12-18T12:54:06",
+            "decision_date": null,
+            "description": "Matéria PL 595/2023: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "940",
+            "year": "2025",
+            "summary": "Inclui no Calendário Oficial de Eventos da Cidade de São Paulo o evento \"Lançamento do álbum dos Sambas Enredo de São Paulo.",
+            "event_recorded_at": "2026-12-18T12:54:03",
+            "decision_date": null,
+            "description": "Matéria PL 940/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "1125",
+            "year": "2025",
+            "summary": "Altera a Lei Municipal nº 14.485, de 19 de julho de 2007, para incluir o Dia do Jardim Eledy, a ser comemorado anualmente no dia 12 de outubro, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T12:54:07",
+            "decision_date": null,
+            "description": "Matéria PL 1125/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "1235",
+            "year": "2025",
+            "summary": "Altera a Lei nº 14.481, de 12 de julho de 2007, que dispõe sobre a reserva de vagas em estacionamentos para idosos, para especificar a obrigatoriedade em eventos temporários",
+            "event_recorded_at": "2026-12-18T12:54:08",
+            "decision_date": null,
+            "description": "Matéria PL 1235/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "1393",
+            "year": "2025",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo o Morumbi Fest, a ser celebrado anualmente na “segunda semana de agosto”.",
+            "event_recorded_at": "2026-12-18T12:54:10",
+            "decision_date": null,
+            "description": "Matéria PL 1393/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "1481",
+            "year": "2025",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário Oficial de Eventos da Cidade de São Paulo, a Semana da Cultura Motociclista, a ser realizada anualmente na primeira semana de novembro.",
+            "event_recorded_at": "2026-12-18T12:54:11",
+            "decision_date": null,
+            "description": "Matéria PL 1481/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "225",
+            "year": "2026",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo o dia do “Aniversário do Bairro Regatas Tietê”, e dá outras providências.",
+            "event_recorded_at": "2026-12-18T12:54:12",
+            "decision_date": null,
+            "description": "Matéria PL 225/2026: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          },
+          {
+            "type": "PL",
+            "number": "248",
+            "year": "2026",
+            "summary": "Dispõe sobre a inclusão do evento “Arraiá da Padroeira – Quermesse da Família”, nos meses de junho a julho, no Calendário Oficial de Eventos do Município de São Paulo",
+            "event_recorded_at": "2026-12-18T12:54:13",
+            "decision_date": null,
+            "description": "Matéria PL 248/2026: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
+            "category": "deliberacao_comissao_registrada"
+          }
+        ],
+        "recurso": [],
+        "outro": []
+      },
+      "classification_notes": {
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
+        "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
+        "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
+        "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
+      }
+    },
+    "2026-12-17": {
+      "matters": 89,
+      "classified_events": 9,
+      "counts": {
+        "aprovacao_plenaria_registrada": 0,
+        "homenagem_aprovada": 0,
+        "parecer_publicado": 0,
+        "deliberacao_comissao_registrada": 0,
+        "recurso": 9,
+        "outro": 0
+      },
+      "categories": {
+        "aprovacao_plenaria_registrada": [],
+        "homenagem_aprovada": [],
+        "parecer_publicado": [],
+        "deliberacao_comissao_registrada": [],
+        "recurso": [
+          {
+            "type": "PL",
+            "number": "511",
+            "year": "2017",
+            "summary": "DISPÕE SOBRE A OBRIGATORIEDADE DA REDE PÚBLICA E PRIVADA DE SAÚDE, A OFERECER LEITO SEPARADO PARA AS MÃES DE NATIMORTO E/OU MÃES COM ÓBITO FETAL, E DÁ OUTRAS PROVIDÊNCIAS.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 511/2017: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "515",
+            "year": "2023",
+            "summary": "Dispõe sobre a identificação dos pontos e respectivas linhas de ônibus do município em Braile.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 515/2023: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "519",
+            "year": "2025",
+            "summary": "Dispõe sobre a proibição da exigência do fornecimento do número do Cadastro de Pessoas Físicas - CPF para a concessão de descontos em farmácias e drogarias no município de São Paulo, e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 519/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "711",
+            "year": "2025",
+            "summary": "Assegura ao paciente com fibromialgia assento preferencial na rede de transporte público municipal.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 711/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "894",
+            "year": "2025",
+            "summary": "Altera a Lei nº. 14.485, de 19 de julho de 2007, com a finalidade de incluir no Calendário Oficial de Eventos da Cidade de São Paulo o DIA DO FLASHBACK e FLASH HOUSE, e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 894/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "1007",
+            "year": "2025",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, com a finalidade de incluir no Calendário Oficial de Eventos da Cidade de São Paulo o “Dia do Bairro Jardim Icaraí” no Município de São Paulo e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 1007/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "1364",
+            "year": "2025",
+            "summary": "Altera a Lei 14.485 de 19 de julho de 2007, para incluir no calendário oficial de eventos da cidade de São Paulo o Mês da Feira Gastronômica dos Quitutes, a ser realizada anualmente durante o mês de junho e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 1364/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "60",
+            "year": "2026",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir, no Calendário Oficial de Eventos da Cidade de São Paulo, a Encenação da Paixão de Cristo do Distrito de Pirituba/Jaraguá, a ser realizada anualmente na Sexta da Paixão, e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 60/2026: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          },
+          {
+            "type": "PL",
+            "number": "92",
+            "year": "2026",
+            "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir o “Dia Municipal de Conscientização da Saúde Bucal Infantil, no Calendário de Eventos do Município de São Paulo, e dá outras providências.",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
+            "description": "Matéria PL 92/2026: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
+            "category": "recurso"
+          }
+        ],
+        "outro": []
+      },
+      "classification_notes": {
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
+        "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
+        "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
+        "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
+      }
+    }
+  }
+}
