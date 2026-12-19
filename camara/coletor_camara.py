@@ -644,7 +644,7 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
         if rank >= 1 and previous_rank < 1:
             current["tracking_status"] = "awaiting_second_discussion"
             current["first_discussion_date"] = candidate.get("date")
-        elif rank >= 2 and previous_rank < 2:
+        elif rank == 2 and previous_rank < 2:
             current["tracking_status"] = "second_discussion_approved"
             current["second_discussion_date"] = candidate.get("date")
             if previous_rank == 1:
@@ -682,11 +682,9 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
         matters[key] = current
 
         candidate["tracking_status"] = current.get("tracking_status")
-        candidate["tracking_transition"] = (
-            "second_discussion_approved" if any(
-                event["matter"] == key and event["event"] == "second_discussion_approved"
-                for event in transitions
-            ) else None
+        candidate["tracking_transition"] = next(
+            (event["event"] for event in transitions if event["matter"] == key),
+            None,
         )
         candidate.setdefault("message_preview", {})
         candidate["message_preview"]["editorial_priority"] = priority.get("level")
@@ -697,7 +695,7 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
     state["updated_at"] = collected_at
     state["matters"] = matters
     TRACKING_STATE_PATH.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     counts = {}
