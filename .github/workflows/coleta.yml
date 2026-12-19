@@ -2,6 +2,11 @@ name: Coleta ALESP
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "coletor.py"
+      - ".github/workflows/coleta.yml"
   schedule:
     # 11:30 UTC = 08:30 em São Paulo
     - cron: "30 11 * * *"
