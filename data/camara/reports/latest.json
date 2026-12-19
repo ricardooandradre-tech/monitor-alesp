@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T12:50:03.392881-03:00",
+  "collected_at": "2026-12-19T14:16:38.127628-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7043,8 +7043,8 @@
   },
   "vote_alert_candidates": {
     "total": 47,
-    "eligible_for_review": 7,
-    "hold_for_validation": 38,
+    "eligible_for_review": 3,
+    "hold_for_validation": 42,
     "excluded_procedural": 2,
     "records": [
       {
@@ -7524,7 +7524,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "hold_for_validation",
         "matter_identity": {
           "type": "PLO",
           "number": "7",
@@ -7535,6 +7535,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PLO&numero=7",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "nominal",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PLO 7/2026",
@@ -7812,6 +7817,20 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=886",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=886&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "official_vote_type": "nominal",
+        "official_vote_phase": "1ª",
+        "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 886/2026",
@@ -8058,7 +8077,7 @@
             "voto": "Não"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "hold_for_validation",
         "matter_identity": {
           "type": "PL",
           "number": "859",
@@ -8069,6 +8088,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=859",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=859&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 859/2026",
@@ -8330,7 +8367,7 @@
             "voto": "Não"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "hold_for_validation",
         "matter_identity": {
           "type": "PL",
           "number": "806",
@@ -8341,6 +8378,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=806",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=806&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 806/2026",
@@ -8635,6 +8690,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=873",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=873&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 873/2026",
@@ -8670,6 +8743,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=817",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=817&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 817/2026",
@@ -8705,6 +8796,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2011&tipo=PR&numero=7",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PR 7/2011",
@@ -8740,6 +8836,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2023&tipo=PL&numero=531",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "104",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2023&comissao=&numero=531&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 531/2023",
@@ -8775,6 +8889,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=293",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "42",
+            "date": "08/10/2025",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=293&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 293/2025",
@@ -9034,6 +9160,20 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=163",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=163&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "official_vote_type": "nominal",
+        "official_vote_phase": "1ª",
+        "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 163/2026",
@@ -9296,6 +9436,20 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=948",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=948&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "official_vote_type": "nominal",
+        "official_vote_phase": "1ª",
+        "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 948/2025",
@@ -9543,6 +9697,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=861",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "99",
+            "date": "02/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=861&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "procedural_exclude",
         "message_preview": {
           "heading": "PL 861/2026",
@@ -9581,6 +9747,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=736",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=736&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 736/2025",
@@ -9616,6 +9787,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=857",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=857&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 857/2025",
@@ -9651,6 +9827,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=1288",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=1288&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 1288/2025",
@@ -9686,6 +9867,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=94",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=94&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 94/2025",
@@ -9721,6 +9920,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=608",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=608&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 608/2025",
@@ -9756,6 +9960,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=740",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "43",
+            "date": "14/10/2025",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=740&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 740/2025",
@@ -9791,6 +10007,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=949",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=949&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 949/2025",
@@ -9826,6 +10047,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=996",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=996&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 996/2025",
@@ -9861,6 +10087,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2016&tipo=PL&numero=267",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2016&comissao=&numero=267&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 267/2016",
@@ -9896,6 +10134,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=989",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=989&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 989/2025",
@@ -9931,6 +10181,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2022&tipo=PL&numero=469",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2022&comissao=&numero=469&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 469/2022",
@@ -9966,6 +10228,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2024&tipo=PL&numero=460",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2024&comissao=&numero=460&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 460/2024",
@@ -10001,6 +10275,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PL&numero=701",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2025&comissao=&numero=701&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 701/2025",
@@ -10036,6 +10322,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=347",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=347&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 347/2026",
@@ -10071,6 +10369,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=356",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=356&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 356/2026",
@@ -10106,6 +10416,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=448",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=448&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 448/2026",
@@ -10141,6 +10463,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=613",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=613&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 613/2026",
@@ -10176,6 +10510,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=615",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=615&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 615/2026",
@@ -10211,6 +10557,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=645",
+        "official_voting_modes": [],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=645&tipo=1",
+        "official_voting_lookup_status": "no_mode_found",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 645/2026",
@@ -10246,6 +10597,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=673",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=673&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 673/2026",
@@ -10281,6 +10644,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=826",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=826&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 826/2026",
@@ -10316,6 +10691,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PR&numero=9",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PR 9/2026",
@@ -10351,6 +10731,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PR&numero=25",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PR 25/2026",
@@ -10386,6 +10771,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2025&tipo=PDL&numero=121",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 121/2025",
@@ -10421,6 +10811,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=55",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 55/2026",
@@ -10456,6 +10851,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=79",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 79/2026",
@@ -10491,6 +10891,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=83",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 83/2026",
@@ -10526,6 +10931,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=132",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 132/2026",
@@ -10561,6 +10971,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=135",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 135/2026",
@@ -10596,6 +11011,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=136",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 136/2026",
@@ -10631,6 +11051,11 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PDL&numero=137",
+        "official_voting_modes": [],
+        "official_voting_source": null,
+        "official_voting_lookup_status": "unsupported_type",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PDL 137/2026",
@@ -10666,6 +11091,18 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=604",
+        "official_voting_modes": [
+          {
+            "discussion": "1ª",
+            "session": "105",
+            "date": "16/12/2026",
+            "vote_type": "symbolic"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=604&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "symbolic",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 604/2026",
@@ -10945,7 +11382,7 @@
             "voto": "Sim"
           }
         ],
-        "alert_status": "eligible_for_review",
+        "alert_status": "hold_for_validation",
         "matter_identity": {
           "type": "PL",
           "number": "752",
@@ -10956,6 +11393,24 @@
         "promovente": null,
         "matter_summary_status": "ok",
         "matter_summary_source": "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx/ProjetoResumoJSON?ano=2026&tipo=PL&numero=752",
+        "official_voting_modes": [
+          {
+            "discussion": "2ª",
+            "session": "106",
+            "date": "17/12/2026",
+            "vote_type": "symbolic"
+          },
+          {
+            "discussion": "2ª",
+            "session": "106",
+            "date": "17/12/2026",
+            "vote_type": "nominal"
+          }
+        ],
+        "official_voting_source": "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?ano=2026&comissao=&numero=752&tipo=1",
+        "official_voting_lookup_status": "ok",
+        "index_vote_type": "nominal",
+        "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "message_preview": {
           "heading": "PL 752/2026",
@@ -10974,6 +11429,6 @@
       }
     ],
     "telegram_sent": false,
-    "note": "Somente votações nominais com placar consistente e matéria identificada com ementa substantiva ficam elegíveis para revisão editorial. Procedimentos são excluídos; votações simbólicas e registros sem identificação/ementa ficam retidos. Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
+    "note": "Somente votações nominais com placar consistente, matéria identificada, ementa substantiva e tipo confirmado pelo histórico oficial do SPLegis ficam elegíveis. Divergências entre o índice diário e o histórico oficial são retidas como conflito; tipos não confirmados também ficam retidos. Procedimentos são excluídos. Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
   }
 }
