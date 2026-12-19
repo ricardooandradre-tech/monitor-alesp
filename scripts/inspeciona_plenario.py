@@ -606,7 +606,7 @@ def inspect() -> dict:
     chunk_urls = []
     for bundle in bundles:
         for path in bundle.get("referenced_js", []):
-            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados")):
+            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view")):
                 url = urljoin(BASE + "/legis-web-files/", path.split("/")[-1])
                 if url not in seen:
                     seen.add(url)
