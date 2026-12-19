@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T12:00:03.294067-03:00",
+  "collected_at": "2026-12-19T12:03:59.946214-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -6939,8 +6939,8 @@
   },
   "vote_alert_candidates": {
     "total": 47,
-    "eligible_for_review": 47,
-    "hold_for_validation": 0,
+    "eligible_for_review": 10,
+    "hold_for_validation": 37,
     "records": [
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3354",
@@ -8373,7 +8373,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7056",
@@ -8385,7 +8385,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7057",
@@ -8397,7 +8397,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7058",
@@ -8409,7 +8409,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-104-7059",
@@ -8421,7 +8421,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3355",
@@ -9126,7 +9126,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7061",
@@ -9138,7 +9138,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7062",
@@ -9150,7 +9150,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7063",
@@ -9162,7 +9162,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7064",
@@ -9174,7 +9174,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7065",
@@ -9186,7 +9186,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7066",
@@ -9198,7 +9198,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7067",
@@ -9210,7 +9210,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7069",
@@ -9222,7 +9222,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7070",
@@ -9234,7 +9234,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7071",
@@ -9246,7 +9246,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7072",
@@ -9258,7 +9258,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7073",
@@ -9270,7 +9270,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7074",
@@ -9282,7 +9282,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7075",
@@ -9294,7 +9294,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7076",
@@ -9306,7 +9306,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7077",
@@ -9318,7 +9318,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7078",
@@ -9330,7 +9330,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7079",
@@ -9342,7 +9342,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7080",
@@ -9354,7 +9354,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7081",
@@ -9366,7 +9366,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7082",
@@ -9378,7 +9378,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7083",
@@ -9390,7 +9390,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7084",
@@ -9402,7 +9402,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7085",
@@ -9414,7 +9414,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7086",
@@ -9426,7 +9426,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7087",
@@ -9438,7 +9438,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7088",
@@ -9450,7 +9450,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7089",
@@ -9462,7 +9462,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7090",
@@ -9474,7 +9474,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7091",
@@ -9486,7 +9486,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Simbolica-16_12_2026-Extraordinária-105-7092",
@@ -9498,7 +9498,7 @@
         "summary_total": 0,
         "consistency_status": "insufficient_data",
         "votes": [],
-        "alert_status": "eligible_for_review"
+        "alert_status": "hold_for_validation"
       },
       {
         "app_id": "Nominal-17_12_2026-Extraordinária-106-3212",
@@ -9769,6 +9769,6 @@
       }
     ],
     "telegram_sent": false,
-    "note": "Candidatos preparados a partir do resultado oficial da votação. A elegibilidade indica consistência técnica do registro, não aprovação editorial final nem autorização para envio."
+    "note": "Candidatos preparados a partir do resultado oficial da votação. Somente votações nominais com placar consistente ficam elegíveis para revisão. Votações simbólicas permanecem retidas até validação documental complementar; isso não representa aprovação editorial final nem autorização para envio. editorial final nem autorização para envio."
   }
 }
