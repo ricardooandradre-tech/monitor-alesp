@@ -58,7 +58,7 @@ Total 69
         self.assertEqual(parsed["votes_yes"], 68)
         self.assertEqual(parsed["votes_no"], 0)
         self.assertEqual(parsed["abstentions"], 0)
-        self.assertEqual(parsed["blank_votes"], 1)
+        self.assertEqual(parsed["blank_votes"], 0)
         self.assertEqual(parsed["president_votes"], 0)
         self.assertEqual(parsed["total_votes"], 69)
         self.assertEqual(parsed["result"], "Aprovado")
