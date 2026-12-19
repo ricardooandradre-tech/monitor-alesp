@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T14:41:50.309061-03:00",
+  "collected_at": "2026-12-19T14:47:33.081875-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7041,6 +7041,15 @@
     "summary_failed_or_missing": 0,
     "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva."
   },
+  "matter_tracking": {
+    "tracked_matters": 5,
+    "status_counts": {
+      "awaiting_second_discussion": 5
+    },
+    "transitions_detected": [],
+    "state_file": "data/camara/state/tracked_matters.json",
+    "note": "Estado persistente por matéria; transições são registradas apenas quando a fase oficial validada avança."
+  },
   "vote_alert_candidates": {
     "total": 47,
     "eligible_for_review": 5,
@@ -7592,8 +7601,13 @@
             "Sim": 47,
             "Não": 0
           },
-          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html"
-        }
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html",
+          "editorial_priority": "high",
+          "tracking_status": "awaiting_second_discussion",
+          "tracking_transition": null
+        },
+        "tracking_status": "awaiting_second_discussion",
+        "tracking_transition": null
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3359",
@@ -7900,8 +7914,13 @@
             "Sim": 34,
             "Não": 13
           },
-          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3359.html"
-        }
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3359.html",
+          "editorial_priority": "high",
+          "tracking_status": "awaiting_second_discussion",
+          "tracking_transition": null
+        },
+        "tracking_status": "awaiting_second_discussion",
+        "tracking_transition": null
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3358",
@@ -8502,8 +8521,13 @@
             "Sim": 28,
             "Não": 18
           },
-          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html"
-        }
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html",
+          "editorial_priority": "high",
+          "tracking_status": "awaiting_second_discussion",
+          "tracking_transition": null
+        },
+        "tracking_status": "awaiting_second_discussion",
+        "tracking_transition": null
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-104-3356",
@@ -9350,8 +9374,13 @@
             "Sim": 32,
             "Não": 12
           },
-          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3355.html"
-        }
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3355.html",
+          "editorial_priority": "medium_high",
+          "tracking_status": "awaiting_second_discussion",
+          "tracking_transition": null
+        },
+        "tracking_status": "awaiting_second_discussion",
+        "tracking_transition": null
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3353",
@@ -9643,8 +9672,13 @@
             "Sim": 42,
             "Não": 2
           },
-          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3353.html"
-        }
+          "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_105_Nominal_3353.html",
+          "editorial_priority": "medium",
+          "tracking_status": "awaiting_second_discussion",
+          "tracking_transition": null
+        },
+        "tracking_status": "awaiting_second_discussion",
+        "tracking_transition": null
       },
       {
         "app_id": "Nominal-16_12_2026-Extraordinária-105-3201",
