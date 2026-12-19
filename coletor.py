@@ -79,6 +79,7 @@ RECENT_KEEP_FIELDS = {
     "deliberacoes_comissoes": ("deliberacao", "dtReuniao", "idProcesso", "idReuniao", "nrOrdem"),
     "reunioes_comissoes": ("situacao", "data", "idComissao", "idPauta", "idReuniao", "presidente", "nrConvocacao", "tipoConvocacao"),
     "pareceres": ("idParecerGeral", "idDocPrincipal", "tpParecer", "dtEntrada", "nrParecer", "nrAnoParecer", "dsParecer", "idComissao", "siglaComissao", "nmTipoParecer", "idDocumento", "nmArquivo", "caminho"),
+    "votacoes_comissoes": ("idReuniao", "idComissao", "idProcesso", "idDeputado", "deputado", "voto"),
 }
 
 def inspect_xml(payload: bytes, source_name: str, recent_meeting_ids=None) -> dict:
