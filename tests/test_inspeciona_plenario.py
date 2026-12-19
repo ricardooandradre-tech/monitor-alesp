@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -157,6 +157,31 @@ Total                 5
                 page_size=2, max_pages=5,
             )
         self.assertEqual([item["id"] for item in result["records"]], [10, 9])
+
+
+
+    def test_summarizes_nominal_vote_coverage_without_claiming_symbolic_absence(self):
+        sessions = [
+            {"payload": {"id": 1, "titulo": "Sessão A", "dtInicio": "2026-12-18",
+                         "situacao": "Encerrada"}},
+            {"payload": {"id": 2, "titulo": "Sessão B", "dtInicio": "2026-12-19",
+                         "situacao": "Levantada"}},
+        ]
+        votes = [
+            {"payload": [{"idSessao": 1, "urlArquivoPrincipal": "a.pdf"}]},
+            {"payload": []},
+        ]
+        documents = [{
+            "session_id": 1,
+            "parsed_report": {"individual_voting": {"scoreboard_consistent": True}},
+        }]
+        summary = summarize_session_vote_coverage(sessions, votes, documents)
+        self.assertEqual(summary["sessions_checked"], 2)
+        self.assertEqual(summary["sessions_with_nominal_vote_records"], 1)
+        self.assertEqual(summary["nominal_vote_records"], 1)
+        self.assertEqual(summary["pdfs_downloaded"], 1)
+        self.assertIn("does_not_prove_no_symbolic_vote",
+                      summary["by_session"][1]["coverage_note"])
 
 
 
