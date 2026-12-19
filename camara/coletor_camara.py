@@ -579,6 +579,44 @@ def main() -> int:
         }
         report["status"] = "partial"
 
+    # Prepara candidatos de alerta a partir das votações oficiais já auditadas.
+    # A lista é apenas interna: nenhuma mensagem é enviada ao Telegram nesta etapa.
+    voting_audit = report.get("voting_audit", {})
+    vote_records = voting_audit.get("records", [])
+    candidates = []
+    for record in vote_records:
+        result_text = str(record.get("result") or "").strip()
+        normalized_result = result_text.casefold()
+        if not result_text or not any(term in normalized_result for term in ("aprovado", "rejeitado")):
+            continue
+        candidate = {
+            "app_id": record.get("app_id"),
+            "date": record.get("date"),
+            "title": record.get("title"),
+            "result": result_text,
+            "vote_type": record.get("vote_type"),
+            "summary": record.get("summary", {}),
+            "summary_total": record.get("summary_total"),
+            "consistency_status": record.get("consistency_status"),
+            "votes": record.get("votes", []),
+            "alert_status": "eligible_for_review" if (
+                record.get("vote_type") == "symbolic" or record.get("consistency_status") == "match"
+            ) else "hold_for_validation",
+        }
+        candidates.append(candidate)
+    report["vote_alert_candidates"] = {
+        "total": len(candidates),
+        "eligible_for_review": sum(1 for x in candidates if x["alert_status"] == "eligible_for_review"),
+        "hold_for_validation": sum(1 for x in candidates if x["alert_status"] == "hold_for_validation"),
+        "records": candidates,
+        "telegram_sent": False,
+        "note": (
+            "Candidatos preparados a partir do resultado oficial da votação. "
+            "A elegibilidade indica consistência técnica do registro, não aprovação "
+            "editorial final nem autorização para envio."
+        ),
+    }
+
     report_path = REPORTS / "latest.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     dated = REPORTS / f"{datetime.now(TZ):%Y%m%dT%H%M%S}.json"
