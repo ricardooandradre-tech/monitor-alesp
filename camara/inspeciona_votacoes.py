@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from pathlib import Path
+from urllib.parse import quote
 import json
 import re
 
@@ -46,7 +47,7 @@ daily_raw = get(daily_url)
 daily_html = daily_raw.decode("utf-8-sig", errors="replace")
 
 # O JS da página monta o nome usando data, sessão, número, tipo e identificador.
-detail_name = f"VOTACOES_{DATE}_{SESSION}_{SESSION_NUMBER}_{VOTE_KIND}_{VOTE_ID}.html"
+detail_name = f"VOTACOES_{DATE}_{quote(SESSION, safe='')}_{SESSION_NUMBER}_{VOTE_KIND}_{VOTE_ID}.html"
 detail_url = BASE + detail_name
 detail_raw = get(detail_url)
 detail_html = detail_raw.decode("utf-8-sig", errors="replace")
