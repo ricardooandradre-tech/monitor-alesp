@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage, extract_session_decisions)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage, extract_session_decisions, collect_proposal_ids)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
@@ -197,6 +197,14 @@ Total                 5
         decisions = extract_session_decisions(rows)
         self.assertEqual(len(decisions), 1)
         self.assertEqual([p["proposal_id"] for p in decisions[0]["proposals"]], [1000625966])
+
+
+    def test_collects_unique_proposal_ids_with_limit(self):
+        decisions = [{"proposals": [
+            {"proposal_id": "101"}, {"proposal_id": 102},
+        ]}, {"proposals": [{"proposal_id": 101}, {"proposal_id": "bad"}]}]
+        votes = [{"proposal_id": 103}, {"proposal_id": 104}]
+        self.assertEqual(collect_proposal_ids(decisions, votes, limit=3), [101, 102, 103])
 
 
     def test_fetches_all_pages_for_recent_session_window(self):
