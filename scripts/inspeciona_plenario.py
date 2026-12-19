@@ -520,7 +520,7 @@ def extract_session_decisions(session_ementas: list[dict],
             for index, action in enumerate(matches):
                 start = action.start()
                 end = matches[index + 1].start() if index + 1 < len(matches) else len(raw)
-                period = re.search(r"\.(?=\s|$|<)", raw[start:end])
+                period = re.search(r"\.(?=\s+[A-ZÀ-Ú])", raw[start:end])
                 if period:
                     end = start + period.end()
                 segment = raw[start:end].strip()
