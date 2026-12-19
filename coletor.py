@@ -280,29 +280,49 @@ def classify_capital(text: str) -> str:
     return "fora_capital"
 
 def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
-    """Inclui proposições da capital e tramitações associadas ao processo."""
+    """Restringe os alertas a pareceres, deliberações e votações ligados à capital.
+
+    Proposituras recentes são usadas apenas como índice para reconhecer o
+    documento de origem. Não são enviadas como alertas. Tramitações comuns e
+    registros de reuniões, isoladamente, também não são eventos notificáveis.
+    """
     import re
     selected = {}
     for event in events:
-        if event["kind"] == "Nova propositura":
-            category = classify_capital(event.get("text", ""))
-            match = re.search(r"documento\s+(\d+)", event.get("text", ""))
-            if category in ("direto_capital", "homenagem_capital") and match:
-                selected[match.group(1)] = category
-                event["capital_classification"] = category
+        if event["kind"] != "Nova propositura":
+            continue
+        category = classify_capital(event.get("text", ""))
+        match = re.search(r"documento\\s+(\\d+)", event.get("text", ""), re.I)
+        if category in ("direto_capital", "homenagem_capital") and match:
+            selected[match.group(1)] = category
+
+    allowed_kinds = {"Deliberação em comissão", "Votação em comissão", "Parecer"}
     filtered = []
     for event in events:
-        category = event.get("capital_classification") or classify_capital(event.get("text", ""))
-        match = re.search(r"Processo\s+(\d+)", event.get("text", ""), re.I)
-        doc = re.search(r"documento\s+(\d+)", event.get("text", ""), re.I)
-        linked = (match and match.group(1) in selected) or (doc and doc.group(1) in selected)
+        if event.get("kind") not in allowed_kinds:
+            continue
+        text = event.get("text", "")
+        category = classify_capital(text)
+        process_match = re.search(r"Processo\\s+(\\d+)", text, re.I)
+        linked_category = selected.get(process_match.group(1)) if process_match else None
+
+        # Só incluir quando a ligação à capital for explícita no próprio
+        # registro ou quando o identificador do documento/processo coincidir
+        # com uma propositura cuja ementa já foi classificada para a capital.
         if category in ("direto_capital", "homenagem_capital"):
             event["capital_classification"] = category
             filtered.append(event)
-        elif linked:
-            event["capital_classification"] = selected.get(match.group(1) if match else doc.group(1), "direto_capital")
+        elif linked_category:
+            event["capital_classification"] = linked_category
             filtered.append(event)
-    return filtered, {"capital_direct": sum(e.get("capital_classification") == "direto_capital" for e in filtered), "capital_homage": sum(e.get("capital_classification") == "homenagem_capital" for e in filtered), "excluded_from_telegram": len(events)-len(filtered), "criterion": "Destinação explícita ao município ou equipamento/localidade identificável na capital; tramitações incluídas quando vinculadas a proposição classificada."}
+
+    return filtered, {
+        "capital_direct": sum(e.get("capital_classification") == "direto_capital" for e in filtered),
+        "capital_homage": sum(e.get("capital_classification") == "homenagem_capital" for e in filtered),
+        "excluded_from_telegram": len(events) - len(filtered),
+        "included_kinds": sorted(allowed_kinds),
+        "criterion": "Somente pareceres, deliberações e votações em comissão com referência explícita à capital ou vínculo identificável com propositura classificada para a capital. Proposituras, tramitações e reuniões isoladas não são enviadas."
+    }
 
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
@@ -349,7 +369,19 @@ def main() -> int:
     try:
         if pending:
             title = f"Monitor ALESP — CAPITAL DE SÃO PAULO\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo)\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
-            send_telegram_batches(title,[f"[{e['kind']}] {e['date']}: {e['text']}" for e in pending])
+            labels = {
+                "Parecer": "PARECER RELEVANTE",
+                "Deliberação em comissão": "DELIBERAÇÃO EM COMISSÃO",
+                "Votação em comissão": "VOTAÇÃO EM COMISSÃO",
+            }
+            ordered = sorted(pending, key=lambda e: (
+                {"Parecer": 0, "Deliberação em comissão": 1, "Votação em comissão": 2}.get(e["kind"], 9),
+                parse_event_date(e["date"]) or cutoff
+            ))
+            send_telegram_batches(title, [
+                f"[{labels.get(e['kind'], e['kind'].upper())}] {e['date']}: {e['text']}"
+                for e in ordered
+            ])
             notified.update(e["key"] for e in pending)
             state_path.write_text(json.dumps({"updated_at":utc_now(),"keys":sorted(notified)[-20000:]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         else:
