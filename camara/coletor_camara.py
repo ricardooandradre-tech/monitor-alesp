@@ -148,7 +148,7 @@ def audit_events(payload: bytes) -> dict:
                 "number": str(matter.get("Numero", "")),
                 "year": str(matter.get("Ano", "")),
                 "summary": str(matter.get("Ementa", ""))[:500],
-                "# Data do evento de tramitação no SPLegis; não equivale à data da votação.
+                # Data do evento de tramitação no SPLegis; não equivale à data da votação.
                 "event_recorded_at": str(event.get("Data", "")),
                 "decision_date": None,
                 "description": description,
