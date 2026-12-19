@@ -33,22 +33,18 @@ class PlenaryPageParserTests(unittest.TestCase):
         self.assertNotIn("/assets/logo.svg", routes)
 
     def test_parses_official_voting_report_scoreboard(self):
-        text = """Assembleia Legislativa do Estado de São Paulo
+        text = """
+Assembleia Legislativa do Estado de São Paulo
 Relatório de Verificação de Votação
 PL 863/26 EMENDAS
 
 48 ª Sessão Extraordinária de 16/12/2026 às 18:42:00
-Votos Sim
-Abstenção
-Votos Não
-AprovadoEm Branco
-Presidente
-68
-0
-0
-1
-0
-Total 69
+Votos Sim             68
+Votos Não              0
+Abstenção              0
+Em Branco              0              Aprovado
+Presidente             1
+Total                 69
 """
         parsed = parse_voting_report_text(text)
         self.assertEqual(parsed["title"], "PL 863/26 EMENDAS")
@@ -59,7 +55,7 @@ Total 69
         self.assertEqual(parsed["votes_no"], 0)
         self.assertEqual(parsed["abstentions"], 0)
         self.assertEqual(parsed["blank_votes"], 0)
-        self.assertEqual(parsed["president_votes"], 0)
+        self.assertEqual(parsed["president_votes"], 1)
         self.assertEqual(parsed["total_votes"], 69)
         self.assertEqual(parsed["result"], "Aprovado")
 
