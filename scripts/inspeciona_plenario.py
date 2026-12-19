@@ -493,39 +493,64 @@ def summarize_session_vote_coverage(session_details: list[dict],
 
 
 
-def extract_session_decisions(session_details: list[dict]) -> list[dict]:
-    """Extrai deliberações registradas na resenha oficial, inclusive votações simbólicas."""
+def extract_session_decisions(session_ementas: list[dict],
+                              session_details: list[dict] | None = None) -> list[dict]:
+    """Extrai resultados de votação registrados nas ementas oficiais das sessões."""
     from html import unescape
-    decisions = []
-    for response in session_details:
+    titles = {}
+    for response in session_details or []:
         detail = response.get("payload") or {}
-        summary = detail.get("ementa") or ""
-        pattern = r"(?is)(?:^|[.\n])\s*([^\n.]*?\bcoloca em votação[^\n.]*?\bdeclara (?:aprovado|aprovada|rejeitado|rejeitada)[^\n.]*)"
-        for match in re.finditer(pattern, summary):
-            raw = match.group(1).strip()
-            plain = unescape(re.sub(r"<[^>]+>", " ", raw))
-            plain = " ".join(plain.split())
-            if not plain:
-                continue
-            outcome_match = re.search(r"declara\s+(aprovad[oa]|rejeitad[oa])", plain, re.I)
-            outcome = outcome_match.group(1).lower() if outcome_match else None
-            proposals = [
-                {"proposal_id": int(pid), "reference": unescape(label).strip()}
-                for pid, label in re.findall(
-                    r'<a[^>]+href="/propositura/(\d+)"[^>]*>(.*?)</a>',
-                    raw, re.I | re.S,
+        if detail.get("id") is not None:
+            titles[detail["id"]] = detail.get("titulo")
+    decisions = []
+    decision_pattern = re.compile(
+        r"(?is)\bcoloca em votação\b.*?\bdeclara\s+"
+        r"(aprovad[oa]s?|rejeitad[oa]s?)\b"
+        r".*?(?=\bcoloca em votação\b|$)"
+    )
+    proposal_pattern = re.compile(
+        r'<a[^>]+href="/propositura/(\d+)"[^>]*>(.*?)</a>', re.I | re.S
+    )
+    for response in session_ementas:
+        rows = response.get("payload") or []
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            raw = row.get("ementa") or ""
+            for match in decision_pattern.finditer(raw):
+                segment = match.group(0).strip()
+                plain = unescape(re.sub(r"<[^>]+>", " ", segment))
+                plain = " ".join(plain.split())
+                outcome_match = re.search(
+                    r"\bdeclara\s+(aprovad[oa]s?|rejeitad[oa]s?)\b",
+                    plain, re.I
                 )
-            ]
-            decisions.append({
-                "session_id": detail.get("id"),
-                "session_title": detail.get("titulo"),
-                "session_start": detail.get("dtInicio"),
-                "description": plain,
-                "outcome": outcome,
-                "proposals": proposals,
-                "source": "official_session_summary",
-                "nominal_individual_votes_available": False,
-            })
+                if not outcome_match:
+                    continue
+                proposals = [
+                    {"proposal_id": int(pid),
+                     "reference": " ".join(unescape(label).split())}
+                    for pid, label in proposal_pattern.findall(segment)
+                ]
+                normalized_outcome = outcome_match.group(1).lower()
+                procedural = bool(re.search(
+                    r"\brequerimento(?:s)?\s+(?:do?\s+)?m[eé]todo de vota[cç][aã]o"
+                    r"|\brequerimento de prefer[eê]ncia",
+                    plain, re.I
+                ))
+                decisions.append({
+                    "session_id": row.get("idSessao"),
+                    "session_title": titles.get(row.get("idSessao")),
+                    "session_date": row.get("data"),
+                    "speaker": row.get("nomeOrador") or row.get("nomeDeputado"),
+                    "expedient": row.get("expediente"),
+                    "description": plain,
+                    "outcome": normalized_outcome,
+                    "decision_type": "procedural" if procedural else "substantive_or_amendment",
+                    "proposals": proposals,
+                    "source": "official_session_ementa",
+                    "nominal_individual_votes_available": False,
+                })
     return decisions
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
@@ -585,7 +610,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         result["session_details"], result["voting_documents"]
     )
     result["session_decisions"] = extract_session_decisions(
-        result["session_details"]
+        result["session_ementas"], result["session_details"]
     )
     result["coverage_summary"] = summarize_session_vote_coverage(
         result["session_details"], result["session_votes"],
