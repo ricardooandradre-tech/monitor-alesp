@@ -101,7 +101,7 @@ def parse_detail(date_key, app_id, label):
     }
     summary = {}
     for item in parser.labels:
-        m = re.match(r"\\s*(Sim|Não|Abstenção|Ausente|Obstrução)\\s*[-:]\\s*(\\d+)\\s*$", item, re.I)
+        m = re.match(r"\s*(Sim|Não|Abstenção|Ausente|Obstrução)\s*[-:]\s*(\d+)\s*$", item, re.I)
         if m:
             summary[vote_aliases[normalize(m.group(1))]] = int(m.group(2))
 
@@ -138,7 +138,7 @@ def parse_detail(date_key, app_id, label):
     return {
         "app_id": app_id, "label": label, "url": url, "status": "ok",
         "date": next((x.split(":",1)[1].strip() for x in parser.paragraphs if x.lower().startswith("data:")), date_key),
-        "title": title, "result": result, "summary": summary,
+        "title": title, "result": result, "summary": summary, "summary_labels_raw": parser.labels,
         "summary_total": summary_total, "vote_count": detail_total,
         "vote_counts_from_detail": vote_counts,
         "missing_summary_categories": missing_summary_categories,
