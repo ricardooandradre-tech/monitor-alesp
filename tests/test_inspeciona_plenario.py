@@ -169,6 +169,26 @@ Total                 5
         self.assertEqual(decisions[1]["decision_type"], "substantive_or_amendment")
 
 
+    def test_limits_proposals_to_the_voted_sentence(self):
+        rows = [{"payload": [{
+            "idSessao": 9, "data": "2026-12-17 17:17:25",
+            "nomeOrador": "Presidente",
+            "ementa": 'Encerra a discussão, coloca em votação e declara aprovada a Redação Final do <a href="/propositura/1100004484">PL 863/2026</a>. Informa que também foi aprovada a Redação Final do <a href="/propositura/1100006963">PDL 25/26</a>.',
+        }]}]
+        decisions = extract_session_decisions(rows)
+        self.assertEqual(len(decisions), 1)
+        self.assertEqual([p["proposal_id"] for p in decisions[0]["proposals"]], [1100004484])
+
+    def test_excludes_proposals_declared_prejudiced(self):
+        rows = [{"payload": [{
+            "idSessao": 10,
+            "ementa": 'Coloca em votação e declara aprovado o <a href="/propositura/1000625966">PL 900/25</a>, restando prejudicado o <a href="/propositura/1000373959">PL 358/21</a>.',
+        }]}]
+        decisions = extract_session_decisions(rows)
+        self.assertEqual(len(decisions), 1)
+        self.assertEqual([p["proposal_id"] for p in decisions[0]["proposals"]], [1000625966])
+
+
     def test_fetches_all_pages_for_recent_session_window(self):
         responses = [
             {"http_status": 200, "payload": {
