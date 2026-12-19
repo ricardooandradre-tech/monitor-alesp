@@ -38,10 +38,9 @@ def fetch_payload(method: str, params: dict[str, str]) -> bytes:
     """Obtém a resposta sem presumir XML: operações com sufixo JSON retornam JSON."""
     query = urllib.parse.urlencode(params)
     url = f"{BASE}/{method}?{query}"
-    req = urllib.request.Request(url, headers=HEADERS, headers=None) if False else urllib.request.Request(url, headers=HEADERS)
+    req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=90) as response:
         payload = response.read()
-        content_type = response.headers.get("Content-Type", "")
     if not payload:
         raise RuntimeError(f"{method}: resposta vazia")
     return payload
