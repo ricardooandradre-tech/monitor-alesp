@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T09:13:39.590743-03:00",
+  "collected_at": "2026-12-19T09:23:14.454721-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -1989,26 +1989,26 @@
       "matters": 0,
       "classified_events": 0,
       "counts": {
-        "votacao_plenaria_aprovacao": 0,
+        "aprovacao_plenaria_registrada": 0,
         "homenagem_aprovada": 0,
         "parecer_publicado": 0,
-        "deliberacao_comissao": 0,
+        "deliberacao_comissao_registrada": 0,
         "recurso": 0,
         "outro": 0
       },
       "categories": {
-        "votacao_plenaria_aprovacao": [],
+        "aprovacao_plenaria_registrada": [],
         "homenagem_aprovada": [],
         "parecer_publicado": [],
-        "deliberacao_comissao": [],
+        "deliberacao_comissao_registrada": [],
         "recurso": [],
         "outro": []
       },
       "classification_notes": {
-        "votacao_plenaria_aprovacao": "O motivo registra aprovação em plenário; não informa, por si só, votação nominal ou placar.",
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
         "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
         "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
-        "deliberacao_comissao": "Motivo registra deliberação pelas comissões; não presumir votação nominal ou resultado específico.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
         "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
       }
     },
@@ -2016,113 +2016,124 @@
       "matters": 95,
       "classified_events": 27,
       "counts": {
-        "votacao_plenaria_aprovacao": 11,
+        "aprovacao_plenaria_registrada": 11,
         "homenagem_aprovada": 7,
         "parecer_publicado": 1,
-        "deliberacao_comissao": 8,
+        "deliberacao_comissao_registrada": 8,
         "recurso": 0,
         "outro": 0
       },
       "categories": {
-        "votacao_plenaria_aprovacao": [
+        "aprovacao_plenaria_registrada": [
           {
             "type": "PL",
             "number": "531",
             "year": "2023",
             "summary": "Denomina o espaço público inominado “Praça Luiz Gonzaga Galdino”, situado no Bairro Vila Silvia – Subprefeitura Penha, e dá outras providências",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 531/2023: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "94",
             "year": "2025",
             "summary": "Institui aulas de Libras no ambiente escolar no âmbito do Município de São Paulo e dá outras providências.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 94/2025: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "752",
             "year": "2026",
             "summary": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 752/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "806",
             "year": "2026",
             "summary": "Institui a sindicância de vida pregressa como etapa eliminatória nos concursos para provimento dos cargos das carreiras de Procurador do Município, Auditor-Fiscal Tributário Municipal, Auditor Municipal de Controle Interno e Fiscal de Posturas Municipais, regidas pelas Leis nº 10.182, de 30 de outubro de 1986, nº 15.510, de 20 de dezembro de 2011, nº 16.193, de 5 de maio de 2015, e nº 17.913, de 17 de fevereiro de 2023, respectivamente.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 806/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "817",
             "year": "2026",
             "summary": "Institui o Sistema Municipal de Cultura de São Paulo – SMC-SP, nos termos do art. 216-A da Constituição Federal e da Lei Federal nº 14.835, de 4 de abril de 2024, e dá outras providências.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 817/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "859",
             "year": "2026",
             "summary": "Institui a sindicância da vida pregressa como requisito para provimento dos cargos efetivos de nivel superior da Câmara Municipal de São Paulo; dispõe sobre requisitos para designação das funções gratificadas que especifica; prevê a extinção de benefício do art. 9º da Lei nº 18.208, de 19 de dezembro de 2024.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 859/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PL",
             "number": "873",
             "year": "2026",
             "summary": "Altera a Lei nº 13.614, de 2 de julho de 2003, para estabelecer medidas de prevenção de danos e de interferências entre redes e equipamentos de infraestrutura urbana durante a execução de obras e\r\nserviços em vias públicas municipais, e dá outras providências.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PL 873/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PLO",
             "number": "7",
             "year": "2026",
             "summary": "Altera o art. 88 da Lei Orgânica do Município de São Paulo para adequar a denominação da Guarda Civil Metropolitana à nomenclatura de Polícia Municipal de São Paulo, nos termos do art. 144 da Constituição Federal, e dá outras providências.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PLO 7/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PR",
             "number": "7",
             "year": "2011",
             "summary": "ALTERA DISPOSIÇÃO DA RESOLUÇÃO Nº 2, DE 26 DE ABRIL DE 1991, ACERCA DA PRECEDÊNCIA DAS PROPOSIÇÕES APRESENTADAS, E DÁ OUTRAS PROVIDÊNCIAS.",
-            "date": "2026-12-18T18:58:00",
+            "event_recorded_at": "2026-12-18T18:58:00",
+            "decision_date": null,
             "description": "Matéria PR 7/2011: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário em 2ª discussão.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PR",
             "number": "9",
             "year": "2026",
             "summary": "Dispõe sobre a criação da Frente Parlamentar Cristã no âmbito da Câmara Municipal de São Paulo e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PR 9/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           },
           {
             "type": "PR",
             "number": "25",
             "year": "2026",
             "summary": "Institui o Programa \"Corre com a Câmara\", destinado à realização de corridas de rua promovidas pela Câmara Municipal de São Paulo, e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PR 25/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
-            "category": "votacao_plenaria_aprovacao"
+            "category": "aprovacao_plenaria_registrada"
           }
         ],
         "homenagem_aprovada": [
@@ -2131,7 +2142,8 @@
             "number": "55",
             "year": "2026",
             "summary": "Concede a honraria Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Excelentíssimo Senhor Carlos Nobre.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 55/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2140,7 +2152,8 @@
             "number": "79",
             "year": "2026",
             "summary": "Dispõe sobre a outorga da Salva de Prata à Secretaria Municipal de Segurança Urbana pelo Programa Smart Sampa e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 79/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2149,7 +2162,8 @@
             "number": "83",
             "year": "2026",
             "summary": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo à Profª Débora Denise Dias Garofalo e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 83/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2158,7 +2172,8 @@
             "number": "132",
             "year": "2026",
             "summary": "Dispõe sobre a outorga da Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Sr. Levi Nantes de Santiago e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 132/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2167,7 +2182,8 @@
             "number": "135",
             "year": "2026",
             "summary": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Senhor Ricardo de Almeida e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 135/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2176,7 +2192,8 @@
             "number": "136",
             "year": "2026",
             "summary": "Concede a honraria Salva de Prata ao Grupo Espártaco.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 136/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           },
@@ -2185,7 +2202,8 @@
             "number": "137",
             "year": "2026",
             "summary": "Dispõe sobre a outorga da Medalha Anchieta e Diploma de Gratidão ao Sr. Arnaldo Costa Vargas e dá outras providências.",
-            "date": "2026-12-18T19:07:00",
+            "event_recorded_at": "2026-12-18T19:07:00",
+            "decision_date": null,
             "description": "Matéria PDL 137/2026: tramitada da área SGP21 para a área SGP23.  Motivo: Projeto aprovado em Plenário - Discussão e Votação Únicas.",
             "category": "homenagem_aprovada"
           }
@@ -2196,93 +2214,102 @@
             "number": "816",
             "year": "2017",
             "summary": "DISPÕE SOBRE A OBRIGATORIEDADE DE NOTIFICAÇÃO AOS PAIS OU RESPONSÁVEIS SOBRE A REALIZAÇÃO DE QUALQUER ATIVIDADE DENTRO OU FORA DO ESTABELECIMENTO DE ENSINO, SUA NATUREZA, SUA CORRELAÇÃO COM A BASE NACIONAL CURRICULAR COMUM E SEU OBJETIVO DIDÁTICO PEDAGÓGICO.",
-            "date": "2026-12-18T16:44:00",
+            "event_recorded_at": "2026-12-18T16:44:00",
+            "decision_date": null,
             "description": "Matéria PL 816/2017: tramitada da área FIN para a área SGP21.  Motivo: Com pareceres publicados.",
             "category": "parecer_publicado"
           }
         ],
-        "deliberacao_comissao": [
+        "deliberacao_comissao_registrada": [
           {
             "type": "PL",
             "number": "595",
             "year": "2023",
             "summary": "Fica denominada como Praça João Oliboni a praça inominada, que fica na altura do Número 30 da Rua Catarina Vieira, Vila Dalila, no Distrito da Penha- Prefeitura Regional da Penha.",
-            "date": "2026-12-18T12:54:06",
+            "event_recorded_at": "2026-12-18T12:54:06",
+            "decision_date": null,
             "description": "Matéria PL 595/2023: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "940",
             "year": "2025",
             "summary": "Inclui no Calendário Oficial de Eventos da Cidade de São Paulo o evento \"Lançamento do álbum dos Sambas Enredo de São Paulo.",
-            "date": "2026-12-18T12:54:03",
+            "event_recorded_at": "2026-12-18T12:54:03",
+            "decision_date": null,
             "description": "Matéria PL 940/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "1125",
             "year": "2025",
             "summary": "Altera a Lei Municipal nº 14.485, de 19 de julho de 2007, para incluir o Dia do Jardim Eledy, a ser comemorado anualmente no dia 12 de outubro, e dá outras providências.",
-            "date": "2026-12-18T12:54:07",
+            "event_recorded_at": "2026-12-18T12:54:07",
+            "decision_date": null,
             "description": "Matéria PL 1125/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "1235",
             "year": "2025",
             "summary": "Altera a Lei nº 14.481, de 12 de julho de 2007, que dispõe sobre a reserva de vagas em estacionamentos para idosos, para especificar a obrigatoriedade em eventos temporários",
-            "date": "2026-12-18T12:54:08",
+            "event_recorded_at": "2026-12-18T12:54:08",
+            "decision_date": null,
             "description": "Matéria PL 1235/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "1393",
             "year": "2025",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo o Morumbi Fest, a ser celebrado anualmente na “segunda semana de agosto”.",
-            "date": "2026-12-18T12:54:10",
+            "event_recorded_at": "2026-12-18T12:54:10",
+            "decision_date": null,
             "description": "Matéria PL 1393/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "1481",
             "year": "2025",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário Oficial de Eventos da Cidade de São Paulo, a Semana da Cultura Motociclista, a ser realizada anualmente na primeira semana de novembro.",
-            "date": "2026-12-18T12:54:11",
+            "event_recorded_at": "2026-12-18T12:54:11",
+            "decision_date": null,
             "description": "Matéria PL 1481/2025: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "225",
             "year": "2026",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo o dia do “Aniversário do Bairro Regatas Tietê”, e dá outras providências.",
-            "date": "2026-12-18T12:54:12",
+            "event_recorded_at": "2026-12-18T12:54:12",
+            "decision_date": null,
             "description": "Matéria PL 225/2026: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           },
           {
             "type": "PL",
             "number": "248",
             "year": "2026",
             "summary": "Dispõe sobre a inclusão do evento “Arraiá da Padroeira – Quermesse da Família”, nos meses de junho a julho, no Calendário Oficial de Eventos do Município de São Paulo",
-            "date": "2026-12-18T12:54:13",
+            "event_recorded_at": "2026-12-18T12:54:13",
+            "decision_date": null,
             "description": "Matéria PL 248/2026: tramitada da área FIN para a área SGP23.  Motivo: Deliberação pelas Comissões (ART. 46, X, do REG. INT.).",
-            "category": "deliberacao_comissao"
+            "category": "deliberacao_comissao_registrada"
           }
         ],
         "recurso": [],
         "outro": []
       },
       "classification_notes": {
-        "votacao_plenaria_aprovacao": "O motivo registra aprovação em plenário; não informa, por si só, votação nominal ou placar.",
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
         "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
         "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
-        "deliberacao_comissao": "Motivo registra deliberação pelas comissões; não presumir votação nominal ou resultado específico.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
         "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
       }
     },
@@ -2290,25 +2317,26 @@
       "matters": 89,
       "classified_events": 9,
       "counts": {
-        "votacao_plenaria_aprovacao": 0,
+        "aprovacao_plenaria_registrada": 0,
         "homenagem_aprovada": 0,
         "parecer_publicado": 0,
-        "deliberacao_comissao": 0,
+        "deliberacao_comissao_registrada": 0,
         "recurso": 9,
         "outro": 0
       },
       "categories": {
-        "votacao_plenaria_aprovacao": [],
+        "aprovacao_plenaria_registrada": [],
         "homenagem_aprovada": [],
         "parecer_publicado": [],
-        "deliberacao_comissao": [],
+        "deliberacao_comissao_registrada": [],
         "recurso": [
           {
             "type": "PL",
             "number": "511",
             "year": "2017",
             "summary": "DISPÕE SOBRE A OBRIGATORIEDADE DA REDE PÚBLICA E PRIVADA DE SAÚDE, A OFERECER LEITO SEPARADO PARA AS MÃES DE NATIMORTO E/OU MÃES COM ÓBITO FETAL, E DÁ OUTRAS PROVIDÊNCIAS.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 511/2017: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2317,7 +2345,8 @@
             "number": "515",
             "year": "2023",
             "summary": "Dispõe sobre a identificação dos pontos e respectivas linhas de ônibus do município em Braile.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 515/2023: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2326,7 +2355,8 @@
             "number": "519",
             "year": "2025",
             "summary": "Dispõe sobre a proibição da exigência do fornecimento do número do Cadastro de Pessoas Físicas - CPF para a concessão de descontos em farmácias e drogarias no município de São Paulo, e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 519/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2335,7 +2365,8 @@
             "number": "711",
             "year": "2025",
             "summary": "Assegura ao paciente com fibromialgia assento preferencial na rede de transporte público municipal.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 711/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2344,7 +2375,8 @@
             "number": "894",
             "year": "2025",
             "summary": "Altera a Lei nº. 14.485, de 19 de julho de 2007, com a finalidade de incluir no Calendário Oficial de Eventos da Cidade de São Paulo o DIA DO FLASHBACK e FLASH HOUSE, e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 894/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2353,7 +2385,8 @@
             "number": "1007",
             "year": "2025",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, com a finalidade de incluir no Calendário Oficial de Eventos da Cidade de São Paulo o “Dia do Bairro Jardim Icaraí” no Município de São Paulo e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 1007/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2362,7 +2395,8 @@
             "number": "1364",
             "year": "2025",
             "summary": "Altera a Lei 14.485 de 19 de julho de 2007, para incluir no calendário oficial de eventos da cidade de São Paulo o Mês da Feira Gastronômica dos Quitutes, a ser realizada anualmente durante o mês de junho e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 1364/2025: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2371,7 +2405,8 @@
             "number": "60",
             "year": "2026",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir, no Calendário Oficial de Eventos da Cidade de São Paulo, a Encenação da Paixão de Cristo do Distrito de Pirituba/Jaraguá, a ser realizada anualmente na Sexta da Paixão, e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 60/2026: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           },
@@ -2380,7 +2415,8 @@
             "number": "92",
             "year": "2026",
             "summary": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir o “Dia Municipal de Conscientização da Saúde Bucal Infantil, no Calendário de Eventos do Município de São Paulo, e dá outras providências.",
-            "date": "2026-12-17T10:51:00",
+            "event_recorded_at": "2026-12-17T10:51:00",
+            "decision_date": null,
             "description": "Matéria PL 92/2026: tramitada da área SGP23 para a área SGP21.  Motivo: RECURSO CONTRA DELIBERAÇÃO DAS COMISSÕES.",
             "category": "recurso"
           }
@@ -2388,10 +2424,10 @@
         "outro": []
       },
       "classification_notes": {
-        "votacao_plenaria_aprovacao": "O motivo registra aprovação em plenário; não informa, por si só, votação nominal ou placar.",
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
         "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
         "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
-        "deliberacao_comissao": "Motivo registra deliberação pelas comissões; não presumir votação nominal ou resultado específico.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
         "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
       }
     }
