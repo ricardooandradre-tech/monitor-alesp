@@ -286,15 +286,15 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
     for event in events:
         if event["kind"] == "Nova propositura":
             category = classify_capital(event.get("text", ""))
-            match = re.search(r"documento\\s+(\\d+)", event.get("text", ""))
+            match = re.search(r"documento\s+(\d+)", event.get("text", ""))
             if category in ("direto_capital", "homenagem_capital") and match:
                 selected[match.group(1)] = category
                 event["capital_classification"] = category
     filtered = []
     for event in events:
         category = event.get("capital_classification") or classify_capital(event.get("text", ""))
-        match = re.search(r"Processo\\s+(\\d+)", event.get("text", ""), re.I)
-        doc = re.search(r"documento\\s+(\\d+)", event.get("text", ""), re.I)
+        match = re.search(r"Processo\s+(\d+)", event.get("text", ""), re.I)
+        doc = re.search(r"documento\s+(\d+)", event.get("text", ""), re.I)
         linked = (match and match.group(1) in selected) or (doc and doc.group(1) in selected)
         if category in ("direto_capital", "homenagem_capital"):
             event["capital_classification"] = category
@@ -341,7 +341,7 @@ def main() -> int:
     run["capital_filter_summary"] = capital_filter_summary
     run["capital_events"] = capital_events
     run["alert_summary"] = {
-        "events_by_type":{k:sum(1 for e in events if e["kind"]==k) for k in sorted({e["kind"] for e in events})},
+        "events_by_type":{k:sum(1 for e in capital_events if e["kind"]==k) for k in sorted({e["kind"] for e in capital_events})},
         "pending_by_type":{k:sum(1 for e in pending if e["kind"]==k) for k in sorted({e["kind"] for e in pending})}}
     report_path = REPORTS / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+".json")
     report_path.write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
