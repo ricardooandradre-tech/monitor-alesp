@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T09:12:31.886282-03:00",
+  "collected_at": "2026-12-19T09:13:39.590743-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -36,16 +36,25 @@
       "item_count": 162
     },
     "eventos_2026-12-19": {
-      "status": "error",
-      "error": "'matching_events'"
+      "status": "ok",
+      "bytes": 2,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 0
     },
     "eventos_2026-12-18": {
-      "status": "error",
-      "error": "'matching_events'"
+      "status": "ok",
+      "bytes": 58122,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 95
     },
     "eventos_2026-12-17": {
-      "status": "error",
-      "error": "'matching_events'"
+      "status": "ok",
+      "bytes": 45726,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 89
     }
   },
   "recent_sessions": [],
@@ -292,7 +301,7 @@
       }
     ]
   },
-  "status": "partial",
+  "status": "ok",
   "telegram_sent": false,
   "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
   "deliberation_audit": {
