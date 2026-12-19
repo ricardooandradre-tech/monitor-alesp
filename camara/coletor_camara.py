@@ -21,6 +21,8 @@ BASE = "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx"
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "camara" / "raw"
 REPORTS = ROOT / "data" / "camara" / "reports"
+STATE_DIR = ROOT / "data" / "camara" / "state"
+TRACKING_STATE_PATH = STATE_DIR / "tracked_matters.json"
 TZ = ZoneInfo("America/Sao_Paulo")
 HEADERS = {"User-Agent": "Monitor-Legislativo-SP/0.1 (public-interest open-data monitor)"}
 
@@ -593,6 +595,124 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
     }
 
 
+def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
+    """Persiste o acompanhamento por matéria e detecta avanço de 1ª para 2ª/3ª discussão."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    if TRACKING_STATE_PATH.exists():
+        try:
+            state = json.loads(TRACKING_STATE_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            state = {"version": 1, "matters": {}}
+    else:
+        state = {"version": 1, "matters": {}}
+    if not isinstance(state, dict) or not isinstance(state.get("matters"), dict):
+        state = {"version": 1, "matters": {}}
+
+    matters = state["matters"]
+    transitions = []
+    stage_rank = {
+        "approved_in_first_discussion_not_final": 1,
+        "approved_in_second_discussion": 2,
+        "approved_in_third_discussion": 3,
+    }
+    for candidate in candidates:
+        identity = candidate.get("matter_identity") or {}
+        priority = candidate.get("editorial_priority") or {}
+        if candidate.get("alert_status") != "eligible_for_review" or priority.get("level") in (None, "unreviewed"):
+            continue
+        if not all(identity.get(field) for field in ("type", "number", "year")):
+            continue
+
+        key = f'{identity["type"]} {identity["number"]}/{identity["year"]}'
+        stage = candidate.get("approval_stage", "stage_unverified")
+        rank = stage_rank.get(stage, 0)
+        previous = matters.get(key, {})
+        previous_rank = int(previous.get("stage_rank", 0) or 0)
+        current = dict(previous)
+        current.update({
+            "matter": key,
+            "priority": priority.get("level"),
+            "priority_reason": priority.get("reason"),
+            "last_seen_at": collected_at,
+            "last_vote_date": candidate.get("date"),
+            "last_app_id": candidate.get("app_id"),
+            "last_result": candidate.get("result"),
+            "last_stage": stage,
+            "stage_rank": max(previous_rank, rank),
+        })
+
+        if rank >= 1 and previous_rank < 1:
+            current["tracking_status"] = "awaiting_second_discussion"
+            current["first_discussion_date"] = candidate.get("date")
+        elif rank >= 2 and previous_rank < 2:
+            current["tracking_status"] = "second_discussion_approved"
+            current["second_discussion_date"] = candidate.get("date")
+            if previous_rank == 1:
+                transitions.append({
+                    "matter": key,
+                    "event": "second_discussion_approved",
+                    "priority": priority.get("level"),
+                    "previous_stage": "approved_in_first_discussion_not_final",
+                    "current_stage": stage,
+                    "date": candidate.get("date"),
+                    "result": candidate.get("result"),
+                    "source_url": candidate.get("source_url"),
+                    "alert_status": "eligible_for_review",
+                })
+        elif rank >= 3 and previous_rank < 3:
+            current["tracking_status"] = "third_discussion_approved"
+            current["third_discussion_date"] = candidate.get("date")
+            if previous_rank == 1:
+                transitions.append({
+                    "matter": key,
+                    "event": "third_discussion_approved",
+                    "priority": priority.get("level"),
+                    "previous_stage": "approved_in_first_discussion_not_final",
+                    "current_stage": stage,
+                    "date": candidate.get("date"),
+                    "result": candidate.get("result"),
+                    "source_url": candidate.get("source_url"),
+                    "alert_status": "eligible_for_review",
+                })
+        elif rank == 0 and not current.get("tracking_status"):
+            current["tracking_status"] = "phase_unverified"
+
+        if previous_rank >= 2 and rank < previous_rank:
+            current["tracking_status"] = previous.get("tracking_status")
+        matters[key] = current
+
+        candidate["tracking_status"] = current.get("tracking_status")
+        candidate["tracking_transition"] = (
+            "second_discussion_approved" if any(
+                event["matter"] == key and event["event"] == "second_discussion_approved"
+                for event in transitions
+            ) else None
+        )
+        candidate.setdefault("message_preview", {})
+        candidate["message_preview"]["editorial_priority"] = priority.get("level")
+        candidate["message_preview"]["tracking_status"] = current.get("tracking_status")
+        candidate["message_preview"]["tracking_transition"] = candidate["tracking_transition"]
+
+    state["version"] = 1
+    state["updated_at"] = collected_at
+    state["matters"] = matters
+    TRACKING_STATE_PATH.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    counts = {}
+    for item in matters.values():
+        status = item.get("tracking_status", "unknown")
+        counts[status] = counts.get(status, 0) + 1
+    return {
+        "tracked_matters": len(matters),
+        "status_counts": counts,
+        "transitions_detected": transitions,
+        "state_file": "data/camara/state/tracked_matters.json",
+        "note": "Estado persistente por matéria; transições são registradas apenas quando a fase oficial validada avança.",
+    }
+
+
 def main() -> int:
     today = datetime.now(TZ).date()
     cutoff = today - timedelta(days=2)
@@ -879,6 +999,10 @@ def main() -> int:
             candidate["alert_status"] = "eligible_for_review"
         else:
             candidate["alert_status"] = "hold_for_validation"
+
+    report["matter_tracking"] = update_tracking_state(
+        candidates, report["collected_at"]
+    )
 
     report["vote_alert_candidates"] = {
         "total": len(candidates),
