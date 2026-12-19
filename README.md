@@ -37,3 +37,15 @@ Consulte [FONTES.md](FONTES.md) para a relação dos sete recursos XML. A págin
 ## Segurança
 
 Nunca inclua tokens ou credenciais no código, README, relatórios ou mensagens. Se um token do bot tiver sido exposto, revogue-o no BotFather e atualize o secret do GitHub.
+
+
+## Câmara Municipal de São Paulo
+
+A integração municipal está em fase de validação técnica, separada do monitor da ALESP.
+
+- `camara/coletor_camara.py`: coleta exploratória do SPLegis, incluindo pautas plenárias e dados de projetos com resultados de reuniões de comissão.
+- `.github/workflows/coleta-camara.yml`: execução independente diária às 09:00 (horário de São Paulo), além de execução manual.
+- `data/camara/reports/latest.json`: relatório da última coleta municipal.
+- `data/camara/raw/`: snapshots XML das fontes consultadas.
+
+**Importante:** nesta etapa, a coleta não envia mensagens ao Telegram. Os campos, datas e identificadores dos resultados precisam ser validados antes de habilitar alertas, para evitar anunciar como votação concluída uma simples inclusão em pauta ou tramitação.
