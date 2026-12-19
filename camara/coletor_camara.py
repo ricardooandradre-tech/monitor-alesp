@@ -634,12 +634,18 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
             "priority": priority.get("level"),
             "priority_reason": priority.get("reason"),
             "last_seen_at": collected_at,
-            "last_vote_date": candidate.get("date"),
-            "last_app_id": candidate.get("app_id"),
-            "last_result": candidate.get("result"),
-            "last_stage": stage,
+            "last_observed_vote_date": candidate.get("date"),
+            "last_observed_app_id": candidate.get("app_id"),
+            "last_observed_result": candidate.get("result"),
+            "last_observed_stage": stage,
+            # O estágio consolidado nunca regride por uma leitura posterior incompleta.
+            "last_stage": stage if rank >= previous_rank else previous.get("last_stage", stage),
             "stage_rank": max(previous_rank, rank),
         })
+        if rank >= previous_rank:
+            current["last_vote_date"] = candidate.get("date")
+            current["last_app_id"] = candidate.get("app_id")
+            current["last_result"] = candidate.get("result")
 
         if rank == 1 and previous_rank < 1:
             current["tracking_status"] = "awaiting_second_discussion"
@@ -647,35 +653,33 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
         elif rank == 2 and previous_rank < 2:
             current["tracking_status"] = "second_discussion_approved"
             current["second_discussion_date"] = candidate.get("date")
-            if previous_rank == 1:
-                transitions.append({
-                    "matter": key,
-                    "event": "second_discussion_approved",
-                    "priority": priority.get("level"),
-                    "previous_stage": "approved_in_first_discussion_not_final",
-                    "current_stage": stage,
-                    "date": candidate.get("date"),
-                    "result": candidate.get("result"),
-                    "source_url": candidate.get("source_url"),
-                    "alert_status": "eligible_for_review",
-                })
         elif rank >= 3 and previous_rank < 3:
             current["tracking_status"] = "third_discussion_approved"
             current["third_discussion_date"] = candidate.get("date")
-            if previous_rank == 1:
-                transitions.append({
-                    "matter": key,
-                    "event": "third_discussion_approved",
-                    "priority": priority.get("level"),
-                    "previous_stage": "approved_in_first_discussion_not_final",
-                    "current_stage": stage,
-                    "date": candidate.get("date"),
-                    "result": candidate.get("result"),
-                    "source_url": candidate.get("source_url"),
-                    "alert_status": "eligible_for_review",
-                })
         elif rank == 0 and not current.get("tracking_status"):
             current["tracking_status"] = "phase_unverified"
+
+        # Registra qualquer avanço validado, inclusive de 2ª para 3ª discussão.
+        if rank > previous_rank and previous_rank > 0:
+            previous_stage = {
+                1: "approved_in_first_discussion_not_final",
+                2: "approved_in_second_discussion",
+            }.get(previous_rank, "stage_unverified")
+            event_name = {
+                2: "second_discussion_approved",
+                3: "third_discussion_approved",
+            }.get(rank, "discussion_stage_advanced")
+            transitions.append({
+                "matter": key,
+                "event": event_name,
+                "priority": priority.get("level"),
+                "previous_stage": previous_stage,
+                "current_stage": stage,
+                "date": candidate.get("date"),
+                "result": candidate.get("result"),
+                "source_url": candidate.get("source_url"),
+                "alert_status": "eligible_for_review",
+            })
 
         if previous_rank >= 2 and rank < previous_rank:
             current["tracking_status"] = previous.get("tracking_status")
