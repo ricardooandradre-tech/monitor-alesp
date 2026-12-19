@@ -37,6 +37,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Inspecionar fonte oficial de votações
+        run: python camara/inspeciona_votacoes.py
       - name: Executar coleta exploratória
         env:
           CAMARA_TARGET_YEAR: ${{ inputs.ano }}
