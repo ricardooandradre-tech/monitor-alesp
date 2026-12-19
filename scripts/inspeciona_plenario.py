@@ -234,9 +234,19 @@ def fetch_pdf_probe(url: str, index: int) -> dict:
             path = Path(relative)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(body)
+        parsed_report = None
+        if is_pdf:
+            try:
+                import io
+                from pypdf import PdfReader
+                pdf_text = "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(body)).pages)
+                parsed_report = parse_voting_report_text(pdf_text)
+            except Exception as exc:
+                parsed_report = {"parse_error": f"{type(exc).__name__}: {exc}"}
         return {"url": url, "final_url": final_url, "http_status": status,
                 "content_type": content_type, "bytes": len(body),
-                "pdf_signature_valid": is_pdf, "artifact_path": relative if is_pdf else None}
+                "pdf_signature_valid": is_pdf, "artifact_path": relative if is_pdf else None,
+                "parsed_report": parsed_report}
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return {"url": url, "status": "error", "error": str(exc)}
 
@@ -279,7 +289,15 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
             document_url = vote.get("urlArquivoPrincipal")
             if document_url and pdf_index < 10:
                 pdf_index += 1
-                result["voting_documents"].append(fetch_pdf_probe(document_url, pdf_index))
+                document = fetch_pdf_probe(document_url, pdf_index)
+                document["session_id"] = session_id
+                document["proposal_id"] = vote.get("idProposicao")
+                document["proposal_type"] = vote.get("tipoProposicao")
+                document["proposal_number"] = vote.get("numeroProposicao")
+                document["proposal_year"] = vote.get("anoProposicao")
+                document["proposal_ementa"] = vote.get("ementaProposicao")
+                document["vote_description"] = vote.get("descricao")
+                result["voting_documents"].append(document)
     return result
 
 def inspect() -> dict:
