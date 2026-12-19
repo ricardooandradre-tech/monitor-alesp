@@ -120,7 +120,8 @@ def inspect_bundle(url: str) -> dict:
                     contexts.append(source[max(0, match.start()-350):min(len(source), match.end()+1200)])
             source_excerpt = source if any(
                 marker in url.lower()
-                for marker in ("sessao-plenaria-api", "votacao-deputados")
+                for marker in ("sessao-plenaria-api", "votacao-deputados",
+                               "processo-view", "proposicao-view")
             ) else None
             endpoint_contexts = []
             for marker in ("sessoes-plenarias", "/votacao/", "votacoes", "propositura", "proposicao", "documento", "processo", "/detalhes/"):
