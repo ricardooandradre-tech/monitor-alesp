@@ -37,12 +37,13 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 def inspect_xml(payload: bytes) -> dict:
-    """Inspeciona a estrutura sem manter a árvore XML inteira em memória."""
+    """Inspeciona a estrutura e amostra poucos registros sem manter a árvore inteira."""
     depth = 0
     root_tag = None
     record_tag = None
     record_count = 0
     sample_fields = []
+    sample_records = []
     for event, elem in ET.iterparse(io.BytesIO(payload), events=("start", "end")):
         if event == "start":
             depth += 1
@@ -55,10 +56,16 @@ def inspect_xml(payload: bytes) -> dict:
             record_count += 1
             if not sample_fields:
                 sample_fields = [child.tag for child in list(elem)]
+            if len(sample_records) < 2:
+                sample_records.append({
+                    child.tag: (child.text or "").strip()[:300]
+                    for child in list(elem)
+                })
             elem.clear()
         depth -= 1
     return {"xml_root": root_tag, "xml_record_tag": record_tag,
-            "xml_record_count": record_count, "xml_sample_fields": sample_fields}
+            "xml_record_count": record_count, "xml_sample_fields": sample_fields,
+            "xml_sample_records": sample_records}
 
 def fetch(name: str, url: str) -> dict:
     started = time.monotonic()
