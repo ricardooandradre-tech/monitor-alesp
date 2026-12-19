@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T18:44:21.621806+00:00",
+  "collected_at": "2026-12-19T19:18:41.053910+00:00",
   "target_date": null,
   "sources": [
     {
@@ -1596,7 +1596,7 @@
           "dtPublicacao": "17/12/2026"
         }
       ],
-      "elapsed_seconds": 52.09,
+      "elapsed_seconds": 59.99,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -1640,7 +1640,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 38.27,
+      "elapsed_seconds": 36.12,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -1681,7 +1681,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 6.7,
+      "elapsed_seconds": 6.83,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -3935,7 +3935,7 @@
           "nrOrdem": "1"
         }
       ],
-      "elapsed_seconds": 148.29,
+      "elapsed_seconds": 223.91,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -3985,7 +3985,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 2.79,
+      "elapsed_seconds": 3.48,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -4053,7 +4053,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 24.0,
+      "elapsed_seconds": 23.5,
       "snapshot": "data/raw/pareceres/latest.xml"
     },
     {
@@ -4097,7 +4097,7 @@
       "recent_window_start": "2026-12-17",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 16.16,
+      "elapsed_seconds": 13.02,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     }
   ],
@@ -4115,6 +4115,69 @@
     "capital_direct": 0,
     "capital_homage": 0,
     "excluded_from_telegram": 502,
+    "capital_proposituras_detected": 10,
+    "capital_propositura_candidates": [
+      {
+        "key": "propositura:1100007447",
+        "date": "18/12/2026",
+        "classification": "direto_capital",
+        "text": "16737/2026 — Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP). [documento 1100007447]"
+      },
+      {
+        "key": "propositura:1100007449",
+        "date": "18/12/2026",
+        "classification": "direto_capital",
+        "text": "463/2026 — Requer que seja oficiado a Secretaria de Ciência, Tecnologia e Inovação para que preste informações sobre as condições estruturais do Centro Cirúrgico do Hospital Universitário da Universidade de São Paulo (HU-USP). [documento 1100007449]"
+      },
+      {
+        "key": "propositura:1100007435",
+        "date": "18/12/2026",
+        "classification": "homenagem_capital",
+        "text": "3957/2026 — Propõe voto de Congratulações pelo aniversário do município de São Paulo. [documento 1100007435]"
+      },
+      {
+        "key": "propositura:1100007380",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16695/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a AMA/UBS Geraldo da Silva Ferreira no Município de São Paulo. [documento 1100007380]"
+      },
+      {
+        "key": "propositura:1100007379",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16694/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde a UBS Vila Campestre no Município de São Paulo. [documento 1100007379]"
+      },
+      {
+        "key": "propositura:1100007378",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16693/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da Unidade Básica de Saúde (UBS) Jardim Loures do Município de São Paulo. [documento 1100007378]"
+      },
+      {
+        "key": "propositura:1100007377",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16692/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para saúde da UBS Cupecê Dr. Waldomiro Pregnolatto no Município de São Paulo. [documento 1100007377]"
+      },
+      {
+        "key": "propositura:1100007376",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16691/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos para custeio saúde da UBS Guarani Vargas Arnaldo Faria de Sá do Município de São Paulo. [documento 1100007376]"
+      },
+      {
+        "key": "propositura:1100007346",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16674/2026 — Indica ao Poder Executivo do Estado de São Paulo a destinação de recursos financeiros para custeio na área da saúde da Casa de Saúde Santa Marcelina, no município de São Paulo. [documento 1100007346]"
+      },
+      {
+        "key": "propositura:1100007326",
+        "date": "17/12/2026",
+        "classification": "direto_capital",
+        "text": "16655/2026 — Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros para Compra de equipamentos para a disciplina de urologia. para Hospital São Paulo (61.699.567/0001.92) no valor de R$ R$ 400.000,00 no Município de São Paulo. [documento 1100007326]"
+      }
+    ],
     "included_kinds": [
       "Deliberação em comissão",
       "Parecer",
