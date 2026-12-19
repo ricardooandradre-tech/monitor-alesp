@@ -600,7 +600,7 @@ def main() -> int:
             "consistency_status": record.get("consistency_status"),
             "votes": record.get("votes", []),
             "alert_status": "eligible_for_review" if (
-                record.get("vote_type") == "symbolic" or record.get("consistency_status") == "match"
+                record.get("vote_type") == "nominal" and record.get("consistency_status") == "match"
             ) else "hold_for_validation",
         }
         candidates.append(candidate)
@@ -612,7 +612,9 @@ def main() -> int:
         "telegram_sent": False,
         "note": (
             "Candidatos preparados a partir do resultado oficial da votação. "
-            "A elegibilidade indica consistência técnica do registro, não aprovação "
+            "Somente votações nominais com placar consistente ficam elegíveis para revisão. " 
+            "Votações simbólicas permanecem retidas até validação documental complementar; isso não representa " 
+            "aprovação editorial final nem autorização para envio. "
             "editorial final nem autorização para envio."
         ),
     }
