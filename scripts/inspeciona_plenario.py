@@ -68,7 +68,7 @@ def parse_page(html: str, base_url: str) -> dict:
 def extract_bundle_routes(source: str) -> list[str]:
     """Localiza caminhos/URLs relevantes no bundle SPA sem executar JavaScript."""
     patterns = [
-        r"""["'`]([^"'`]{0,180}(?:api|sess[aã]o|vota[cç][aã]o(?:s)?|plen[aá]rio|pesquisa)[^"'`]{0,180})["'`]""",
+        r"""["'`]([^"'`]{0,180}(?:api|sess[aã]o|vota(?:c(?:ao|oes)|ç(?:ão|ões))|vota[cç][aã]o(?:s)?|plen[aá]rio|pesquisa)[^"'`]{0,180})["'`]""",
         r"""https?://[^"'\s<>]+""",
     ]
     found = []
