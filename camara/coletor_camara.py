@@ -160,6 +160,46 @@ def main() -> int:
             report["status"] = "partial"
             print(f"[ERRO] {name}: {exc}")
 
+    # Diagnóstico de deliberações plenárias e eventos recentes.
+    # Mantém os XMLs brutos e registra a estrutura antes de qualquer classificação.
+    for method, params, label in (
+        ("FasesDeDeliberacaoJSON", {"ano": year}, f"fases_deliberacao_{year}"),
+    ):
+        try:
+            payload = fetch_xml(method, params)
+            (RAW / f"{label}.xml").write_bytes(payload)
+            root = ET.fromstring(payload)
+            nodes = [n for n in root.iter() if local_name(n.tag).lower() in {"projeto", "deliberacao", "fase"}]
+            report["sources"][label] = {
+                "status": "ok", "bytes": len(payload), "candidate_nodes": len(nodes),
+                "root": local_name(root.tag),
+                "sample_xml": ET.tostring(nodes[0], encoding="unicode")[:8000] if nodes else ET.tostring(root, encoding="unicode")[:8000],
+            }
+            print(f"[OK] {method}: {len(nodes)} nós candidatos")
+        except Exception as exc:
+            report["sources"][label] = {"status": "error", "error": str(exc)}
+            report["status"] = "partial"
+            print(f"[ERRO] {method}: {exc}")
+
+    for offset in range(3):
+        event_date = today - timedelta(days=offset)
+        date_text = event_date.isoformat()
+        label = f"eventos_{date_text}"
+        try:
+            payload = fetch_xml("MateriasEventosJSON", {"dataPesquisa": date_text})
+            (RAW / f"{label}.xml").write_bytes(payload)
+            root = ET.fromstring(payload)
+            materias = [n for n in root.iter() if local_name(n.tag).lower() == "materia"]
+            report["sources"][label] = {
+                "status": "ok", "bytes": len(payload), "materias": len(materias),
+                "sample_xml": ET.tostring(materias[0], encoding="unicode")[:8000] if materias else ET.tostring(root, encoding="unicode")[:3000],
+            }
+            print(f"[OK] MateriasEventosJSON {date_text}: {len(materias)} matérias")
+        except Exception as exc:
+            report["sources"][label] = {"status": "error", "error": str(exc)}
+            report["status"] = "partial"
+            print(f"[ERRO] MateriasEventosJSON {date_text}: {exc}")
+
     report_path = REPORTS / "latest.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     dated = REPORTS / f"{datetime.now(TZ):%Y%m%dT%H%M%S}.json"
