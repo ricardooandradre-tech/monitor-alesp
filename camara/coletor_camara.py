@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import html
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -390,6 +391,67 @@ def fetch_matter_summary(matter_type: str, number: str, year: str) -> dict:
             return {"status": "parse_error", "error": str(exc)}
 
 
+def fetch_splegis_voting_modes(matter_type: str, number: str, year: str) -> dict:
+    """Consulta o histórico oficial de votações da matéria no SPLegis."""
+    if matter_type != "PL":
+        return {"status": "unsupported_type", "modes": []}
+    params = urllib.parse.urlencode({"ano": year, "comissao": "", "numero": number, "tipo": "1"})
+    url = "https://splegisconsulta.saopaulo.sp.leg.br/Pesquisa/DetailsMateriaTramitacaoLegislativa?" + params
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=90) as response:
+        page = response.read().decode("utf-8-sig", errors="replace")
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    visible = re.sub(r"\s+", " ", visible)
+    modes = []
+    pattern = re.compile(
+        r"Aprovado em\s+([123]ª)\s+Discussão na\s+(\d+)SE\s+\((\d{2}/\d{2}/\d{4})\).*?Votação\s+(Nominal|Simbólica)",
+        re.I,
+    )
+    for match in pattern.finditer(visible):
+        modes.append({
+            "discussion": match.group(1),
+            "session": match.group(2),
+            "date": match.group(3),
+            "vote_type": "nominal" if match.group(4).casefold() == "nominal" else "symbolic",
+        })
+    return {"status": "ok" if modes else "no_mode_found", "modes": modes, "source": url}
+
+
+def validate_candidate_vote_type(candidate: dict, cache: dict) -> None:
+    """Compara o tipo indicado pelo índice diário com o histórico SPLegis."""
+    identity = candidate.get("matter_identity") or {}
+    if not identity:
+        candidate["vote_type_validation_status"] = "missing_matter_identity"
+        return
+    key = (identity.get("type"), identity.get("number"), identity.get("year"))
+    if key not in cache:
+        try:
+            cache[key] = fetch_splegis_voting_modes(*key)
+        except Exception as exc:
+            cache[key] = {"status": "fetch_error", "error": str(exc), "modes": []}
+    official = cache[key]
+    candidate["official_voting_modes"] = official.get("modes", [])
+    candidate["official_voting_source"] = official.get("source")
+    candidate["official_voting_lookup_status"] = official.get("status")
+    parts = str(candidate.get("app_id") or "").split("-")
+    index_type = "nominal" if parts and parts[0].casefold() == "nominal" else "symbolic"
+    candidate["index_vote_type"] = index_type
+    date_text = str(candidate.get("date") or "")
+    if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", date_text):
+        date_text = ""
+    session = parts[3] if len(parts) >= 5 else ""
+    matched = [item for item in official.get("modes", [])
+               if item.get("date") == date_text and item.get("session") == session]
+    if len(matched) != 1:
+        candidate["vote_type_validation_status"] = "unverified"
+        return
+    candidate["official_vote_type"] = matched[0]["vote_type"]
+    candidate["official_vote_phase"] = matched[0]["discussion"]
+    candidate["vote_type_validation_status"] = (
+        "match" if matched[0]["vote_type"] == index_type else "source_conflict"
+    )
+
+
 def parse_matter_identity(title: str):
     match = re.search(r"\b(PL|PLO|PDL|PR)\s*(\d+)\s*/\s*(\d{4})", title or "", re.I)
     if not match:
@@ -400,6 +462,7 @@ def parse_matter_identity(title: str):
 def enrich_vote_candidates(candidates: list[dict]) -> dict:
     """Anexa ementas oficiais, data do índice e links sem confundir validação técnica com editorial."""
     cache = {}
+    official_mode_cache = {}
     for candidate in candidates:
         identity = parse_matter_identity(candidate.get("title", ""))
         candidate["matter_identity"] = None
@@ -425,6 +488,7 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             candidate["matter_summary_source"] = details.get("source")
             if details.get("error"):
                 candidate["matter_summary_error"] = details["error"]
+            validate_candidate_vote_type(candidate, official_mode_cache)
         title = (candidate.get("title") or "").casefold()
         if any(term in title for term in ("prorrogação da sessão", "adiamento do pl", "adiamento da votação")):
             candidate["editorial_classification"] = "procedural_exclude"
@@ -732,6 +796,7 @@ def main() -> int:
             classification == "substantive_review"
             and candidate.get("vote_type") == "nominal"
             and candidate.get("consistency_status") == "match"
+            and candidate.get("vote_type_validation_status") == "match"
         ):
             candidate["alert_status"] = "eligible_for_review"
         else:
@@ -745,9 +810,10 @@ def main() -> int:
         "records": candidates,
         "telegram_sent": False,
         "note": (
-            "Somente votações nominais com placar consistente e matéria identificada com ementa "
-            "substantiva ficam elegíveis para revisão editorial. Procedimentos são excluídos; "
-            "votações simbólicas e registros sem identificação/ementa ficam retidos. "
+            "Somente votações nominais com placar consistente, matéria identificada, ementa "
+            "substantiva e tipo confirmado pelo histórico oficial do SPLegis ficam elegíveis. "
+            "Divergências entre o índice diário e o histórico oficial são retidas como conflito; "
+            "tipos não confirmados também ficam retidos. Procedimentos são excluídos. "
             "Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
         ),
     }
