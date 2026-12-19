@@ -693,7 +693,7 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         result["session_ementas"], result["session_details"]
     )
     result["proposal_detail_ids"] = collect_proposal_ids(
-        result["session_decisions"], result["normalized_voting_records"]
+        result["session_decisions"], result["normalized_voting_records"], limit=50
     )
     result["proposal_details"] = [
         {
