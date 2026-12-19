@@ -270,6 +270,45 @@ def extract_committee_report_metadata(node: ET.Element) -> list[dict]:
                 results.append(item)
     return results
 
+def audit_committee_metadata(records: list[dict]) -> dict:
+    """Aponta metadados repetidos que exigem validação documental independente."""
+    grouped = {}
+    total = 0
+    for matter in records:
+        identity = f'{matter.get("type", "")} {matter.get("number", "")}/{matter.get("year", "")}'
+        for item in matter.get("committee_report_metadata", []):
+            total += 1
+            date_value = item.get("data_parecer_metadata")
+            commission = item.get("commission_code") or item.get("commission") or "?"
+            if not date_value:
+                continue
+            key = (commission, date_value)
+            grouped.setdefault(key, []).append({
+                "matter": identity,
+                "report_number": item.get("report_number"),
+                "report_year": item.get("report_year"),
+                "conclusion": item.get("conclusion_metadata"),
+            })
+    shared = []
+    for (commission, date_value), matters in sorted(grouped.items()):
+        if len(matters) > 1:
+            shared.append({
+                "commission": commission,
+                "shared_metadata_datetime": date_value,
+                "matter_count": len(matters),
+                "matters": matters,
+                "warning": (
+                    "Data/horário repetidos em múltiplas matérias; pode ser lote cadastral. "
+                    "Não comprova reunião ou votação conjunta."
+                ),
+            })
+    return {
+        "metadata_records": total,
+        "shared_timestamps": shared,
+        "note": "Auditoria de consistência dos metadados; coincidência temporal não é prova de deliberação.",
+    }
+
+
 def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
     projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
@@ -404,6 +443,10 @@ def main() -> int:
             report["sources"][label] = {"status": "error", "error": str(exc)}
             report["status"] = "partial"
             print(f"[ERRO] {label}: {exc}")
+
+    report["committee_metadata_audit"] = audit_committee_metadata(
+        report["committee_target_audit"]
+    )
 
     # Diagnóstico das operações JSON de deliberações plenárias e eventos.
     # A documentação distingue essas operações JSON das operações XML; por isso
