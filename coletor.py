@@ -288,6 +288,7 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
     """
     import re
     selected = {}
+    capital_proposituras = []
     for event in events:
         if event["kind"] != "Nova propositura":
             continue
@@ -295,6 +296,12 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
         match = re.search(r"documento\s+(\d+)", event.get("text", ""), re.I)
         if category in ("direto_capital", "homenagem_capital") and match:
             selected[match.group(1)] = category
+            capital_proposituras.append({
+                "key": event.get("key", ""),
+                "date": event.get("date", ""),
+                "classification": category,
+                "text": event.get("text", ""),
+            })
 
     allowed_kinds = {"Deliberação em comissão", "Votação em comissão", "Parecer"}
     filtered = []
@@ -320,6 +327,8 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
         "capital_direct": sum(e.get("capital_classification") == "direto_capital" for e in filtered),
         "capital_homage": sum(e.get("capital_classification") == "homenagem_capital" for e in filtered),
         "excluded_from_telegram": len(events) - len(filtered),
+        "capital_proposituras_detected": len(capital_proposituras),
+        "capital_propositura_candidates": capital_proposituras,
         "included_kinds": sorted(allowed_kinds),
         "criterion": "Somente pareceres, deliberações e votações em comissão com referência explícita à capital ou vínculo identificável com propositura classificada para a capital. Proposituras, tramitações e reuniões isoladas não são enviadas."
     }
