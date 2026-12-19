@@ -36,14 +36,58 @@ SOURCES = {
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
-def inspect_xml(payload: bytes) -> dict:
-    """Inspeciona a estrutura e amostra poucos registros sem manter a árvore inteira."""
+def parse_event_date(value: str):
+    """Converte datas ISO ou brasileiras para data local de São Paulo."""
+    from datetime import date
+    from zoneinfo import ZoneInfo
+    value = (value or "").strip()
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(ZoneInfo("America/Sao_Paulo")).date()
+    except ValueError:
+        pass
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(value[:10], fmt).date()
+        except ValueError:
+            continue
+    return None
+
+RECENT_DATE_FIELDS = {
+    "proposituras": "dtPublicacao",
+    "tramitacao": "data",
+    "deliberacoes_comissoes": "dtReuniao",
+    "reunioes_comissoes": "data",
+    "pareceres": "dtEntrada",
+}
+
+RECENT_KEEP_FIELDS = {
+    "proposituras": ("idDocumento", "ementa", "nroLegislativo", "anoLegislativo", "idNatureza", "dtPublicacao"),
+    "tramitacao": ("idTramitacao", "idProcesso", "descricao", "data", "nrOrdem"),
+    "deliberacoes_comissoes": ("deliberacao", "dtReuniao", "idProcesso", "idReuniao", "nrOrdem"),
+    "reunioes_comissoes": ("situacao", "data", "idComissao", "idPauta", "idReuniao", "presidente", "nrConvocacao", "tipoConvocacao"),
+    "pareceres": ("idParecerGeral", "idDocPrincipal", "tpParecer", "dtEntrada", "nrParecer", "nrAnoParecer", "dsParecer", "idComissao", "siglaComissao", "nmTipoParecer", "idDocumento", "nmArquivo", "caminho"),
+}
+
+def inspect_xml(payload: bytes, source_name: str) -> dict:
+    """Inspeciona estrutura e extrai amostra de eventos recentes em parsing incremental."""
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    cutoff = today - timedelta(days=2)
+    date_field = RECENT_DATE_FIELDS.get(source_name)
+    keep_fields = RECENT_KEEP_FIELDS.get(source_name, ())
     depth = 0
     root_tag = None
     record_tag = None
     record_count = 0
     sample_fields = []
     sample_records = []
+    recent_records = []
     for event, elem in ET.iterparse(io.BytesIO(payload), events=("start", "end")):
         if event == "start":
             depth += 1
@@ -54,18 +98,32 @@ def inspect_xml(payload: bytes) -> dict:
             continue
         if depth == 2:
             record_count += 1
+            children = {child.tag: (child.text or "").strip() for child in list(elem)}
             if not sample_fields:
-                sample_fields = [child.tag for child in list(elem)]
+                sample_fields = list(children)
             if len(sample_records) < 2:
-                sample_records.append({
-                    child.tag: (child.text or "").strip()[:300]
-                    for child in list(elem)
-                })
+                sample_records.append({k: v[:300] for k, v in children.items()})
+            if date_field:
+                event_date = parse_event_date(children.get(date_field, ""))
+                if event_date and event_date >= cutoff:
+                    recent_records.append({
+                        key: children.get(key, "")[:600]
+                        for key in keep_fields
+                    })
             elem.clear()
         depth -= 1
-    return {"xml_root": root_tag, "xml_record_tag": record_tag,
-            "xml_record_count": record_count, "xml_sample_fields": sample_fields,
-            "xml_sample_records": sample_records}
+    recent_records.sort(
+        key=lambda item: parse_event_date(item.get(date_field, "")) or cutoff,
+        reverse=True,
+    )
+    return {
+        "xml_root": root_tag, "xml_record_tag": record_tag,
+        "xml_record_count": record_count, "xml_sample_fields": sample_fields,
+        "xml_sample_records": sample_records,
+        "recent_window_start": cutoff.isoformat(),
+        "recent_event_count": len(recent_records),
+        "recent_event_samples": recent_records[:100],
+    }
 
 def fetch(name: str, url: str) -> dict:
     started = time.monotonic()
@@ -79,7 +137,7 @@ def fetch(name: str, url: str) -> dict:
     if not payload:
         raise RuntimeError("Resposta vazia")
     # Os recursos publicados como XML devem ser XML bem-formado.
-    schema = inspect_xml(payload)
+    schema = inspect_xml(payload, name)
     digest = hashlib.sha256(payload).hexdigest()
     folder = RAW / name
     folder.mkdir(parents=True, exist_ok=True)
