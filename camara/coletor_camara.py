@@ -232,16 +232,15 @@ def xml_to_data(node: ET.Element):
 
 
 def extract_committee_report_metadata(node: ET.Element) -> list[dict]:
-    """Extrai metadados de relatoria/parecer sem tratá-los como prova de votação.
-
-    DataParecer e Conclusao podem estar desatualizados ou representar campos
-    cadastrais. A confirmação de deliberação exige histórico/certidão oficial.
-    """
+    """Extrai metadados aninhados de relatoria/parecer sem presumir votação."""
     results = []
-    for parent in list(node):
-        if local_name(parent.tag).lower() != "comissoes":
+    seen = set()
+    # No XML do serviço, Comissoes fica aninhado em
+    # Encaminhamentos/Encaminhamento, não diretamente em Projeto.
+    for commissions_node in node.iter():
+        if local_name(commissions_node.tag).lower() != "comissoes":
             continue
-        for commission in list(parent):
+        for commission in list(commissions_node):
             if local_name(commission.tag).lower() != "comissao":
                 continue
             report_node = next(
@@ -249,10 +248,11 @@ def extract_committee_report_metadata(node: ET.Element) -> list[dict]:
                  if local_name(child.tag).lower() == "relatorio"),
                 None,
             )
-            results.append({
+            item = {
                 "commission": child_text(commission, "NomeCompleto")
                     or child_text(commission, "Nome"),
-                "rapporteur": child_text(commission, "Relator"),
+                "commission_code": child_text(commission, "Nome") or None,
+                "rapporteur": child_text(commission, "Relator") or None,
                 "data_parecer_metadata": child_text(commission, "DataParecer") or None,
                 "conclusion_metadata": child_text(commission, "Conclusao") or None,
                 "report_number": child_text(report_node, "Numero") if report_node is not None else None,
@@ -263,9 +263,12 @@ def extract_committee_report_metadata(node: ET.Element) -> list[dict]:
                     "Metadados do serviço de reuniões; não comprovam, isoladamente, "
                     "reunião, deliberação, publicação ou resultado de votação."
                 ),
-            })
+            }
+            identity = (item["commission_code"], item["report_number"], item["report_year"])
+            if identity not in seen:
+                seen.add(identity)
+                results.append(item)
     return results
-
 
 def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
