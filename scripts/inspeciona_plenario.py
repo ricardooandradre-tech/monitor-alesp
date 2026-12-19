@@ -495,7 +495,7 @@ def summarize_session_vote_coverage(session_details: list[dict],
 
 def extract_session_decisions(session_ementas: list[dict],
                               session_details: list[dict] | None = None) -> list[dict]:
-    """Extrai resultados de votação registrados nas ementas oficiais das sessões."""
+    """Extrai cada resultado de votação sem incorporar referências de outras frases."""
     from html import unescape
     titles = {}
     for response in session_details or []:
@@ -506,28 +506,37 @@ def extract_session_decisions(session_ementas: list[dict],
     proposal_pattern = re.compile(
         r'<a[^>]+href="/propositura/(\d+)"[^>]*>(.*?)</a>', re.I | re.S
     )
+    action_pattern = re.compile(r"\bcoloca em votação\b", re.I)
+    outcome_pattern = re.compile(
+        r"\bdeclara\s+(aprovad[oa]s?|rejeitad[oa]s?)\b", re.I
+    )
     for response in session_ementas:
         rows = response.get("payload") or []
         if not isinstance(rows, list):
             continue
         for row in rows:
             raw = row.get("ementa") or ""
-            for segment in re.split(r"(?i)(?=\bcoloca em votação\b)", raw):
-                if not re.match(r"(?i)^\s*coloca em votação\b", segment):
-                    continue
-                segment = segment.strip()
+            matches = list(action_pattern.finditer(raw))
+            for index, action in enumerate(matches):
+                start = action.start()
+                end = matches[index + 1].start() if index + 1 < len(matches) else len(raw)
+                period = re.search(r"\.(?=\s|$|<)", raw[start:end])
+                if period:
+                    end = start + period.end()
+                segment = raw[start:end].strip()
                 plain = unescape(re.sub(r"<[^>]+>", " ", segment))
                 plain = " ".join(plain.split())
-                outcome_match = re.search(
-                    r"\bdeclara\s+(aprovad[oa]s?|rejeitad[oa]s?)\b",
-                    plain, re.I
-                )
+                outcome_match = outcome_pattern.search(plain)
                 if not outcome_match:
                     continue
+                # Matérias declaradas prejudicadas não são o objeto aprovado/rejeitado.
+                proposal_segment = re.split(
+                    r"(?i),?\s*restando\s+prejudicad[oa]s?\b", segment, maxsplit=1
+                )[0]
                 proposals = [
                     {"proposal_id": int(pid),
                      "reference": " ".join(unescape(label).split())}
-                    for pid, label in proposal_pattern.findall(segment)
+                    for pid, label in proposal_pattern.findall(proposal_segment)
                 ]
                 normalized_outcome = outcome_match.group(1).lower()
                 procedural = bool(re.search(
