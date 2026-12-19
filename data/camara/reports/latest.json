@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T14:37:18.289563-03:00",
+  "collected_at": "2026-12-19T14:41:50.309061-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7260,6 +7260,11 @@
         "matter_summary_status": "not_applicable",
         "editorial_classification": "procedural_exclude",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "Votação Nominal para Prorrogação da sessão por 240 min",
           "ementa": null,
@@ -7568,6 +7573,12 @@
         "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_second_discussion",
+        "editorial_priority": {
+          "level": "high",
+          "reason": "Altera a Lei Orgânica quanto à denominação da Guarda Civil Metropolitana para Polícia Municipal.",
+          "review_status": "preliminarily_reviewed",
+          "tracking_bucket": "track_post_approval"
+        },
         "message_preview": {
           "heading": "PLO 7/2026",
           "ementa": "Altera o art. 88 da Lei Orgânica do Município de São Paulo para adequar a denominação da Guarda Civil Metropolitana à nomenclatura de Polícia Municipal de São Paulo, nos termos do art. 144 da Constituição Federal, e dá outras providências.",
@@ -7870,6 +7881,12 @@
         "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_first_discussion_not_final",
+        "editorial_priority": {
+          "level": "high",
+          "reason": "Altera alinhamentos viários da Operação Urbana Consorciada Água Espraiada; acompanhar tramitação, pois a aprovação registrada é apenas em primeira discussão.",
+          "review_status": "preliminarily_reviewed",
+          "tracking_bucket": "monitor_until_second_discussion"
+        },
         "message_preview": {
           "heading": "PL 886/2026",
           "ementa": "Aprova novos alinhamentos viários para o perímetro da Operação Urbana Consorciada Água Espraiada, revoga parcialmente os alinhamentos de que trata a Lei nº 13.260, de 28 de dezembro de 2001, revoga os alinhamentos constantes das plantas que especifica e revoga a Lei nº 8.796, de 4 de outubro de 1978.",
@@ -8158,6 +8175,11 @@
         "vote_type_validation_status": "source_conflict",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_second_discussion",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 859/2026",
           "ementa": "Institui a sindicância da vida pregressa como requisito para provimento dos cargos efetivos de nivel superior da Câmara Municipal de São Paulo; dispõe sobre requisitos para designação das funções gratificadas que especifica; prevê a extinção de benefício do art. 9º da Lei nº 18.208, de 19 de dezembro de 2024.",
@@ -8461,6 +8483,12 @@
         "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_second_discussion",
+        "editorial_priority": {
+          "level": "high",
+          "reason": "Estabelece investigação de vida pregressa como etapa de concursos para carreiras municipais.",
+          "review_status": "preliminarily_reviewed",
+          "tracking_bucket": "track_post_approval"
+        },
         "message_preview": {
           "heading": "PL 806/2026",
           "ementa": "Institui a sindicância de vida pregressa como etapa eliminatória nos concursos para provimento dos cargos das carreiras de Procurador do Município, Auditor-Fiscal Tributário Municipal, Auditor Municipal de Controle Interno e Fiscal de Posturas Municipais, regidas pelas Leis nº 10.182, de 30 de outubro de 1986, nº 15.510, de 20 de dezembro de 2011, nº 16.193, de 5 de maio de 2015, e nº 17.913, de 17 de fevereiro de 2023, respectivamente.",
@@ -8720,6 +8748,11 @@
         "matter_summary_status": "not_applicable",
         "editorial_classification": "pending_identity_or_summary",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "Votação Nominal para DOCREC 979 /2026 , do TCM",
           "ementa": null,
@@ -8780,6 +8813,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 873/2026",
           "ementa": "Altera a Lei nº 13.614, de 2 de julho de 2003, para estabelecer medidas de prevenção de danos e de interferências entre redes e equipamentos de infraestrutura urbana durante a execução de obras e\r\nserviços em vias públicas municipais, e dá outras providências.",
@@ -8837,6 +8875,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 817/2026",
           "ementa": "Institui o Sistema Municipal de Cultura de São Paulo – SMC-SP, nos termos do art. 216-A da Constituição Federal e da Lei Federal nº 14.835, de 4 de abril de 2024, e dá outras providências.",
@@ -8881,6 +8924,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PR 7/2011",
           "ementa": "ALTERA DISPOSIÇÃO DA RESOLUÇÃO Nº 2, DE 26 DE ABRIL DE 1991, ACERCA DA PRECEDÊNCIA DAS PROPOSIÇÕES APRESENTADAS, E DÁ OUTRAS PROVIDÊNCIAS.",
@@ -8938,6 +8986,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 531/2023",
           "ementa": "Denomina o espaço público inominado “Praça Luiz Gonzaga Galdino”, situado no Bairro Vila Silvia – Subprefeitura Penha, e dá outras providências",
@@ -8989,6 +9042,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 293/2025",
           "ementa": "Institui a Política Municipal de Cuidados.",
@@ -9273,6 +9331,12 @@
         "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_first_discussion_not_final",
+        "editorial_priority": {
+          "level": "medium_high",
+          "reason": "Regula comercialização e consumo de bebidas alcoólicas em estádios e arenas; aprovação registrada apenas em primeira discussão.",
+          "review_status": "preliminarily_reviewed",
+          "tracking_bucket": "monitor_until_second_discussion"
+        },
         "message_preview": {
           "heading": "PL 163/2026",
           "ementa": "Dispõe sobre o fomento ao turismo da cidade de São Paulo pela autorização da comercialização e  consumo de bebidas alcoólicas em estádios e arenas esportivas no Município de São Paulo.",
@@ -9560,6 +9624,12 @@
         "vote_type_validation_status": "match",
         "editorial_classification": "substantive_review",
         "approval_stage": "approved_in_first_discussion_not_final",
+        "editorial_priority": {
+          "level": "medium",
+          "reason": "Altera parâmetros para construção de jiraus no Código de Obras; aprovação registrada apenas em primeira discussão.",
+          "review_status": "preliminarily_reviewed",
+          "tracking_bucket": "monitor_until_second_discussion"
+        },
         "message_preview": {
           "heading": "PL 948/2025",
           "ementa": "Altera o Código de Obras e Edificações do Município de São Paulo (Lei nº 16.642/2017 e Decreto nº 57.776/2017) para redefinir parâmetros de utilização de jiraus, ampliando a ocupação máxima permitida para 70% da área do compartimento e fixando o pé-direito máximo em 2,40m.",
@@ -9823,6 +9893,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "procedural_exclude",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 861/2026",
           "ementa": "Autoriza a alienação, por meio de licitação, da área pública municipal localizada na Rua Comendador Nestor Pereira, nº 33, Bairro do Canindé, bem como a concessão de área pública municipal situada no mesmo bairro.",
@@ -9870,6 +9945,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 736/2025",
           "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir, no Calendário de Eventos da Cidade de São Paulo, o dia do Jornalista Esportivo, a ser comemorado anualmente no dia 16 de Junho e dá outras providências.",
@@ -9914,6 +9994,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 857/2025",
           "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir “O Dia do Perito Judicial”, no Calendário de Eventos do Município de São Paulo, e dá outras providências.",
@@ -9958,6 +10043,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 1288/2025",
           "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007 para incluir no Calendário de Eventos da Cidade de São Paulo, a “Semana Municipal de Conscientização sobre os Direitos e os Bons-Tratos Animais” e dá outras providências.",
@@ -10015,6 +10105,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 94/2025",
           "ementa": "Institui aulas de Libras no ambiente escolar no âmbito do Município de São Paulo e dá outras providências.",
@@ -10059,6 +10154,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 608/2025",
           "ementa": "Institui o Dia Municipal de Conscientização sobre o Climatério, Perimenopausa e Menopausa.",
@@ -10110,6 +10210,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 740/2025",
           "ementa": "Cria a Rede Municipal de Cursinhos Populares no Município de São Paulo, institui o Comitê Intersetorial da Rede Municipal de Cursinhos Populares e dá outras providências.",
@@ -10154,6 +10259,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 949/2025",
           "ementa": "Altera a Lei nº 14.485 de 19 de julho de 2007, para incluir no Calendário de Eventos da cidade de São Paulo “Dia Municipal de Conscientização Sobre o Uso Racional de Plástico”, a ser celebrado anualmente no dia 05 de junho.",
@@ -10198,6 +10308,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 996/2025",
           "ementa": "Altera a Lei n° 14.485, de 19 de julho de 2007, para incluir no Calendário Oficial do Município de São Paulo, o \"Mês do Fevereiro Laranja e Roxo\", a ser comemorado anualmente no mês de fevereiro.",
@@ -10249,6 +10364,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 267/2016",
           "ementa": "DISPÕE A RESPEITO DO PROGRAMA DE VACINAÇÃO DOS PROFISSIONAIS DA EDUCAÇÃO PÚBLICA MUNICIPAL, E DÁ OUTRAS PROVIDÊNCIAS.",
@@ -10300,6 +10420,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 989/2025",
           "ementa": "Denomina o Centro de Educação Infantil (CEI) Parque São Rafael II, localizada na Rua Senador Filinto Muller, Parque São Rafael 391-no Município de São Paulo, como “CEI Beth Carvalho”.",
@@ -10351,6 +10476,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 469/2022",
           "ementa": "Dispõe sobre a criação do Hospital Público Veterinário de Parelheiros.",
@@ -10402,6 +10532,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 460/2024",
           "ementa": "Propõe nomeação do espaço público inominado, como Biblioteca Maria Pereira de Holanda integrado ao complexo CEU Parque do Carmo- João Cândido (Almirante Negro) Situado na Rua Guerra de Aguiar, 63-237 Jardim Nossa Senhora do Carmo, São Paulo- SP 08.270-000",
@@ -10453,6 +10588,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 701/2025",
           "ementa": "Autoriza o Poder Executivo a utilizar imagens captadas pelo sistema SmartSampa para aplicação de multas por descarte irregular de resíduos sólidos a partir da identificação da placa do veículo infrator, no âmbito do Município de São Paulo.",
@@ -10504,6 +10644,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 347/2026",
           "ementa": "Autoriza o Poder Executivo a instituir o Programa de Apoio ao Deslocamento Comunitário em Situações de Velório no Município de São Paulo, e dá outras providências.",
@@ -10555,6 +10700,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 356/2026",
           "ementa": "Dispõe sobre a criação de medidas de proteção social, renegociação e readequação de débitos no âmbito dos programas habitacionais vinculados ao Sistema de Parceria para Desenvolvimento Habitacional – SPDA na cidade de São Paulo e, e dá outras providências.",
@@ -10606,6 +10756,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 448/2026",
           "ementa": "Institui o Selo de Identificação Veicular da Pessoa com Diabetes no Município de São Paulo e dá outras providências.",
@@ -10657,6 +10812,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 613/2026",
           "ementa": "Acrescenta o nome Professora Lia Felberg à EMEI Pedroso de Moraes, e dá outras providências.",
@@ -10708,6 +10868,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 615/2026",
           "ementa": "Denomina como Rubens Crispim Jr. o logradouro público inominado localizado entre as  Ruas João Fraissat e Armando Brussolo e dá outras providências.",
@@ -10752,6 +10917,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 645/2026",
           "ementa": "Altera a Lei nº 14.485, de 19 de julho de 2007, para incluir no Calendário de Eventos da Cidade de São Paulo a Semana Comemorativa de início do evento “Casa Cor”, a ser realizada anualmente na primeira semana de junho.",
@@ -10803,6 +10973,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 673/2026",
           "ementa": "Cria o Quadrilátero do Rock Nacional no bairro da Pompéia e dá outras providências.",
@@ -10854,6 +11029,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 826/2026",
           "ementa": "Estabelece diretrizes para a implantação de Unidades Digitais de Saúde na rede municipal de saúde, no âmbito da telemedicina disciplinada pela Lei nº 17.718, de 23 de novembro de 2021.",
@@ -10898,6 +11078,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PR 9/2026",
           "ementa": "Dispõe sobre a criação da Frente Parlamentar Cristã no âmbito da Câmara Municipal de São Paulo e dá outras providências.",
@@ -10942,6 +11127,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PR 25/2026",
           "ementa": "Institui o Programa \"Corre com a Câmara\", destinado à realização de corridas de rua promovidas pela Câmara Municipal de São Paulo, e dá outras providências.",
@@ -10986,6 +11176,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 121/2025",
           "ementa": "Fica revogado o Decreto Legislativo nº 4 de 18 de março de 2015, que dispõe sobre a concessão da Honraria do Titulo de Cidadão Paulistano a João Teixeira de Faria “João de Deus”, e dá outras providências.",
@@ -11030,6 +11225,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 55/2026",
           "ementa": "Concede a honraria Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Excelentíssimo Senhor Carlos Nobre.",
@@ -11074,6 +11274,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 79/2026",
           "ementa": "Dispõe sobre a outorga da Salva de Prata à Secretaria Municipal de Segurança Urbana pelo Programa Smart Sampa e dá outras providências.",
@@ -11118,6 +11323,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 83/2026",
           "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo à Profª Débora Denise Dias Garofalo e dá outras providências.",
@@ -11162,6 +11372,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 132/2026",
           "ementa": "Dispõe sobre a outorga da Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Sr. Levi Nantes de Santiago e dá outras providências.",
@@ -11206,6 +11421,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 135/2026",
           "ementa": "Concede a Medalha Anchieta e o Diploma de Gratidão da Cidade de São Paulo ao Senhor Ricardo de Almeida e dá outras providências.",
@@ -11250,6 +11470,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 136/2026",
           "ementa": "Concede a honraria Salva de Prata ao Grupo Espártaco.",
@@ -11294,6 +11519,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PDL 137/2026",
           "ementa": "Dispõe sobre a outorga da Medalha Anchieta e Diploma de Gratidão ao Sr. Arnaldo Costa Vargas e dá outras providências.",
@@ -11345,6 +11575,11 @@
         "vote_type_validation_status": "unverified",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 604/2026",
           "ementa": "Institui o Programa Municipal de Desenvolvimento da Leitura, da Escrita e da Argumentação no âmbito da Rede Municipal\r\nde Ensino, cria a Semana Municipal da Leitura e da Escrita e dá outras providências.",
@@ -11670,6 +11905,11 @@
         "vote_type_validation_status": "source_conflict",
         "editorial_classification": "substantive_review",
         "approval_stage": "stage_unverified",
+        "editorial_priority": {
+          "level": "unreviewed",
+          "reason": "Sem prioridade editorial previamente revisada; requer avaliação humana.",
+          "review_status": "pending_editorial_review"
+        },
         "message_preview": {
           "heading": "PL 752/2026",
           "ementa": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
@@ -11688,6 +11928,18 @@
         }
       }
     ],
+    "editorial_priority_summary": {
+      "high": 3,
+      "medium_high": 1,
+      "medium": 1,
+      "unreviewed": 0,
+      "tracking_buckets": {
+        "monitor_until_second_discussion": 3,
+        "track_post_approval": 2,
+        "phase_unverified": 0
+      },
+      "note": "Prioridade editorial preliminar baseada em revisão humana pontual; não é juízo definitivo de mérito nem autorização de envio."
+    },
     "telegram_sent": false,
     "note": "Somente votações nominais com placar consistente, matéria identificada, ementa substantiva e tipo confirmado pelo histórico oficial do SPLegis ficam elegíveis. Divergências entre o índice diário e o histórico oficial são retidas como conflito; tipos não confirmados também ficam retidos. Procedimentos são excluídos. Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
   }
