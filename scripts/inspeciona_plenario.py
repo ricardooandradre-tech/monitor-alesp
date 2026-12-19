@@ -558,6 +558,32 @@ def extract_session_decisions(session_ementas: list[dict],
                     "nominal_individual_votes_available": False,
                 })
     return decisions
+
+def collect_proposal_ids(session_decisions: list[dict],
+                         normalized_voting_records: list[dict] | None = None,
+                         limit: int = 12) -> list[int]:
+    """Deduplica IDs de proposituras para consultar detalhes oficiais sem excesso de requisições."""
+    ids = []
+    seen = set()
+    sources = [session_decisions or [], normalized_voting_records or []]
+    for records in sources:
+        for record in records:
+            candidates = record.get("proposals", []) if "proposals" in record else []
+            if record.get("proposal_id") is not None:
+                candidates = [*candidates, {"proposal_id": record["proposal_id"]}]
+            for candidate in candidates:
+                value = candidate.get("proposal_id")
+                try:
+                    proposal_id = int(value)
+                except (TypeError, ValueError):
+                    continue
+                if proposal_id not in seen:
+                    seen.add(proposal_id)
+                    ids.append(proposal_id)
+                    if len(ids) >= limit:
+                        return ids
+    return ids
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
@@ -618,6 +644,16 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
     result["session_decisions"] = extract_session_decisions(
         result["session_ementas"], result["session_details"]
     )
+    result["proposal_detail_ids"] = collect_proposal_ids(
+        result["session_decisions"], result["normalized_voting_records"]
+    )
+    result["proposal_details"] = [
+        {
+            "proposal_id": proposal_id,
+            **fetch_json_probe(host + f"/documento/detalhes/{proposal_id}")
+        }
+        for proposal_id in result["proposal_detail_ids"]
+    ]
     result["coverage_summary"] = summarize_session_vote_coverage(
         result["session_details"], result["session_votes"],
         result["voting_documents"]
@@ -639,7 +675,7 @@ def inspect() -> dict:
     chunk_urls = []
     for bundle in bundles:
         for path in bundle.get("referenced_js", []):
-            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view", "processo-view", "documento-view")):
+            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view", "processo-view", "documento-view", "topo-da-pesquisa")):
                 url = urljoin(BASE + "/legis-web-files/", path.split("/")[-1])
                 if url not in seen:
                     seen.add(url)
