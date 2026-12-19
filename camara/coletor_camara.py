@@ -442,13 +442,28 @@ def validate_candidate_vote_type(candidate: dict, cache: dict) -> None:
     session = parts[3] if len(parts) >= 5 else ""
     matched = [item for item in official.get("modes", [])
                if item.get("date") == date_text and item.get("session") == session]
-    if len(matched) != 1:
+    # SPLegis pode repetir o mesmo evento no histórico. Remover apenas
+    # duplicatas exatas; tipos distintos para a mesma sessão/data são conflito.
+    unique = {
+        (item.get("discussion"), item.get("session"), item.get("date"), item.get("vote_type"))
+        for item in matched
+    }
+    matched = [
+        {"discussion": phase, "session": sess, "date": day, "vote_type": mode}
+        for phase, sess, day, mode in sorted(unique)
+    ]
+    candidate["official_voting_modes_for_event"] = matched
+    if not matched:
         candidate["vote_type_validation_status"] = "unverified"
         return
-    candidate["official_vote_type"] = matched[0]["vote_type"]
-    candidate["official_vote_phase"] = matched[0]["discussion"]
+    official_types = {item["vote_type"] for item in matched}
+    if len(official_types) > 1:
+        candidate["vote_type_validation_status"] = "source_conflict"
+        return
+    candidate["official_vote_type"] = next(iter(official_types))
+    candidate["official_vote_phase"] = ", ".join(sorted({item["discussion"] for item in matched}))
     candidate["vote_type_validation_status"] = (
-        "match" if matched[0]["vote_type"] == index_type else "source_conflict"
+        "match" if candidate["official_vote_type"] == index_type else "source_conflict"
     )
 
 
