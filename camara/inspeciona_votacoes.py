@@ -1,81 +1,75 @@
 #!/usr/bin/env python3
-"""Inspeciona HTML, atributos e scripts da página pública de votações."""
+"""Inspeciona arquivos diários da fonte oficial de votações da CMSP."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from pathlib import Path
+from urllib.parse import urljoin
 import json
 import re
 
-URL = "https://splegispdarmazenamento.blob.core.windows.net/containersip/Votacoes.html"
+BASE = "https://splegispdarmazenamento.blob.core.windows.net/containersip/"
+PAGE = urljoin(BASE, "Votacoes.html")
+DATE = "17_12_2026"
 
-class Inspector(HTMLParser):
+class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.elements = []
-        self.script_sources = []
-        self.inline_scripts = []
-        self._anchor = None
-        self._script = None
-
+        self.items = []
+        self.current = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "a":
-            self._anchor = {"tag": tag, "attrs": a, "text": ""}
-        if tag == "script":
-            if a.get("src"):
-                self.script_sources.append(a["src"])
-            else:
-                self._script = []
-        if tag in ("a", "li", "div", "ul", "button", "input"):
-            selected = {k: v for k, v in a.items()
-                        if k in ("id", "class", "href", "onclick", "data-id",
-                                 "data-url", "data-file", "role", "title")}
-            if selected and len(self.elements) < 250:
-                self.elements.append({"tag": tag, "attrs": selected})
-
-    def handle_endtag(self, tag):
-        if tag == "a" and self._anchor is not None:
-            self.elements.append(self._anchor)
-            self._anchor = None
-        if tag == "script" and self._script is not None:
-            self.inline_scripts.append("".join(self._script))
-            self._script = None
-
+            self.current = {"tag": tag, "attrs": a, "text": ""}
+        elif tag in ("iframe", "object", "embed", "source"):
+            self.items.append({"tag": tag, "attrs": a})
     def handle_data(self, data):
-        if self._anchor is not None:
-            self._anchor["text"] += data.strip()[:200]
-        if self._script is not None:
-            self._script.append(data)
+        if self.current is not None:
+            self.current["text"] += data.strip()[:300]
+    def handle_endtag(self, tag):
+        if tag == "a" and self.current is not None:
+            self.items.append(self.current)
+            self.current = None
 
-req = Request(URL, headers={"User-Agent": "Monitor-Legislativo-SP/0.1"})
-with urlopen(req, timeout=60) as response:
-    raw = response.read()
+def get(url):
+    req = Request(url, headers={"User-Agent": "Monitor-Legislativo-SP/0.1"})
+    with urlopen(req, timeout=60) as response:
+        return response.read()
+
+raw = get(PAGE)
 html = raw.decode("utf-8-sig", errors="replace")
-parser = Inspector()
-parser.feed(html)
+daily_name = f"VOTACOES_{DATE}.html"
+daily_url = urljoin(BASE, daily_name)
+daily_raw = get(daily_url)
+daily_html = daily_raw.decode("utf-8-sig", errors="replace")
+parser = Parser()
+parser.feed(daily_html)
 
-patterns = (r"(?i).{0,180}\.xml.{0,220}",
-            r"(?i).{0,180}(?:ajax|jstree|treeview|download|arquivo|votacao).{0,220}",
-            r"(?i).{0,180}(?:\.ashx|\.asmx|\.json|\.zip).{0,220}")
-snippets = []
-for pattern in patterns:
-    for match in re.finditer(pattern, html):
-        snippet = re.sub(r"\s+", " ", match.group(0)).strip()
-        if snippet not in snippets:
-            snippets.append(snippet)
-        if len(snippets) >= 120:
-            break
+# Captura referências explícitas a documentos e recursos no HTML diário.
+resource_patterns = [
+    r'(?i)[^"\']+\.xml(?:\?[^"\']*)?',
+    r'(?i)[^"\']+\.pdf(?:\?[^"\']*)?',
+    r'(?i)[^"\']+\.(?:zip|json|ashx|asmx)(?:\?[^"\']*)?',
+]
+matches = []
+for pattern in resource_patterns:
+    matches.extend(re.findall(pattern, daily_html))
+
+scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', html, flags=re.I)
+script_urls = [urljoin(PAGE, x) for x in scripts]
+sip3_url = next((u for u in script_urls if u.lower().endswith("sip3.js")), None)
+sip3_text = get(sip3_url).decode("utf-8-sig", errors="replace") if sip3_url else ""
 
 out = {
-    "url": URL,
-    "http_bytes": len(raw),
-    "script_sources": parser.script_sources,
-    "inline_script_count": len(parser.inline_scripts),
-    "inline_script_excerpt": [x[:5000] for x in parser.inline_scripts if x.strip()][:12],
-    "interesting_elements": parser.elements[:250],
-    "resource_snippets": snippets[:120],
+    "page_url": PAGE,
+    "daily_url": daily_url,
+    "daily_bytes": len(daily_raw),
+    "daily_html_excerpt": daily_html[:20000],
+    "daily_links": parser.items[:500],
+    "resource_matches": matches[:300],
+    "sip3_url": sip3_url,
+    "sip3_excerpt": sip3_text[:30000],
 }
-path = Path("data/camara/raw/votacoes_page_inspection.json")
+path = Path("data/camara/raw/votacoes_daily_inspection.json")
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps(out, ensure_ascii=False, indent=2)[:30000])
+print(json.dumps(out, ensure_ascii=False, indent=2)[:40000])
