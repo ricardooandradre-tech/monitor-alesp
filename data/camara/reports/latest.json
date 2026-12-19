@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T14:47:33.081875-03:00",
+  "collected_at": "2026-12-19T14:49:24.285572-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -7044,7 +7044,8 @@
   "matter_tracking": {
     "tracked_matters": 5,
     "status_counts": {
-      "awaiting_second_discussion": 5
+      "second_discussion_approved": 2,
+      "awaiting_second_discussion": 3
     },
     "transitions_detected": [],
     "state_file": "data/camara/state/tracked_matters.json",
@@ -7603,10 +7604,10 @@
           },
           "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3352.html",
           "editorial_priority": "high",
-          "tracking_status": "awaiting_second_discussion",
+          "tracking_status": "second_discussion_approved",
           "tracking_transition": null
         },
-        "tracking_status": "awaiting_second_discussion",
+        "tracking_status": "second_discussion_approved",
         "tracking_transition": null
       },
       {
@@ -8523,10 +8524,10 @@
           },
           "source_url": "https://splegispdarmazenamento.blob.core.windows.net/containersip/VOTACOES_16_12_2026_Extraordin%C3%A1ria_104_Nominal_3357.html",
           "editorial_priority": "high",
-          "tracking_status": "awaiting_second_discussion",
+          "tracking_status": "second_discussion_approved",
           "tracking_transition": null
         },
-        "tracking_status": "awaiting_second_discussion",
+        "tracking_status": "second_discussion_approved",
         "tracking_transition": null
       },
       {
