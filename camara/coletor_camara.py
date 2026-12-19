@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Coleta exploratória dos dados legislativos oficiais da Câmara Municipal de SP.
+
+Esta primeira etapa valida os serviços e seus formatos. Não envia alertas ao
+Telegram até que datas, resultados e identificadores sejam validados.
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BASE = "https://splegisws.saopaulo.sp.leg.br/ws/ws2.asmx"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "camara" / "raw"
+REPORTS = ROOT / "data" / "camara" / "reports"
+TZ = ZoneInfo("America/Sao_Paulo")
+HEADERS = {"User-Agent": "Monitor-Legislativo-SP/0.1 (public-interest open-data monitor)"}
+
+
+def fetch_xml(method: str, params: dict[str, str]) -> bytes:
+    query = urllib.parse.urlencode(params)
+    url = f"{BASE}/{method}?{query}"
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=90) as response:
+        payload = response.read()
+    if not payload:
+        raise RuntimeError(f"{method}: resposta vazia")
+    ET.fromstring(payload)
+    return payload
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def child_text(node: ET.Element, name: str) -> str:
+    for child in list(node):
+        if local_name(child.tag).lower() == name.lower():
+            return (child.text or "").strip()
+    return ""
+
+
+def parse_sessions(payload: bytes, cutoff, today) -> list[dict]:
+    root = ET.fromstring(payload)
+    items = []
+    for node in root.iter():
+        if local_name(node.tag).lower() not in {"pauta", "pautaplenaria"}:
+            continue
+        date_text = child_text(node, "Data")
+        parsed = None
+        if date_text:
+            try:
+                parsed = datetime.fromisoformat(date_text.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=TZ)
+                parsed = parsed.astimezone(TZ).date()
+            except ValueError:
+                try:
+                    parsed = datetime.strptime(date_text[:10], "%Y-%m-%d").date()
+                except ValueError:
+                    pass
+        if parsed and cutoff <= parsed <= today:
+            items.append({
+                "key": child_text(node, "Chave"),
+                "session": child_text(node, "Sessao"),
+                "date": parsed.isoformat(),
+                "status": child_text(node, "Status"),
+                "speakers": child_text(node, "Oradores"),
+            })
+    # Remove duplicidades ocasionadas por elementos XML aninhados.
+    unique = {x["key"] or f'{x["date"]}:{x["session"]}': x for x in items}
+    return sorted(unique.values(), key=lambda x: (x["date"], x["session"]))
+
+
+def summarize_projects(payload: bytes) -> dict:
+    root = ET.fromstring(payload)
+    projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
+    samples = []
+    for node in projects[:5]:
+        samples.append({
+            "type": child_text(node, "Tipo"),
+            "number": child_text(node, "Numero"),
+            "year": child_text(node, "Ano"),
+            "key": child_text(node, "Chave"),
+            "summary": child_text(node, "Ementa")[:500],
+            "phase": child_text(node, "Fase"),
+            "phase_at_date": child_text(node, "FaseNaData"),
+            "deliberations": [
+                (child.text or "").strip()
+                for parent in list(node)
+                if local_name(parent.tag).lower() == "deliberacoes"
+                for child in list(parent)
+                if local_name(child.tag).lower() == "deliberacao"
+            ],
+        })
+    return {"project_count": len(projects), "samples": samples}
+
+
+def main() -> int:
+    today = datetime.now(TZ).date()
+    cutoff = today - timedelta(days=2)
+    year = os.getenv("CAMARA_TARGET_YEAR", "").strip() or str(today.year)
+    RAW.mkdir(parents=True, exist_ok=True)
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    report = {
+        "collected_at": datetime.now(TZ).isoformat(),
+        "year": year,
+        "window_start": cutoff.isoformat(),
+        "sources": {},
+        "recent_sessions": [],
+        "committee_project_count": 0,
+        "committee_samples": [],
+        "status": "ok",
+        "telegram_sent": False,
+        "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
+    }
+
+    try:
+        payload = fetch_xml("PautasSessoesPlenarias", {"Ano": year})
+        (RAW / f"pautas_sessoes_{year}.xml").write_bytes(payload)
+        sessions = parse_sessions(payload, cutoff, today)
+        report["recent_sessions"] = sessions
+        report["sources"]["pautas_sessoes_plenarias"] = {
+            "status": "ok", "bytes": len(payload), "recent_sessions": len(sessions)
+        }
+        print(f"[OK] PautasSessoesPlenarias: {len(sessions)} sessões na janela")
+    except Exception as exc:
+        report["sources"]["pautas_sessoes_plenarias"] = {"status": "error", "error": str(exc)}
+        report["status"] = "partial"
+        print(f"[ERRO] PautasSessoesPlenarias: {exc}")
+
+    for kind in ("PL", "PLO", "PDL", "PR"):
+        name = f"ProjetosReunioesDeComissao_{kind}"
+        try:
+            payload = fetch_xml("ProjetosReunioesDeComissao", {"ano": year, "tipo": kind})
+            (RAW / f"reunioes_comissao_{year}_{kind}.xml").write_bytes(payload)
+            summary = summarize_projects(payload)
+            report["committee_project_count"] += summary["project_count"]
+            report["committee_samples"].extend(summary["samples"])
+            report["sources"][name] = {
+                "status": "ok", "bytes": len(payload),
+                "projects": summary["project_count"],
+            }
+            print(f"[OK] {name}: {summary['project_count']} projetos")
+        except Exception as exc:
+            report["sources"][name] = {"status": "error", "error": str(exc)}
+            report["status"] = "partial"
+            print(f"[ERRO] {name}: {exc}")
+
+    report_path = REPORTS / "latest.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    dated = REPORTS / f"{datetime.now(TZ):%Y%m%dT%H%M%S}.json"
+    dated.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[RELATORIO] {report_path}")
+    print(f"[RESUMO] status={report['status']}; sessões recentes={len(report['recent_sessions'])}; projetos com dados de comissão={report['committee_project_count']}")
+    return 0 if report["status"] == "ok" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
