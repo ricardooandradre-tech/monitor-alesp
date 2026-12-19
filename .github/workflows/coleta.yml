@@ -20,8 +20,9 @@ on:
 permissions:
   contents: write
 
+# Compartilhado com o workflow da Câmara para impedir gravações concorrentes.
 concurrency:
-  group: coleta-alesp
+  group: coleta-monitoramento-repositorio
   cancel-in-progress: false
 
 jobs:
@@ -53,10 +54,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza relatório de coleta ALESP"
 
-            # Reaplica o relatório desta execução sobre a versão mais recente.
-            # Em execuções simultâneas, latest.json pode divergir; nesse caso,
-            # mantém a versão gerada por esta execução e preserva os relatórios
-            # históricos com nomes exclusivos.
             for attempt in 1 2 3; do
               git fetch origin main
               if git rebase origin/main; then
