@@ -492,6 +492,42 @@ def summarize_session_vote_coverage(session_details: list[dict],
     }
 
 
+
+def extract_session_decisions(session_details: list[dict]) -> list[dict]:
+    """Extrai deliberações registradas na resenha oficial, inclusive votações simbólicas."""
+    from html import unescape
+    decisions = []
+    for response in session_details:
+        detail = response.get("payload") or {}
+        summary = detail.get("ementa") or ""
+        pattern = r"(?is)(?:^|[.\\n])\\s*([^ .\\n][^.\\n]*?coloca em votação[^.\\n]*?(?:declara aprovado|declara aprovada|declara rejeitado|declara rejeitada)[^.\\n]*)"
+        for match in re.finditer(pattern, summary):
+            raw = match.group(1).strip()
+            plain = unescape(re.sub(r"<[^>]+>", " ", raw))
+            plain = " ".join(plain.split())
+            if not plain:
+                continue
+            outcome_match = re.search(r"declara\\s+(aprovad[oa]|rejeitad[oa])", plain, re.I)
+            outcome = outcome_match.group(1).lower() if outcome_match else None
+            proposals = [
+                {"proposal_id": int(pid), "reference": unescape(label).strip()}
+                for pid, label in re.findall(
+                    r'<a[^>]+href="/propositura/(\\d+)"[^>]*>(.*?)</a>',
+                    raw, re.I | re.S,
+                )
+            ]
+            decisions.append({
+                "session_id": detail.get("id"),
+                "session_title": detail.get("titulo"),
+                "session_start": detail.get("dtInicio"),
+                "description": plain,
+                "outcome": outcome,
+                "proposals": proposals,
+                "source": "official_session_summary",
+                "nominal_individual_votes_available": False,
+            })
+    return decisions
+
 def probe_plenary_api(bundles: list[dict]) -> dict:
     host = "https://legis-api-portal-prd.al.sp.gov.br"
     api_bundle = next((b for b in bundles
@@ -545,6 +581,9 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
                 result["voting_documents"].append(document)
     result["normalized_voting_records"] = build_normalized_voting_records(
         result["session_details"], result["voting_documents"]
+    )
+    result["session_decisions"] = extract_session_decisions(
+        result["session_details"]
     )
     result["coverage_summary"] = summarize_session_vote_coverage(
         result["session_details"], result["session_votes"],
