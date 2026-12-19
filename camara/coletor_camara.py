@@ -518,6 +518,13 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
         else:
             candidate["editorial_classification"] = "pending_identity_or_summary"
         matter_identity = candidate.get("matter_identity") or {}
+        official_phase = candidate.get("official_vote_phase")
+        phase_stage = {
+            "1ª": "approved_in_first_discussion_not_final",
+            "2ª": "approved_in_second_discussion",
+            "3ª": "approved_in_third_discussion",
+        }.get(official_phase)
+        candidate["approval_stage"] = phase_stage or "stage_unverified"
         candidate["message_preview"] = {
             "heading": matter_identity.get("label") or candidate.get("title"),
             "ementa": candidate.get("ementa"),
@@ -525,6 +532,8 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             "index_date": candidate.get("index_date"),
             "result": candidate.get("result"),
             "vote_type": candidate.get("vote_type"),
+            "official_vote_phase": official_phase,
+            "approval_stage": candidate["approval_stage"],
             "summary": candidate.get("summary"),
             "source_url": candidate.get("source_url"),
         }
