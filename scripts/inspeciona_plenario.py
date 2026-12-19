@@ -651,7 +651,12 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
     result["proposal_details"] = [
         {
             "proposal_id": proposal_id,
-            **fetch_json_probe(host + f"/documento/detalhes/{proposal_id}")
+            "detail_endpoint": fetch_json_probe(
+                host + f"/processo/detalhes/principais/{proposal_id}"
+            ),
+            "linked_summary_endpoint": fetch_json_probe(
+                host + f"/processo/resumos-com-links/lote?idsProcessos={proposal_id}"
+            ),
         }
         for proposal_id in result["proposal_detail_ids"]
     ]
