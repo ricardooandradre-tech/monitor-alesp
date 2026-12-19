@@ -135,6 +135,85 @@ def inspect_bundle(url: str) -> dict:
                 "error": f"{type(exc).__name__}: {exc}"}
 
 
+def fetch_json_probe(url: str) -> dict:
+    """Consulta endpoint público da API sem alterar estado."""
+    request = urllib.request.Request(url, headers={
+        **HEADERS, "Accept": "application/json",
+        "Referer": BASE + "/sessao-plenaria/",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            body = response.read()
+            content_type = response.headers.get("Content-Type", "")
+            raw = body.decode("utf-8", errors="replace")
+            try:
+                payload = json.loads(raw)
+            except json.JSONDecodeError:
+                payload = None
+            return {
+                "url": url, "http_status": response.status,
+                "content_type": content_type, "bytes": len(body),
+                "payload": payload if payload is not None else raw[:4000],
+            }
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"url": url, "status": "error",
+                "error": f"{type(exc).__name__}: {exc}"}
+
+
+def collect_session_records(value):
+    """Localiza listas de registros em respostas paginadas."""
+    if isinstance(value, list):
+        if value and all(isinstance(item, dict) for item in value):
+            return value
+        for item in value:
+            found = collect_session_records(item)
+            if found:
+                return found
+    elif isinstance(value, dict):
+        for key in ("content", "items", "resultados", "dados", "data", "records"):
+            if key in value:
+                found = collect_session_records(value[key])
+                if found:
+                    return found
+    return []
+
+
+def probe_plenary_api(bundles: list[dict]) -> dict:
+    host = "https://legis-api-portal-prd.al.sp.gov.br"
+    api_bundle = next((b for b in bundles
+                       if "sessao-plenaria-api" in b.get("url", "")), None)
+    if not api_bundle:
+        return {"status": "api_module_not_found"}
+    listing = fetch_json_probe(
+        host + "/sessoes-plenarias/consulta?page=0&size=10"
+    )
+    result = {"session_search": listing, "session_details": [],
+              "session_votes": [], "vote_details": []}
+    records = collect_session_records(listing.get("payload"))
+    result["record_count_in_sample"] = len(records)
+    result["sample_record_keys"] = sorted(records[0].keys()) if records else []
+    for record in records[:5]:
+        session_id = next((record.get(key) for key in
+                           ("id", "idSessao", "idSessaoPlenaria")
+                           if record.get(key) is not None), None)
+        if session_id is None:
+            continue
+        result["session_details"].append(
+            fetch_json_probe(host + f"/sessoes-plenarias/{session_id}")
+        )
+        votes = fetch_json_probe(host + f"/sessoes-plenarias/{session_id}/votacoes")
+        result["session_votes"].append(votes)
+        vote_records = collect_session_records(votes.get("payload"))
+        for vote in vote_records[:5]:
+            vote_id = next((vote.get(key) for key in
+                            ("id", "idVotacao", "idVotacaoPlenaria")
+                            if vote.get(key) is not None), None)
+            if vote_id is not None:
+                result["vote_details"].append(
+                    fetch_json_probe(host + f"/votacao/{vote_id}")
+                )
+    return result
+
 def inspect() -> dict:
     index = fetch_page(SESSION_INDEX)
     voting = fetch_page(VOTING_PAGE)
@@ -165,12 +244,14 @@ def inspect() -> dict:
             if url not in session_urls:
                 session_urls.append(url)
     details = [fetch_page(url) for url in session_urls[:5]]
+    api_probe = probe_plenary_api(bundles)
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "scope": "diagnostic_only_no_telegram_no_repository_state_changes",
         "pages": {"session_index": index, "voting_tab": voting,
                   "legacy_voting_route": legacy, "recent_session_details": details},
         "javascript_bundles": bundles,
+        "api_probe": api_probe,
     }
 
 
