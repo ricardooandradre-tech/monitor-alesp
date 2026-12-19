@@ -123,8 +123,8 @@ def inspect_bundle(url: str) -> dict:
                 for marker in ("sessao-plenaria-api", "votacao-deputados")
             ) else None
             endpoint_contexts = []
-            for marker in ("sessoes-plenarias", "/votacao/", "votacoes", "propositura", "proposicao", "documento", "processo"):
-                for match in list(re.finditer(re.escape(marker), source, re.I))[:12]:
+            for marker in ("sessoes-plenarias", "/votacao/", "votacoes", "propositura", "proposicao", "documento", "processo", "/detalhes/"):
+                for match in list(re.finditer(re.escape(marker), source, re.I))[:40]:
                     endpoint_contexts.append(source[max(0, match.start()-500):min(len(source), match.end()+900)])
             return {"url": response.geturl(), "http_status": response.status,
                     "bytes": len(source), "relevant_strings": extract_bundle_routes(source),
