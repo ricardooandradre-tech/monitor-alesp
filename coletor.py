@@ -335,7 +335,16 @@ def filter_capital_events(events: list[dict]) -> tuple[list[dict], dict]:
 
 def event_sort_key(event: dict, fallback_date):
     """Chave estável para ordenar alertas mesmo quando a data é inválida."""
-    return (parse_event_date(event.get("date", "")) or fallback_date, event.get("kind", ""))
+    priority = {"Parecer": 0, "Deliberação em comissão": 1, "Votação em comissão": 2}
+    return (
+        priority.get(event.get("kind", ""), 9),
+        parse_event_date(event.get("date", "")) or fallback_date,
+    )
+
+
+def sort_pending_events(events: list[dict], fallback_date):
+    """Ordena alertas por prioridade editorial e data, sem depender de estado global."""
+    return sorted(events, key=lambda event: event_sort_key(event, fallback_date))
 
 
 def main() -> int:
@@ -389,10 +398,7 @@ def main() -> int:
                 "Votação em comissão": "VOTAÇÃO EM COMISSÃO",
             }
             fallback_date = target_date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-            ordered = sorted(pending, key=lambda e: (
-                {"Parecer": 0, "Deliberação em comissão": 1, "Votação em comissão": 2}.get(e["kind"], 9),
-                event_sort_key(e, fallback_date)[0]
-            ))
+            ordered = sort_pending_events(pending, fallback_date)
             send_telegram_batches(title, [
                 f"[{labels.get(e['kind'], e['kind'].upper())}] {e['date']}: {e['text']}"
                 for e in ordered
