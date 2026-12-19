@@ -1,0 +1,295 @@
+{
+  "collected_at": "2026-12-19T08:34:16.075986-03:00",
+  "year": "2026",
+  "window_start": "2026-12-17",
+  "sources": {
+    "pautas_sessoes_plenarias": {
+      "status": "ok",
+      "bytes": 2823959,
+      "recent_sessions": 0
+    },
+    "ProjetosReunioesDeComissao_PL": {
+      "status": "ok",
+      "bytes": 809272,
+      "projects": 921
+    },
+    "ProjetosReunioesDeComissao_PLO": {
+      "status": "ok",
+      "bytes": 11094,
+      "projects": 8
+    },
+    "ProjetosReunioesDeComissao_PDL": {
+      "status": "ok",
+      "bytes": 201161,
+      "projects": 151
+    },
+    "ProjetosReunioesDeComissao_PR": {
+      "status": "ok",
+      "bytes": 31330,
+      "projects": 46
+    },
+    "fases_deliberacao_2026": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-19": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-18": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-17": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    }
+  },
+  "recent_sessions": [],
+  "committee_project_count": 1126,
+  "committee_samples": [
+    {
+      "type": "PL",
+      "number": "1",
+      "year": "2026",
+      "key": "540627",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "2",
+      "year": "2026",
+      "key": "540628",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "3",
+      "year": "2026",
+      "key": "540629",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "4",
+      "year": "2026",
+      "key": "540631",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PL",
+      "number": "5",
+      "year": "2026",
+      "key": "540769",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "1",
+      "year": "2026",
+      "key": "541453",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "2",
+      "year": "2026",
+      "key": "547783",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "3",
+      "year": "2026",
+      "key": "555012",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "4",
+      "year": "2026",
+      "key": "555681",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PLO",
+      "number": "5",
+      "year": "2026",
+      "key": "555721",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "1",
+      "year": "2026",
+      "key": "541035",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "2",
+      "year": "2026",
+      "key": "541468",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "3",
+      "year": "2026",
+      "key": "541735",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "4",
+      "year": "2026",
+      "key": "542031",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PDL",
+      "number": "5",
+      "year": "2026",
+      "key": "542005",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "1",
+      "year": "2026",
+      "key": "540607",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "2",
+      "year": "2026",
+      "key": "541027",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "3",
+      "year": "2026",
+      "key": "541119",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "4",
+      "year": "2026",
+      "key": "541406",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    },
+    {
+      "type": "PR",
+      "number": "5",
+      "year": "2026",
+      "key": "542069",
+      "summary": "",
+      "phase": "",
+      "phase_at_date": "",
+      "deliberations": []
+    }
+  ],
+  "schema_samples": {
+    "ProjetosReunioesDeComissao_PL": [
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540627</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>1</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>140680</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. SILVÃO LEITE (UNIÃO)</ns0:Relator>\n            <ns0:NomePolitico>SILVÃO LEITE</ns0:NomePolitico>\n            <ns0:NomeCompleto>SILVIO ANTONIO DE AZEVEDO</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      },
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540628</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>2</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>141300</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. DR. MILTON FERREIRA (PODE)</ns0:Relator>\n            <ns0:NomePolitico>DR. MILTON FERREIRA</ns0:NomePolitico>\n            <ns0:NomeCompleto>MILTON FERREIRA DA SILVA</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      },
+      {
+        "tag": "Projeto",
+        "attributes": {},
+        "children": [
+          "Chave",
+          "Tipo",
+          "Numero",
+          "Ano",
+          "Encaminhamentos"
+        ],
+        "xml_sample": "<ns0:Projeto xmlns:ns0=\"http://saopaulo.sp.leg.br\">\n    <ns0:Chave>540629</ns0:Chave>\n    <ns0:Tipo>PL</ns0:Tipo>\n    <ns0:Numero>3</ns0:Numero>\n    <ns0:Ano>2026</ns0:Ano>\n    <ns0:Encaminhamentos>\n      <ns0:Encaminhamento>\n        <ns0:Sequencia>1</ns0:Sequencia>\n        <ns0:Data>2026-02-27T23:59:59</ns0:Data>\n        <ns0:Comissoes>\n          <ns0:Comissao>\n            <ns0:Chave>141301</ns0:Chave>\n            <ns0:Ordem>1</ns0:Ordem>\n            <ns0:Nome>CCJ</ns0:Nome>\n            <ns0:Relator>Ver. JANAINA PASCHOAL (PP)</ns0:Relator>\n            <ns0:NomePolitico>JANAINA PASCHOAL</ns0:NomePolitico>\n            <ns0:NomeCompleto>JANAINA CONCEIÇÃO PASCHOAL</ns0:NomeCompleto>\n          </ns0:Comissao>\n        </ns0:Comissoes>\n      </ns0:Encaminhamento>\n    </ns0:Encaminhamentos>\n  </ns0:Projeto>\n  "
+      }
+    ]
+  },
+  "status": "partial",
+  "telegram_sent": false,
+  "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas."
+}

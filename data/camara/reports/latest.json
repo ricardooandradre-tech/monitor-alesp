@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-19T08:08:32.070019-03:00",
+  "collected_at": "2026-12-19T08:34:16.075986-03:00",
   "year": "2026",
   "window_start": "2026-12-17",
   "sources": {
@@ -27,6 +27,22 @@
       "status": "ok",
       "bytes": 31330,
       "projects": 46
+    },
+    "fases_deliberacao_2026": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-19": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-18": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
+    },
+    "eventos_2026-12-17": {
+      "status": "error",
+      "error": "syntax error: line 1, column 0"
     }
   },
   "recent_sessions": [],
@@ -273,7 +289,7 @@
       }
     ]
   },
-  "status": "ok",
+  "status": "partial",
   "telegram_sent": false,
   "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas."
 }
