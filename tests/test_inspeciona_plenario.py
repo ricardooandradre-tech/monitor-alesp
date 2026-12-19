@@ -120,6 +120,28 @@ Total                 5
         self.assertEqual(record["individual_records"][0]["name"], "Deputado Exemplo")
 
 
+    def test_amendment_vote_mentioning_method_is_not_procedural_request(self):
+        sessions = [{
+            "payload": {
+                "id": 24246, "titulo": "48ª Sessão Extraordinária",
+                "numero": 48, "tipo": {"nome": "Sessão Extraordinária"},
+                "situacao": {"nome": "Encerrada"},
+                "dtInicio": "2026-12-16T16:38",
+                "ementa": "A sessão deliberou sobre matérias.",
+            }
+        }]
+        documents = [{
+            "session_id": 24246, "proposal_id": 1100004484,
+            "proposal_type": "Projeto de Lei", "proposal_number": 863,
+            "proposal_year": 2026, "proposal_ementa": "Orça a Receita e fixa a Despesa.",
+            "vote_description": "PL 863/26 Emendas e subemendas especificadas no Item 2 do método de votação",
+            "parsed_report": {"individual_records": []},
+        }]
+        record = build_normalized_voting_records(sessions, documents)[0]
+        self.assertEqual(record["vote_category"], "substantive_or_amendment_vote")
+        self.assertEqual(record["session_summary"], "A sessão deliberou sobre matérias.")
+
+
     def test_fetches_all_pages_for_recent_session_window(self):
         responses = [
             {"http_status": 200, "payload": {
