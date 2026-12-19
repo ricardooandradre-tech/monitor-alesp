@@ -724,18 +724,31 @@ def main() -> int:
         }
         candidates.append(candidate)
     report["vote_enrichment_audit"] = enrich_vote_candidates(candidates)
+    for candidate in candidates:
+        classification = candidate.get("editorial_classification")
+        if classification == "procedural_exclude":
+            candidate["alert_status"] = "excluded_procedural"
+        elif (
+            classification == "substantive_review"
+            and candidate.get("vote_type") == "nominal"
+            and candidate.get("consistency_status") == "match"
+        ):
+            candidate["alert_status"] = "eligible_for_review"
+        else:
+            candidate["alert_status"] = "hold_for_validation"
+
     report["vote_alert_candidates"] = {
         "total": len(candidates),
         "eligible_for_review": sum(1 for x in candidates if x["alert_status"] == "eligible_for_review"),
         "hold_for_validation": sum(1 for x in candidates if x["alert_status"] == "hold_for_validation"),
+        "excluded_procedural": sum(1 for x in candidates if x["alert_status"] == "excluded_procedural"),
         "records": candidates,
         "telegram_sent": False,
         "note": (
-            "Candidatos preparados a partir do resultado oficial da votação. "
-            "Somente votações nominais com placar consistente ficam elegíveis para revisão. " 
-            "Votações simbólicas permanecem retidas até validação documental complementar; isso não representa " 
-            "aprovação editorial final nem autorização para envio. "
-            "editorial final nem autorização para envio."
+            "Somente votações nominais com placar consistente e matéria identificada com ementa "
+            "substantiva ficam elegíveis para revisão editorial. Procedimentos são excluídos; "
+            "votações simbólicas e registros sem identificação/ementa ficam retidos. "
+            "Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
         ),
     }
 
