@@ -179,6 +179,16 @@ Total                 5
         self.assertEqual(len(decisions), 1)
         self.assertEqual([p["proposal_id"] for p in decisions[0]["proposals"]], [1100004484])
 
+    def test_does_not_split_on_abbreviation_inside_voting_sentence(self):
+        rows = [{"payload": [{
+            "idSessao": 11,
+            "ementa": 'Coloca em votação e declara rejeitada a parte destacada constante do art. 3º do <a href="/propositura/1000540714">PL 1728/23</a>. Encerra a discussão.',
+        }]}]
+        decisions = extract_session_decisions(rows)
+        self.assertEqual(len(decisions), 1)
+        self.assertEqual(decisions[0]["proposals"][0]["proposal_id"], 1000540714)
+
+
     def test_excludes_proposals_declared_prejudiced(self):
         rows = [{"payload": [{
             "idSessao": 10,
