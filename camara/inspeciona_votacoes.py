@@ -5,12 +5,25 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from urllib.parse import quote
 from pathlib import Path
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import os
 import json
 import re
 import unicodedata
 
 BASE = "https://splegispdarmazenamento.blob.core.windows.net/containersip/"
-DATES = ["16_12_2026", "17_12_2026", "18_12_2026", "19_12_2026"]
+# Janela móvel baseada na data local de São Paulo; ajuste via CAMARA_VOTING_DAYS.
+try:
+    WINDOW_DAYS = int(os.getenv("CAMARA_VOTING_DAYS", "4"))
+except ValueError:
+    WINDOW_DAYS = 4
+WINDOW_DAYS = max(1, min(WINDOW_DAYS, 14))
+today_sp = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+DATES = [
+    (today_sp - timedelta(days=offset)).strftime("%d_%m_%Y")
+    for offset in reversed(range(WINDOW_DAYS))
+]
 
 def get(url):
     req = Request(url, headers={"User-Agent": "Monitor-Legislativo-SP/0.1"})
