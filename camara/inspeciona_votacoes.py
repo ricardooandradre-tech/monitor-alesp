@@ -2,6 +2,7 @@
 """Audita votações nominais da CMSP a partir dos HTMLs oficiais."""
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from urllib.parse import quote
 from pathlib import Path
 import json
@@ -84,6 +85,9 @@ def parse_detail(date_key, app_id, label):
     url = BASE + filename
     try:
         raw = get(url)
+    except HTTPError as exc:
+        status = "not_found" if exc.code == 404 else "fetch_error"
+        return {"app_id": app_id, "label": label, "url": url, "status": status, "http_status": exc.code, "error": str(exc)}
     except Exception as exc:
         return {"app_id": app_id, "label": label, "url": url, "status": "fetch_error", "error": str(exc)}
     html = raw.decode("utf-8-sig", errors="replace")
@@ -170,18 +174,35 @@ for date_key in DATES:
             record = parse_detail(date_key, app_id, label)
             record["index_date"] = date_key
             records.append(record)
+    except HTTPError as exc:
+        status = "not_found" if exc.code == 404 else "fetch_error"
+        daily_status.append({"date": date_key, "status": status, "http_status": exc.code, "error": str(exc)})
     except Exception as exc:
         daily_status.append({"date": date_key, "status": "fetch_error", "error": str(exc)})
+
+consistency_counts = {}
+for record in records:
+    key = record.get("consistency_status", record.get("status", "unknown"))
+    consistency_counts[key] = consistency_counts.get(key, 0) + 1
 
 out = {
     "source": BASE,
     "daily_status": daily_status,
     "nominal_votes_found": len(records),
     "details_ok": sum(1 for r in records if r["status"] == "ok"),
-    "details_failed": sum(1 for r in records if r["status"] != "ok"),
+    "details_failed": sum(1 for r in records if r["status"] == "fetch_error"),
+    "consistency_counts": consistency_counts,
+    "records_summary": [
+        {k: r.get(k) for k in ("app_id", "label", "status", "date", "title", "result",
+                               "summary", "summary_total", "vote_count",
+                               "vote_counts_from_detail", "consistency_status",
+                               "count_mismatches", "unknown_vote_labels",
+                               "duplicate_voter_names", "error")}
+        for r in records
+    ],
     "records": records,
 }
 path = Path("data/camara/raw/votacoes_nominais_audit.json")
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-print(json.dumps(out, ensure_ascii=False, indent=2)[:50000])
+print(json.dumps({k: v for k, v in out.items() if k != "records"}, ensure_ascii=False, indent=2))
