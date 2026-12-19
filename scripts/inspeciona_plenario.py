@@ -121,7 +121,7 @@ def inspect_bundle(url: str) -> dict:
             source_excerpt = source if any(
                 marker in url.lower()
                 for marker in ("sessao-plenaria-api", "votacao-deputados",
-                               "processo-view", "proposicao-view")
+                               "processo-view", "proposicao-view", "ementas-com-links")
             ) else None
             endpoint_contexts = []
             for marker in ("sessoes-plenarias", "/votacao/", "votacoes", "propositura", "proposicao", "documento", "processo", "/detalhes/"):
@@ -676,7 +676,7 @@ def inspect() -> dict:
     chunk_urls = []
     for bundle in bundles:
         for path in bundle.get("referenced_js", []):
-            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view", "processo-view", "documento-view", "topo-da-pesquisa")):
+            if any(term in path.lower() for term in ("sessao-plenaria", "votacao-deputados", "proposicao-view", "processo-view", "documento-view", "topo-da-pesquisa", "ementas-com-links")):
                 url = urljoin(BASE + "/legis-web-files/", path.split("/")[-1])
                 if url not in seen:
                     seen.add(url)
