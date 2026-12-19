@@ -75,6 +75,13 @@ class TrackingStateTests(unittest.TestCase):
         self.assertEqual(matter["stage_rank"], 1)
         self.assertEqual(matter["last_stage"], "approved_in_first_discussion_not_final")
         self.assertEqual(matter["tracking_status"], "awaiting_second_discussion")
+    def test_state_file_is_valid_json_and_atomic_write_leaves_no_temp_file(self):
+        self.run_update(candidate("approved_in_first_discussion_not_final"), "2026-12-18T09:00:00-03:00")
+        persisted = json.loads(self.state_path.read_text(encoding="utf-8"))
+        self.assertEqual(persisted["matters"]["PL 886/2026"]["stage_rank"], 1)
+        leftovers = list(self.state_dir.glob(f".{self.state_path.name}.*.tmp"))
+        self.assertEqual(leftovers, [])
+
     def test_incomplete_later_observation_does_not_regress_confirmed_stage(self):
         self.run_update(candidate("approved_in_second_discussion"), "2026-12-18T09:00:00-03:00")
         incomplete = candidate("stage_unverified")
