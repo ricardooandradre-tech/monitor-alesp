@@ -560,6 +560,53 @@ def extract_session_decisions(session_ementas: list[dict],
                 })
     return decisions
 
+def attach_proposal_metadata(session_decisions: list[dict],
+                             proposal_details: list[dict]) -> list[dict]:
+    """Anexa metadados oficiais da ficha sem inferir impacto territorial."""
+    details_by_id = {}
+    for item in proposal_details:
+        response = item.get("detail_endpoint") or {}
+        payload = response.get("payload") or {}
+        proposal_id = payload.get("idProcesso", item.get("proposal_id"))
+        if response.get("http_status") == 200 and isinstance(payload, dict):
+            details_by_id[str(proposal_id)] = payload
+
+    enriched = []
+    for decision in session_decisions:
+        row = dict(decision)
+        proposals = []
+        for proposal in decision.get("proposals", []):
+            proposal = dict(proposal)
+            detail = details_by_id.get(str(proposal.get("proposal_id")))
+            if detail:
+                proposal["official_metadata"] = {
+                    "description": detail.get("descricao"),
+                    "summary": detail.get("resumo"),
+                    "process_type": detail.get("tipoProcesso"),
+                    "process_number": detail.get("numeroProcesso"),
+                    "process_year": detail.get("anoProcesso"),
+                    "authors": [
+                        {"name": author.get("nome"), "party": author.get("partido")}
+                        for author in detail.get("autores") or []
+                    ],
+                    "indexers": [
+                        indexer.get("txTesauro")
+                        for indexer in detail.get("indexadores") or []
+                    ],
+                    "is_proposition": detail.get("flPropositura"),
+                    "current_stage": detail.get("etapa"),
+                    "latest_proceeding": detail.get("ultimaTramitacao"),
+                    "became_law": detail.get("transformadoNorma"),
+                    "law_description": detail.get("descricaoNorma"),
+                    "has_plenary_votes": detail.get("flPossuiVotacaoPlenario"),
+                    "has_committee_votes": detail.get("flPossuiVotacaoComissao"),
+                }
+            proposals.append(proposal)
+        row["proposals"] = proposals
+        enriched.append(row)
+    return enriched
+
+
 def collect_proposal_ids(session_decisions: list[dict],
                          normalized_voting_records: list[dict] | None = None,
                          limit: int = 12) -> list[int]:
@@ -660,6 +707,9 @@ def probe_plenary_api(bundles: list[dict]) -> dict:
         }
         for proposal_id in result["proposal_detail_ids"]
     ]
+    result["session_decisions"] = attach_proposal_metadata(
+        result["session_decisions"], result["proposal_details"]
+    )
     result["coverage_summary"] = summarize_session_vote_coverage(
         result["session_details"], result["session_votes"],
         result["voting_documents"]
