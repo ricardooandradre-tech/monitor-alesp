@@ -51,12 +51,6 @@ jobs:
         run: python camara/inspeciona_spregistro.py
       - name: Gerar diário legislativo completo
         run: python camara/gera_resumo_diario.py
-      - name: Enviar resumo auditado de 16/12/2026 ao Telegram
-        if: github.event_name == 'push' && github.event.head_commit.message == 'Enviar resumo de 16/12/2026 ao Telegram'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python camara/envia_telegram.py --digest data/camara/reports/telegram_payload_2026-12-16.json --date 2026-12-16
       - name: Salvar relatório
         if: always()
         run: |
