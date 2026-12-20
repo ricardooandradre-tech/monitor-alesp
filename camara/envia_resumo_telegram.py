@@ -34,21 +34,41 @@ def format_vote(vote: dict) -> str:
     return "\n".join(lines)
 
 
+def split_block(block: str, max_chars: int) -> list[str]:
+    """Divide uma matéria longa sem descartar caracteres ou nomes."""
+    pieces = []
+    remaining = block
+    while len(remaining) > max_chars:
+        cut = remaining.rfind("\n", 0, max_chars + 1)
+        if cut <= 0:
+            cut = max_chars
+        pieces.append(remaining[:cut])
+        remaining = remaining[cut:].lstrip("\n")
+    if remaining:
+        pieces.append(remaining)
+    return pieces
+
+
 def build_messages(digest: dict, day: str, limit: int = LIMIT) -> list[str]:
     votes = (digest.get("days") or {}).get(day, {}).get("votes", [])
     header = f"Votações de projetos — Câmara Municipal de São Paulo\nData: {day}\n"
+    if limit <= len(header) + 80:
+        raise ValueError("Limite de mensagem insuficiente para o cabeçalho.")
     messages: list[str] = []
     current = header
     for vote in votes:
-        block = format_vote(vote)
-        candidate = current + "\n" + block + "\n"
-        if len(candidate) > limit and current != header:
-            messages.append(current.rstrip())
-            current = header + "\n" + block + "\n"
-        else:
+        matter = vote.get("matter", "Matéria")
+        pieces = split_block(format_vote(vote), limit - len(header) - 80)
+        for index, piece in enumerate(pieces):
+            label = piece if index == 0 else f"{matter} (continuação)\n{piece}"
+            candidate = current + "\n" + label + "\n"
+            if len(candidate) > limit and current != header:
+                messages.append(current.rstrip())
+                current = header
+                candidate = current + "\n" + label + "\n"
+            if len(candidate) > limit:
+                raise ValueError(f"Não foi possível dividir a matéria dentro do limite: {matter}")
             current = candidate
-        if len(current) > limit:
-            raise ValueError(f"Matéria excede o limite de mensagem do Telegram: {vote.get('matter')}")
     if current != header:
         messages.append(current.rstrip())
     return messages
