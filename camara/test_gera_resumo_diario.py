@@ -37,10 +37,10 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(vote["counts"]["Contra"]["names"], ["C"])
         self.assertEqual(vote["counts"]["Abstenções"]["names"], ["D"])
         output = render_markdown(digest)
-        self.assertIn("Autor(es): Vereador X, Vereadora Y", output)
-        self.assertIn("A favor: 2 — A, B", output)
-        self.assertIn("Contra: 1 — C", output)
-        self.assertIn("Abstenções: 1 — D", output)
+        self.assertIn("**Autor(es):** Vereador X, Vereadora Y", output)
+        self.assertIn("**A favor:** 2 — A, B", output)
+        self.assertIn("**Contra:** 1 — C", output)
+        self.assertIn("**Abstenções:** 1 — D", output)
 
     def test_symbolic_vote_does_not_invent_individual_names(self):
         report = {
@@ -58,8 +58,8 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(vote["counts"]["A favor"]["count"], 30)
         self.assertEqual(vote["counts"]["A favor"]["names"], [])
         output = render_markdown({"generated_at": None, "days": {"2026-12-19": {"votes": [vote]}}})
-        self.assertIn("A favor: 30", output)
-        self.assertNotIn("A favor: 30 —", output)
+        self.assertIn("**A favor:** 30", output)
+        self.assertNotIn("**A favor:** 30 —", output)
 
     def test_ignores_procedural_votes_without_project_identity(self):
         report = {
