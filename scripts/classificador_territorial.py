@@ -106,8 +106,12 @@ def classify_session_decisions(decisions: list[dict]) -> list[dict]:
         proposals = []
         for proposal in decision.get("proposals", []):
             item = dict(proposal)
+            # A descrição do ato só pode complementar a matéria quando há
+            # uma única proposta vinculada; em votações englobadas, evitamos
+            # transferir a localização de uma proposta para as demais.
+            context = decision.get("description") if len(decision.get("proposals", [])) == 1 else ""
             item["territorial_impact"] = classify_territorial_impact({
-                "description": decision.get("description"),
+                "description": context,
                 "proposals": [proposal],
             })
             proposals.append(item)
