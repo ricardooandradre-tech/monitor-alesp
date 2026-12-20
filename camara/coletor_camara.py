@@ -863,7 +863,7 @@ def enrich_vote_candidates(candidates: list[dict], committee_metadata_cache: dic
         "vote_type_source": "índice diário oficial; não cruza com o histórico completo de outras fases da matéria",
         "summary_ok": sum(1 for x in cache.values() if x.get("status") == "ok"),
         "summary_failed_or_missing": sum(1 for x in cache.values() if x.get("status") != "ok"),
-        "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva.",
+        "note": "Metadados de ementa e autoria obtidos prioritariamente de ProjetosReunioesDeComissao, com ProjetoResumoJSON e ProjetosAutoresJSON como fallback. Tipo de voto segue o índice diário oficial. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva.",
     }
 
 
