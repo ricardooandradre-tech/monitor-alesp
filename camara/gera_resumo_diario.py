@@ -279,7 +279,7 @@ def render_markdown(digest: dict) -> str:
         if not any(data.get(k) for k in (
             "votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
             "other_events", "committee_events", "committee_routings",
-            "committee_opinions", "published_opinions",
+            "committee_opinions", "committee_deliberations", "published_opinions",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
