@@ -46,6 +46,8 @@ jobs:
         env:
           CAMARA_TARGET_YEAR: ${{ inputs.ano }}
         run: python camara/coletor_camara.py
+      - name: Gerar diário legislativo completo
+        run: python camara/gera_resumo_diario.py
       - name: Salvar relatório
         if: always()
         run: |
