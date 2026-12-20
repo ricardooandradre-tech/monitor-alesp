@@ -34,6 +34,7 @@ class IndexParser(HTMLParser):
         self.row = None
         self.link = None
         self.fallback_links = []
+        self.context_parts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -46,6 +47,7 @@ class IndexParser(HTMLParser):
         value = data.strip()
         if not value:
             return
+        self.context_parts.append(value)
         if self.row is not None:
             self.row["parts"].append(value)
         if self.link is not None:
@@ -56,8 +58,10 @@ class IndexParser(HTMLParser):
             link = {
                 "href": self.link["href"],
                 "text": " ".join(self.link["parts"]).strip(),
+                "context": " ".join(self.context_parts).strip(),
             }
             self.fallback_links.append(link)
+            self.context_parts = []
             if self.row is not None:
                 self.row["links"].append(link)
             self.link = None
@@ -98,7 +102,7 @@ def parse_index(html_text: str, year: int, month: int) -> list[dict]:
             href = link.get("href", "")
             if "/Home/Html/" not in href:
                 continue
-            text = re.sub(r"\s+", " ", " ".join(row["parts"])).strip()
+            text = re.sub(r"\s+", " ", " ".join(row["parts"]) or link.get("context", "")).strip()
             date_match = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", text)
             if not date_match:
                 continue
