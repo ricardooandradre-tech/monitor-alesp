@@ -394,6 +394,74 @@ def fetch_matter_summary(matter_type: str, number: str, year: str) -> dict:
             return {"status": "parse_error", "error": str(exc)}
 
 
+def _case_value(mapping: dict, name: str):
+    return next((value for key, value in mapping.items()
+                 if str(key).casefold() == name.casefold()), None)
+
+
+def _walk_dicts(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _walk_dicts(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk_dicts(child)
+
+
+def _extract_person_names(value) -> list[str]:
+    names = []
+    if isinstance(value, dict):
+        name = _case_value(value, "Nome") or _case_value(value, "nome")
+        if isinstance(name, str) and name.strip():
+            names.append(name.strip())
+        else:
+            for child in value.values():
+                names.extend(_extract_person_names(child))
+    elif isinstance(value, list):
+        for child in value:
+            names.extend(_extract_person_names(child))
+    elif isinstance(value, str) and value.strip():
+        names.append(value.strip())
+    return list(dict.fromkeys(names))
+
+
+def fetch_matter_authorship(matter_type: str, number: str, year: str) -> dict:
+    """Obtém promovente, autores e subscritores no serviço oficial ProjetosAutoresJSON."""
+    payload = fetch_payload("ProjetosAutoresJSON", {
+        "ano": year, "tipo": matter_type, "numero": number
+    })
+    raw = payload.decode("utf-8-sig", errors="replace").strip()
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        data = xml_to_data(ET.fromstring(payload))
+
+    matched = None
+    for item in _walk_dicts(data):
+        item_type = _case_value(item, "Tipo")
+        item_number = _case_value(item, "Numero")
+        item_year = _case_value(item, "Ano")
+        if (str(item_type or "").upper() == matter_type.upper()
+                and str(item_number or "") == str(number)
+                and str(item_year or "") == str(year)):
+            matched = item
+            break
+    if matched is None:
+        return {"status": "not_found", "promovente": [], "authors": [], "subscribers": []}
+
+    promovente = _extract_person_names(_case_value(matched, "Promovente"))
+    authors = _extract_person_names(_case_value(matched, "Autores"))
+    subscribers = _extract_person_names(_case_value(matched, "Subscritores"))
+    return {
+        "status": "ok" if promovente or authors or subscribers else "no_names_found",
+        "promovente": promovente,
+        "authors": authors,
+        "subscribers": subscribers,
+        "source": f"{BASE}/ProjetosAutoresJSON?{urllib.parse.urlencode({'ano': year, 'tipo': matter_type, 'numero': number})}",
+    }
+
+
 def fetch_splegis_voting_modes(matter_type: str, number: str, year: str) -> dict:
     """Consulta o histórico oficial de votações da matéria no SPLegis."""
     # Códigos de tipo confirmados em páginas oficiais do SPLegis:
@@ -533,12 +601,15 @@ def classify_editorial_priority(candidate: dict) -> dict:
 def enrich_vote_candidates(candidates: list[dict]) -> dict:
     """Anexa ementas oficiais, data do índice e links sem confundir validação técnica com editorial."""
     cache = {}
+    authorship_cache = {}
     official_mode_cache = {}
     for candidate in candidates:
         identity = parse_matter_identity(candidate.get("title", ""))
         candidate["matter_identity"] = None
         candidate["ementa"] = None
         candidate["promovente"] = None
+        candidate["autores"] = []
+        candidate["subscritores"] = []
         candidate["matter_summary_status"] = "not_applicable"
         if identity:
             matter_type, number, year = identity
@@ -559,6 +630,19 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             candidate["matter_summary_source"] = details.get("source")
             if details.get("error"):
                 candidate["matter_summary_error"] = details["error"]
+            if key not in authorship_cache:
+                try:
+                    authorship_cache[key] = fetch_matter_authorship(*key)
+                except Exception as exc:
+                    authorship_cache[key] = {"status": "fetch_error", "error": str(exc)}
+            authorship = authorship_cache[key]
+            candidate["promovente"] = candidate.get("promovente") or authorship.get("promovente", [])
+            candidate["autores"] = authorship.get("authors", [])
+            candidate["subscritores"] = authorship.get("subscribers", [])
+            candidate["authorship_status"] = authorship.get("status", "error")
+            candidate["authorship_source"] = authorship.get("source")
+            if authorship.get("error"):
+                candidate["authorship_error"] = authorship["error"]
             validate_candidate_vote_type(candidate, official_mode_cache)
         title = (candidate.get("title") or "").casefold()
         if any(term in title for term in ("prorrogação da sessão", "adiamento do pl", "adiamento da votação")):
