@@ -145,13 +145,25 @@ def parse_transcript(html_text: str) -> dict:
     text = re.sub(r"[ \t]+", " ", "".join(parser.parts))
     text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
     speakers = []
-    for match in re.finditer(
-        r"\b(?:O SR\.|A SRA\.|O SR|A SRA)\s+([^–—\n]{2,100}?)(?:\s*[–—-]\s*|\s*\()",
-        text,
-        re.I,
-    ):
-        name = re.sub(r"\s+", " ", match.group(1)).strip(" .:-")
-        if name and name not in speakers:
+    for line in text.splitlines():
+        line = line.strip()
+        match = re.match(
+            r"^(?:O SR\.|A SRA\.)\s+(.{2,100}?)(?:\s*\(|\s*[–—-]\s*)",
+            line,
+        )
+        if not match:
+            continue
+        label = re.sub(r"\s+", " ", match.group(1)).strip(" .:-")
+        if label.casefold() in {"presidente", "secretário", "secretaria"}:
+            parenthetical = re.search(r"\(([^)]{2,100})\)", line)
+            if not parenthetical:
+                continue
+            name = re.split(r"\s*[–—-]\s*", parenthetical.group(1), maxsplit=1)[0]
+        else:
+            name = label
+        name = re.sub(r"^(?:VEREADOR(?:A)?|DEPUTADO(?:A)?|SR\.|SRA\.)\s+", "", name, flags=re.I)
+        name = re.sub(r"\s+", " ", name).strip(" .:-")
+        if name and name.casefold() not in {"presidente", "secretário", "secretaria"} and name not in speakers:
             speakers.append(name)
     return {
         "text": text,
