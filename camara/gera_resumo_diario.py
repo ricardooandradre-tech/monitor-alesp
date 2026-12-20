@@ -43,6 +43,52 @@ def deliberation_date(result: str) -> date | None:
     return parse_date(iso_match.group(1)) if iso_match else None
 
 
+def normalize_session_agenda(session: dict) -> dict:
+    """Prefere a pauta estendida, que contém ementas, autores e fase de cada matéria."""
+    normalized = dict(session)
+    extended = session.get("extended_agenda") or {}
+    data = extended.get("data") if isinstance(extended, dict) else None
+    if not isinstance(data, dict):
+        return normalized
+    projects = data.get("projetos") or data.get("Projetos")
+    if isinstance(projects, list):
+        agenda = []
+        for project in projects:
+            if not isinstance(project, dict):
+                continue
+            authors = project.get("autores") or project.get("Autores") or []
+            if isinstance(authors, dict):
+                authors = authors.get("autor") or authors.get("Autor") or []
+            names = [
+                person.get("nome") or person.get("Nome")
+                for person in authors
+                if isinstance(person, dict) and (person.get("nome") or person.get("Nome"))
+            ] if isinstance(authors, list) else []
+            agenda.append({
+                "key": project.get("chave") or project.get("Chave"),
+                "type": project.get("tipo") or project.get("Tipo"),
+                "number": str(project.get("numero") or project.get("Numero") or ""),
+                "year": str(project.get("ano") or project.get("Ano") or ""),
+                "ementa": project.get("ementa") or project.get("Ementa") or "",
+                "authors": names,
+                "promovente": project.get("promovente") or project.get("Promovente"),
+                "phase": project.get("fase") or project.get("Fase") or "",
+                "phase_at_date": project.get("faseNaData") or project.get("FaseNaData") or "",
+                "quorum": project.get("quorum") or project.get("Quorum") or "",
+                "substitutes": project.get("substitutivos") or project.get("Substitutivos") or "",
+            })
+        normalized["agenda"] = agenda
+        normalized["agenda_source"] = "pauta_estendida_oficial"
+    normalized["session"] = data.get("sessao") or data.get("Sessao") or normalized.get("session")
+    normalized["status"] = data.get("status") or data.get("Status") or normalized.get("status")
+    normalized["speakers"] = data.get("oradores") or data.get("Oradores") or normalized.get("speakers")
+    if (normalized.get("session") or "").strip().casefold() == "sessão não cadastrada":
+        normalized["session_label"] = "Pauta plenária sem número de sessão cadastrado"
+    else:
+        normalized["session_label"] = normalized.get("session") or "Sessão sem identificação"
+    return normalized
+
+
 def simplify_ementa(value: str | None) -> str | None:
     """Paráfrase mecânica e conservadora do verbo inicial da ementa."""
     if not value:
@@ -104,8 +150,9 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         session_date = parse_date(session.get("date"))
         if not session_date:
             continue
+        normalized_session = normalize_session_agenda(session)
         days[session_date.isoformat()]["sessions"].append({
-            **session,
+            **normalized_session,
             "session_kind": "pauta oficial da sessão; status preservado como publicado pela Câmara",
         })
 
@@ -298,7 +345,7 @@ def render_markdown(digest: dict) -> str:
 
         for session in data.get("sessions", []):
             lines.extend([
-                f"### Sessão plenária — {session.get('session') or 'sessão sem identificação'}",
+                f"### Sessão plenária — {session.get('session_label') or session.get('session') or 'sessão sem identificação'}",
                 "- **Tipo de registro:** pauta oficial da sessão; não é, por si só, prova de debate ou votação.",
                 f"- **Status oficial:** {session.get('status') or 'não informado'}",
                 f"- **Oradores previstos/registrados na pauta:** {session.get('speakers') or 'não informado'}",
@@ -307,8 +354,16 @@ def render_markdown(digest: dict) -> str:
             for agenda_item in session.get("agenda", []):
                 identity = f"{agenda_item.get('type', '')} {agenda_item.get('number', '')}/{agenda_item.get('year', '')}".strip()
                 lines.append(f"  - **{identity or 'Matéria sem identificação'}** — {agenda_item.get('ementa') or 'ementa não informada'}")
+                if agenda_item.get("authors"):
+                    lines.append("    Autoria: " + ", ".join(agenda_item["authors"]))
                 if agenda_item.get("phase"):
-                    lines.append(f"    Fase indicada: {agenda_item['phase']}")
+                    lines.append(f"    Fase registrada: {agenda_item['phase']}")
+                if agenda_item.get("phase_at_date"):
+                    lines.append(f"    Fase na data da pauta: {agenda_item['phase_at_date']}")
+                if agenda_item.get("quorum"):
+                    lines.append(f"    Quórum: {agenda_item['quorum']}")
+                if agenda_item.get("substitutes"):
+                    lines.append(f"    Substitutivos: {agenda_item['substitutes']}")
             extended = session.get("extended_agenda") or {}
             if extended.get("status") == "error":
                 lines.append("- Pauta estendida: falha de consulta; pauta básica preservada.")
