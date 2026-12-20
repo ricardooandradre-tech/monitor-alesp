@@ -69,24 +69,22 @@ jobs:
                 fi
               else
                 conflicts="$(git diff --name-only --diff-filter=U)"
-                if [ "$conflicts" = "data/camara/reports/latest.json" ] || [ "$conflicts" = "$(printf 'data/camara/reports/latest.json\ndata/camara/state/tracked_matters.json')" ]; then
-                  git checkout --theirs -- data/camara/reports/latest.json
-                  git add data/camara/reports/latest.json
-                  if git diff --name-only --diff-filter=U | grep -qx 'data/camara/state/tracked_matters.json'; then
-                    git checkout --theirs -- data/camara/state/tracked_matters.json
-                    git add data/camara/state/tracked_matters.json
-                  fi
-                  GIT_EDITOR=true git rebase --continue
-                  if git push origin HEAD:main; then
-                    exit 0
-                  fi
-                else
-                  git rebase --abort
-                  echo "Conflito inesperado ao atualizar os relatórios da Câmara."
-                  exit 1
+              invalid_conflicts="$(printf '%s\n' "$conflicts" | grep -Ev '^(data/camara/reports/.*|data/camara/state/tracked_matters\.json)$' || true)"
+              if [ -n "$conflicts" ] && [ -z "$invalid_conflicts" ]; then
+                while IFS= read -r path; do
+                  [ -n "$path" ] || continue
+                  git checkout --theirs -- "$path"
+                  git add -- "$path"
+                done <<< "$conflicts"
+                GIT_EDITOR=true git rebase --continue
+                if git push origin HEAD:main; then
+                  exit 0
                 fi
-              fi
-            done
+              else
+                git rebase --abort
+                echo "Conflito inesperado ao atualizar os relatórios da Câmara."
+                exit 1
+              fi            done
 
             echo "Não foi possível publicar o relatório da Câmara após 3 tentativas."
             exit 1
