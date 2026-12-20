@@ -1,6 +1,6 @@
 # Votações de projetos — Câmara Municipal de São Paulo
 
-Atualizado em: 2026-12-20T12:01:09.129240-03:00
+Atualizado em: 2026-12-20T12:04:21.737533-03:00
 
 ## 2026-12-17
 
