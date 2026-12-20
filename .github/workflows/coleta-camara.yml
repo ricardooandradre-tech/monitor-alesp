@@ -13,6 +13,7 @@ on:
     paths:
       - "camara/**"
       - ".github/workflows/coleta-camara.yml"
+      - "data/camara/telegram_dispatch_2026-12-16.json"
   schedule:
     # 12:00 UTC = 09:00 em São Paulo
     - cron: "0 12 * * *"
