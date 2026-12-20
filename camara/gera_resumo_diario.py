@@ -34,22 +34,22 @@ def simplify_ementa(value: str | None) -> str | None:
     """Paráfrase automática e conservadora da ementa oficial."""
     if not value:
         return None
-    text = re.sub(r"\\s+", " ", str(value)).strip()
-    text = re.sub(r"\\s+e dá outras providências\\.?$", "", text, flags=re.I)
+    text = re.sub(r"\s+", " ", str(value)).strip()
+    text = re.sub(r"\s+e dá outras providências\.?$", "", text, flags=re.I)
     rules = (
-        (r"^fica denominada(?: como)?\\s+", "Dá o nome de "),
-        (r"^denomina\\s+", "Dá nome a "),
-        (r"^institui\\s+", "Cria "),
-        (r"^dispõe sobre\\s+", "Define regras sobre "),
-        (r"^altera\\s+", "Muda "),
-        (r"^autoriza\\s+", "Permite "),
-        (r"^estabelece\\s+", "Define "),
-        (r"^regulamenta\\s+", "Regula "),
-        (r"^revoga\\s+", "Revoga "),
-        (r"^inclui\\s+", "Inclui "),
-        (r"^concede\\s+", "Concede "),
-        (r"^proíbe\\s+", "Proíbe "),
-        (r"^cria\\s+", "Cria "),
+        (r"^fica denominada(?: como)?\s+", "Dá o nome de "),
+        (r"^denomina\s+", "Dá nome a "),
+        (r"^institui\s+", "Cria "),
+        (r"^dispõe sobre\s+", "Define regras sobre "),
+        (r"^altera\s+", "Muda "),
+        (r"^autoriza\s+", "Permite "),
+        (r"^estabelece\s+", "Define "),
+        (r"^regulamenta\s+", "Regula "),
+        (r"^revoga\s+", "Revoga "),
+        (r"^inclui\s+", "Inclui "),
+        (r"^concede\s+", "Concede "),
+        (r"^proíbe\s+", "Proíbe "),
+        (r"^cria\s+", "Cria "),
     )
     for pattern, replacement in rules:
         if re.search(pattern, text, re.I):
@@ -64,8 +64,8 @@ def _project_label(record: dict, candidate: dict) -> str | None:
     if label:
         return str(label)
     title = str(record.get("title") or "")
-    match = re.search(r"\\b(PL|PLO|PDL|PR|PLC)\\s*\\d+\\s*/\\s*\\d{4}\\b", title, re.I)
-    return re.sub(r"\\s+", " ", match.group(0)).upper() if match else None
+    match = re.search(r"\b(PL|PLO|PDL|PR|PLC)\s*\d+\s*/\s*\d{4}\b", title, re.I)
+    return re.sub(r"\s+", " ", match.group(0)).upper() if match else None
 
 
 def _names(value) -> list[str]:
@@ -167,7 +167,7 @@ def render_markdown(digest: dict) -> str:
                     line += " — " + ", ".join(item["names"])
                 lines.append(line)
             lines.append("")
-    return "\\n".join(lines).rstrip() + "\\n"
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def main() -> int:
@@ -176,7 +176,7 @@ def main() -> int:
     report = json.loads(SOURCE.read_text(encoding="utf-8"))
     digest = build_daily_digest(report)
     REPORTS.mkdir(parents=True, exist_ok=True)
-    OUTPUT_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OUTPUT_MD.write_text(render_markdown(digest), encoding="utf-8")
     print(json.dumps({
         "days": len(digest["days"]),
