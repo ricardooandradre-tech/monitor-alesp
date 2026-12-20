@@ -31,32 +31,13 @@ def parse_date(value: str | None) -> date | None:
 
 
 def simplify_ementa(value: str | None) -> str | None:
-    """Paráfrase automática e conservadora da ementa oficial."""
+    """Usa a ementa oficial limpa, sem parafrasear nem alterar o sentido."""
     if not value:
         return None
-    text = re.sub(r"\s+", " ", str(value)).strip()
-    text = re.sub(r"\s+e dá outras providências\.?$", "", text, flags=re.I)
-    rules = (
-        (r"^fica denominada(?: como)?\s+", "Dá o nome de "),
-        (r"^denomina\s+", "Dá nome a "),
-        (r"^institui\s+", "Cria "),
-        (r"^dispõe sobre\s+", "Define regras sobre "),
-        (r"^altera\s+", "Muda "),
-        (r"^autoriza\s+", "Permite "),
-        (r"^estabelece\s+", "Define "),
-        (r"^regulamenta\s+", "Regula "),
-        (r"^revoga\s+", "Revoga "),
-        (r"^inclui\s+", "Inclui "),
-        (r"^concede\s+", "Concede "),
-        (r"^proíbe\s+", "Proíbe "),
-        (r"^cria\s+", "Cria "),
-    )
-    for pattern, replacement in rules:
-        if re.search(pattern, text, re.I):
-            text = re.sub(pattern, replacement, text, count=1, flags=re.I)
-            return "A proposta " + text[0].lower() + text[1:]
-    return "A proposta trata do seguinte tema: " + text
-
+    text = re.sub(r"\\s+", " ", str(value)).strip()
+    text = re.sub(r"\\s*[,;]?\\s*e dá outras providências\\.?$", "", text, flags=re.I)
+    text = re.sub(r"^(?:A Câmara Municipal de São Paulo decreta:?\\s*|Projeto de lei:?\\s*)", "", text, flags=re.I)
+    return text.rstrip(" .;") + "." if text else None
 
 def _project_label(record: dict, candidate: dict) -> str | None:
     identity = candidate.get("matter_identity") or {}
@@ -152,7 +133,7 @@ def build_daily_digest(report: dict) -> dict:
         days[event_date.isoformat()]["votes"].append({
             "matter": matter,
             "authors": authors,
-            "summary": fallback.get("summary") or simplify_ementa(ementa),
+            "summary": simplify_ementa(ementa) or fallback.get("summary"),
             "official_ementa": ementa,
             "result": record.get("result") or "Resultado não informado",
             "vote_type": record.get("vote_type"),
