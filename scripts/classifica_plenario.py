@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from scripts.classificador_territorial import classify_session_decisions
+from classificador_territorial import classify_session_decisions
 
 source = Path("data/reports/plenario_probe.json")
 target = Path("data/reports/plenario_territorial.json")
@@ -33,9 +33,7 @@ for decision in classified:
             "territorial_impact": proposal.get("territorial_impact"),
         })
 
-counts = Counter(
-    row["territorial_impact"]["classification"] for row in proposal_rows
-)
+counts = Counter(row["territorial_impact"]["classification"] for row in proposal_rows)
 output = {
     "checked_at": report.get("checked_at"),
     "scope": "diagnostic_only_no_telegram",
