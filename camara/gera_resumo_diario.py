@@ -189,6 +189,9 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         "generated_at": report.get("collected_at"),
         "scope": "Câmara Municipal de São Paulo — todas as matérias, sem filtro temático",
         "event_collection_window_start": report.get("window_start"),
+        "session_collection_window_start": report.get("session_window_start"),
+        "transcript_collection_window_start": transcript_audit.get("window_start"),
+        "transcript_source_status": transcript_audit.get("sources", []),
         "historical_deliberations_included": True,
         "days": ordered,
         "rules": [
@@ -208,6 +211,8 @@ def render_markdown(digest: dict) -> str:
         "",
         f"Coleta: {digest.get('generated_at') or 'não informada'}",
         f"Janela dos eventos de tramitação: a partir de {digest.get('event_collection_window_start') or 'data não informada'}.",
+        f"Janela de pautas plenárias: a partir de {digest.get('session_collection_window_start') or 'data não informada'}.",
+        f"Janela de notas taquigráficas: a partir de {digest.get('transcript_collection_window_start') or 'data não informada'}.",
         "O histórico anual de deliberações pode conter decisões anteriores à janela de eventos.",
         "",
         "Todas as matérias são incluídas. Votos individuais aparecem somente quando a fonte oficial os publica.",
