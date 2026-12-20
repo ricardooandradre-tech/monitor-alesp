@@ -46,6 +46,9 @@ jobs:
         env:
           CAMARA_TARGET_YEAR: ${{ inputs.ano }}
         run: python camara/coletor_camara.py
+      - name: Coletar notas taquigráficas publicadas
+        continue-on-error: true
+        run: python camara/inspeciona_spregistro.py
       - name: Gerar diário legislativo completo
         run: python camara/gera_resumo_diario.py
       - name: Salvar relatório
