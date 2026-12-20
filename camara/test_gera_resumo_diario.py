@@ -85,13 +85,18 @@ class DailyDigestTests(unittest.TestCase):
             "window_start": "2026-12-19",
             "committee_activity_records": [{
                 "type": "PL", "number": "595", "year": "2023",
-                "forwarding_date": "2026-12-16T10:00:00",
-                "commission_code": "FIN",
-                "commission": "Comissão de Finanças",
-                "rapporteur": "Vereadora A",
-                "opinion_date_metadata": "2026-12-16T10:30:00",
-                "conclusion_metadata": "FAVORÁVEL",
-                "report_number": "2458", "report_year": "2026",
+                "ementa": "Institui política municipal.",
+                "authors": ["Vereador A"],
+                "committee_assignments": [{
+                    "forwarding_date": "2026-12-16T10:00:00",
+                    "commission_code": "FIN",
+                    "commission": "Comissão de Finanças",
+                    "rapporteur": "Vereadora A",
+                    "opinion_date_metadata": "2026-12-16T10:30:00",
+                    "conclusion_metadata": "FAVORÁVEL",
+                    "report_number": "2458", "report_year": "2026",
+                }],
+                "committee_deliberations": ["Favorável em reunião da comissão."],
                 "source_url": "https://example.test/committee",
             }],
         }
@@ -99,11 +104,13 @@ class DailyDigestTests(unittest.TestCase):
         day = digest["days"]["2026-12-16"]
         self.assertEqual(len(day["committee_routings"]), 1)
         self.assertEqual(len(day["committee_opinions"]), 1)
+        self.assertEqual(len(digest["undated_committee_deliberations"]), 1)
         markdown = render_markdown(digest)
         self.assertIn("Encaminhamentos às comissões", markdown)
         self.assertIn("Pareceres registrados no cadastro", markdown)
         self.assertIn("FAVORÁVEL", markdown)
         self.assertIn("não comprovam, isoladamente", markdown)
+        self.assertIn("Deliberações de comissão sem data explícita", markdown)
 
     def test_includes_unclassified_events_and_published_transcripts(self):
         report = {
