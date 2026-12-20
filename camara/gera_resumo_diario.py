@@ -158,6 +158,16 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
             "index_url": transcript.get("index_url"),
         })
 
+    for status in (report.get("voting_audit") or {}).get("daily_status", []):
+        status_date = parse_date(str(status.get("date") or "").replace("_", "/"))
+        if status_date:
+            days[status_date.isoformat()]["vote_source_status"] = status
+    for source_name, source_status in (report.get("sources") or {}).items():
+        if source_name.startswith("eventos_"):
+            source_date = parse_date(source_name.removeprefix("eventos_"))
+            if source_date:
+                days[source_date.isoformat()]["event_source_status"] = source_status
+
     for session in report.get("recent_sessions", []):
         session_date = parse_date(session.get("date"))
         if not session_date:
@@ -354,6 +364,26 @@ def render_markdown(digest: dict) -> str:
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
+        vote_status = data.get("vote_source_status")
+        if vote_status:
+            if vote_status.get("status") == "not_found":
+                lines.append(
+                    f"- **Fonte diária de votações:** arquivo não localizado (HTTP {vote_status.get('http_status') or 'sem código'}); "
+                    "isso não comprova, isoladamente, que não houve votação."
+                )
+            else:
+                lines.append(
+                    f"- **Fonte diária de votações:** {vote_status.get('status')}; "
+                    f"{vote_status.get('entries', 0)} registro(s) encontrados."
+                )
+            lines.append("")
+        event_status = data.get("event_source_status")
+        if event_status:
+            lines.append(
+                f"- **Fonte de eventos de tramitação:** {event_status.get('status')}; "
+                f"{event_status.get('item_count', 0)} matéria(s) no arquivo diário."
+            )
+            lines.append("")
         for observation in data.get("source_observations", []):
             lines.extend(["**Observação de consistência entre fontes:** " + observation, ""])
         for transcript in data.get("transcripts", []):
