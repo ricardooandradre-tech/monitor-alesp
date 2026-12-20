@@ -238,6 +238,7 @@ def render_markdown(digest: dict) -> str:
         for session in data.get("sessions", []):
             lines.extend([
                 f"### Sessão plenária — {session.get('session') or 'sessão sem identificação'}",
+                "- **Tipo de registro:** pauta oficial da sessão; não é, por si só, prova de debate ou votação.",
                 f"- **Status oficial:** {session.get('status') or 'não informado'}",
                 f"- **Oradores previstos/registrados na pauta:** {session.get('speakers') or 'não informado'}",
                 f"- **Matérias na pauta:** {len(session.get('agenda') or [])}",
