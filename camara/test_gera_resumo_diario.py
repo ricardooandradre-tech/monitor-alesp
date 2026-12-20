@@ -118,6 +118,16 @@ class DailyDigestTests(unittest.TestCase):
             simplify_ementa("Institui o Sistema Municipal de Cultura de São Paulo e dá outras providências."),
             "Institui o Sistema Municipal de Cultura de São Paulo."
         )
+        self.assertEqual(
+            simplify_ementa(
+                "Dispõe sobre medidas de proteção social e readequação de débitos e, e dá outras providências."
+            ),
+            "Dispõe sobre medidas de proteção social e readequação de débitos."
+        )
+        self.assertEqual(
+            simplify_ementa("Institui programa municipal,\\n cria diretrizes e dá outras providências."),
+            "Institui programa municipal, cria diretrizes."
+        )
         self.assertIsNone(simplify_ementa(None))
 
 
