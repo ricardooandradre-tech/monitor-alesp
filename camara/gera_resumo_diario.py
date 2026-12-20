@@ -310,7 +310,9 @@ def render_markdown(digest: dict) -> str:
                         lines.append(f"- **{item.get('matter')}** — {item.get('result')}")
                     else:
                         matter = f"{item.get('type')} {item.get('number')}/{item.get('year')}"
-                        lines.append(f"- **{matter}** — {item.get('summary') or item.get('description')} (registro em {item.get('recorded_date')})")
+                        lines.append(f"- **{matter}** — {item.get('summary') or 'ementa não informada'} (registro em {item.get('recorded_date')})")
+                    if item.get("description"):
+                        lines.append(f"  Detalhe do evento: {item['description']}")
                     if item.get("source_url"):
                         lines.append(f"  Fonte: {item['source_url']}")
                 lines.append("")
