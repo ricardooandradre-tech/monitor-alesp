@@ -154,16 +154,34 @@ class DailyDigestTests(unittest.TestCase):
                     "type": "PL", "number": "10", "year": "2026",
                     "ementa": "Institui política municipal."
                 }],
-                "extended_agenda": {"status": "ok", "source_url": "https://example.test/agenda"}
+                "extended_agenda": {
+                    "status": "ok",
+                    "source_url": "https://example.test/agenda",
+                    "data": {
+                        "sessao": "194ª Sessão Ordinária",
+                        "status": "Realizada",
+                        "oradores": "Vereadora A",
+                        "projetos": [{
+                            "tipo": "PL", "numero": 10, "ano": 2026,
+                            "ementa": "Institui política municipal.",
+                            "autores": [{"nome": "Vereador A"}],
+                            "fase": "Aprovado em 1ª Discussão",
+                            "faseNaData": "FASE DA DISCUSSÃO E VOTAÇÃO: 1ª",
+                        }]
+                    }
+                }
             }]
         }
         digest = build_daily_digest(report)
         session = digest["days"]["2026-12-18"]["sessions"][0]
         self.assertEqual(session["status"], "Realizada")
         self.assertEqual(session["agenda"][0]["type"], "PL")
+        self.assertEqual(session["agenda"][0]["ementa"], "Institui política municipal.")
+        self.assertEqual(session["agenda"][0]["authors"], ["Vereador A"])
         markdown = render_markdown(digest)
         self.assertIn("pauta oficial da sessão", markdown)
         self.assertIn("PL 10/2026", markdown)
+        self.assertIn("Autoria: Vereador A", markdown)
 
     def test_simplifies_common_ementa_openings_without_dropping_scope(self):
         self.assertEqual(
