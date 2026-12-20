@@ -70,7 +70,7 @@ def simplify_ementa(value: str | None) -> str | None:
 def build_daily_digest(report: dict) -> dict:
     """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
     days: dict[str, dict] = defaultdict(lambda: {
-        "votes": [], "deliberations": [], "plenary_events": [],
+        "votes": [], "sessions": [], "deliberations": [], "plenary_events": [],
         "appeals": [], "other_events": [], "committee_events": [],
         "published_opinions": [],
     })
@@ -80,6 +80,15 @@ def build_daily_digest(report: dict) -> dict:
         for item in (report.get("vote_alert_candidates") or {}).get("records", [])
         if item.get("app_id")
     }
+
+    for session in report.get("recent_sessions", []):
+        session_date = parse_date(session.get("date"))
+        if not session_date:
+            continue
+        days[session_date.isoformat()]["sessions"].append({
+            **session,
+            "session_kind": "pauta oficial da sessão; status preservado como publicado pela Câmara",
+        })
 
     for record in (report.get("voting_audit") or {}).get("records", []):
         event_date = parse_date(record.get("date")) or parse_date(record.get("index_date"))
@@ -147,7 +156,7 @@ def build_daily_digest(report: dict) -> dict:
         cursor = start
         while cursor <= end:
             days.setdefault(cursor.isoformat(), {
-                "votes": [], "deliberations": [], "plenary_events": [],
+                "votes": [], "sessions": [], "deliberations": [], "plenary_events": [],
                 "appeals": [], "other_events": [], "committee_events": [],
                 "published_opinions": [],
             })
@@ -158,7 +167,7 @@ def build_daily_digest(report: dict) -> dict:
         item = days[key]
         item["counts"] = {
             name: len(item[name])
-            for name in ("votes", "deliberations", "plenary_events", "appeals",
+            for name in ("votes", "sessions", "deliberations", "plenary_events", "appeals",
                          "other_events", "committee_events", "published_opinions")
         }
         ordered[key] = item
@@ -192,11 +201,32 @@ def render_markdown(digest: dict) -> str:
     for day, data in digest.get("days", {}).items():
         lines.extend([f"## {day}", ""])
         if not any(data.get(k) for k in (
-            "votes", "deliberations", "plenary_events", "appeals",
+            "votes", "sessions", "deliberations", "plenary_events", "appeals",
             "other_events", "committee_events", "published_opinions",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
+        for session in data.get("sessions", []):
+            lines.extend([
+                f"### Sessão plenária — {session.get('session') or 'sessão sem identificação'}",
+                f"- **Status oficial:** {session.get('status') or 'não informado'}",
+                f"- **Oradores previstos/registrados na pauta:** {session.get('speakers') or 'não informado'}",
+                f"- **Matérias na pauta:** {len(session.get('agenda') or [])}",
+            ])
+            for agenda_item in session.get("agenda", []):
+                identity = f"{agenda_item.get('type', '')} {agenda_item.get('number', '')}/{agenda_item.get('year', '')}".strip()
+                lines.append(f"  - **{identity or 'Matéria sem identificação'}** — {agenda_item.get('ementa') or 'ementa não informada'}")
+                if agenda_item.get("phase"):
+                    lines.append(f"    Fase indicada: {agenda_item['phase']}")
+            extended = session.get("extended_agenda") or {}
+            if extended.get("status") == "error":
+                lines.append("- Pauta estendida: falha de consulta; pauta básica preservada.")
+            if session.get("source_url"):
+                lines.append(f"- **Fonte da pauta:** {session['source_url']}")
+            if extended.get("source_url"):
+                lines.append(f"- **Fonte da pauta estendida:** {extended['source_url']}")
+            lines.append("")
+
         for vote in data.get("votes", []):
             lines.extend([
                 f"### {vote.get('matter') or vote.get('title') or 'Votação sem identificação'}",
