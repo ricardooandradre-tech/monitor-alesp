@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Gera um diário legislativo municipal sem filtros de relevância editorial.
+
+Usa apenas os registros coletados em latest.json. Distingue votação efetiva,
+resultado de deliberação e movimentação administrativa de tramitação.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "data" / "camara" / "reports"
+SOURCE = REPORTS / "latest.json"
+OUTPUT_JSON = REPORTS / "resumo_diario.json"
+OUTPUT_MD = REPORTS / "resumo_diario.md"
+
+
+def parse_date(value: str | None) -> date | None:
+    if not value:
+        return None
+    value = str(value).strip()
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return datetime.strptime(value[:10], fmt).date()
+        except ValueError:
+            pass
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+
+
+def deliberation_date(result: str) -> date | None:
+    match = re.search(r"\bem\s+(\d{2}/\d{2}/\d{4})\b", result or "", re.I)
+    return parse_date(match.group(1)) if match else None
+
+
+def build_daily_digest(report: dict) -> dict:
+    """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
+    days: dict[str, dict] = defaultdict(lambda: {
+        "votes": [], "deliberations": [], "procedure_events": [],
+        "committee_events": [], "published_opinions": [],
+    })
+
+    candidates = {
+        item.get("app_id"): item
+        for item in (report.get("vote_alert_candidates") or {}).get("records", [])
+        if item.get("app_id")
+    }
+
+    for record in (report.get("voting_audit") or {}).get("records", []):
+        event_date = parse_date(record.get("date")) or parse_date(record.get("index_date"))
+        if not event_date:
+            continue
+        candidate = candidates.get(record.get("app_id"), {})
+        identity = candidate.get("matter_identity") or {}
+        votes = record.get("votes") or []
+        vote = {
+            "app_id": record.get("app_id"),
+            "date": event_date.isoformat(),
+            "title": record.get("title"),
+            "matter": identity.get("label"),
+            "ementa": candidate.get("ementa"),
+            "authors": candidate.get("promovente"),
+            "result": record.get("result"),
+            "vote_type": record.get("vote_type"),
+            "summary": record.get("summary") or {},
+            "consistency_status": record.get("consistency_status"),
+            "votes": votes,
+            "source_url": record.get("url") or candidate.get("source_url"),
+        }
+        days[event_date.isoformat()]["votes"].append(vote)
+
+    for date_text, audit in (report.get("event_audits") or {}).items():
+        for category, records in (audit.get("categories") or {}).items():
+            for record in records:
+                recorded = parse_date(record.get("event_recorded_at")) or parse_date(date_text)
+                if not recorded:
+                    continue
+                normalized = {
+                    **record,
+                    "recorded_date": recorded.isoformat(),
+                    "date_semantics": "data do registro de tramitação; não comprova, isoladamente, a data da reunião ou votação",
+                }
+                if category == "parecer_publicado":
+                    days[recorded.isoformat()]["published_opinions"].append(normalized)
+                elif category == "deliberacao_comissao_registrada":
+                    days[recorded.isoformat()]["committee_events"].append(normalized)
+                else:
+                    days[recorded.isoformat()]["procedure_events"].append(normalized)
+
+    for matter in (report.get("deliberation_audit") or {}).get("records", []):
+        for result in matter.get("results") or []:
+            decided = deliberation_date(result)
+            if not decided:
+                continue
+            days[decided.isoformat()]["deliberations"].append({
+                "matter": f'{matter.get("type", "")} {matter.get("number", "")}/{matter.get("year", "")}'.strip(),
+                "result": result,
+                "source_key": matter.get("key"),
+            })
+
+    start = parse_date(report.get("window_start"))
+    end = parse_date(report.get("collected_at"))
+    if start and end:
+        cursor = start
+        while cursor <= end:
+            days.setdefault(cursor.isoformat(), {
+                "votes": [], "deliberations": [], "procedure_events": [],
+                "committee_events": [], "published_opinions": [],
+            })
+            cursor += timedelta(days=1)
+
+    ordered = {}
+    for key in sorted(days):
+        item = days[key]
+        item["counts"] = {
+            name: len(item[name])
+            for name in ("votes", "deliberations", "procedure_events",
+                         "committee_events", "published_opinions")
+        }
+        ordered[key] = item
+    return {
+        "generated_at": report.get("collected_at"),
+        "scope": "Câmara Municipal de São Paulo — todas as matérias, sem filtro temático",
+        "window_start": report.get("window_start"),
+        "days": ordered,
+        "rules": [
+            "Todas as matérias e votações coletadas são incluídas, independentemente de tema, autoria ou partido.",
+            "Votações nominais exibem a lista individual e o placar; votações simbólicas não recebem votos individuais inventados.",
+            "Deliberações são datadas pela data expressa no resultado oficial.",
+            "Eventos de tramitação são identificados como registros administrativos, sem presumir que sejam a data da decisão.",
+            "Ausência de registro em uma fonte não significa que não houve debate ou atividade legislativa.",
+        ],
+    }
+
+
+def render_markdown(digest: dict) -> str:
+    lines = [
+        "# Diário legislativo — Câmara Municipal de São Paulo",
+        "",
+        f"Coleta: {digest.get('generated_at') or 'não informada'}",
+        "",
+        "Todas as matérias são incluídas. Votos individuais aparecem somente quando a fonte oficial os publica.",
+        "",
+    ]
+    for day, data in digest.get("days", {}).items():
+        lines.extend([f"## {day}", ""])
+        if not any(data.get(k) for k in (
+            "votes", "deliberations", "procedure_events",
+            "committee_events", "published_opinions",
+        )):
+            lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
+            continue
+        for vote in data.get("votes", []):
+            lines.extend([
+                f"### {vote.get('matter') or vote.get('title') or 'Votação sem identificação'}",
+                f"- **Tipo:** {'Nominal' if vote.get('vote_type') == 'nominal' else 'Simbólica'}",
+                f"- **Resultado:** {vote.get('result') or 'não informado'}",
+            ])
+            if vote.get("ementa"):
+                lines.append(f"- **Do que trata:** {vote['ementa']}")
+            if vote.get("authors"):
+                lines.append(f"- **Autoria/promovente:** {vote['authors']}")
+            summary = vote.get("summary") or {}
+            if summary:
+                lines.append("- **Placar:** " + ", ".join(f"{k}: {v}" for k, v in summary.items()))
+            if vote.get("vote_type") == "nominal":
+                grouped = defaultdict(list)
+                for voter in vote.get("votes", []):
+                    grouped[voter.get("voto") or "Não informado"].append(voter.get("vereador", ""))
+                for label in ("Sim", "Não", "Abstenção", "Ausente", "Obstrução"):
+                    if grouped.get(label):
+                        lines.append(f"- **{label}:** " + ", ".join(grouped[label]))
+            if vote.get("consistency_status") not in (None, "match"):
+                lines.append(f"- **Conferência do placar:** {vote.get('consistency_status')}")
+            if vote.get("source_url"):
+                lines.append(f"- **Fonte:** {vote['source_url']}")
+            lines.append("")
+        for heading, key in (
+            ("Deliberações registradas", "deliberations"),
+            ("Movimentações em comissões", "committee_events"),
+            ("Pareceres publicados", "published_opinions"),
+            ("Outras movimentações", "procedure_events"),
+        ):
+            if data.get(key):
+                lines.extend([f"### {heading}", ""])
+                for item in data[key]:
+                    if key == "deliberations":
+                        lines.append(f"- **{item.get('matter')}** — {item.get('result')}")
+                    else:
+                        matter = f"{item.get('type')} {item.get('number')}/{item.get('year')}"
+                        lines.append(f"- **{matter}** — {item.get('summary') or item.get('description')} (registro em {item.get('recorded_date')})")
+                lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main() -> int:
+    if not SOURCE.exists():
+        raise SystemExit(f"Relatório de coleta não encontrado: {SOURCE}")
+    report = json.loads(SOURCE.read_text(encoding="utf-8"))
+    digest = build_daily_digest(report)
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    OUTPUT_JSON.write_text(json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT_MD.write_text(render_markdown(digest), encoding="utf-8")
+    print(json.dumps({
+        "days": len(digest["days"]),
+        "votes": sum(x["counts"]["votes"] for x in digest["days"].values()),
+        "deliberations": sum(x["counts"]["deliberations"] for x in digest["days"].values()),
+        "committee_events": sum(x["counts"]["committee_events"] for x in digest["days"].values()),
+        "published_opinions": sum(x["counts"]["published_opinions"] for x in digest["days"].values()),
+        "telegram_sent": False,
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
