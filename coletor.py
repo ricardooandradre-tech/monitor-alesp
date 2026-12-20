@@ -351,6 +351,32 @@ def sort_pending_events(events: list[dict], fallback_date):
     return sorted(events, key=lambda event: event_sort_key(event, fallback_date))
 
 
+def build_preview_message(run: dict, pending: list[dict], target_date=None) -> str:
+    """Monta uma prévia sem transmitir nem marcar eventos como notificados."""
+    ok = run.get("summary", {}).get("ok", 0)
+    total = run.get("summary", {}).get("total", len(SOURCES))
+    window = target_date.strftime("%d/%m/%Y") if target_date else "últimos 3 dias"
+    lines = [
+        "PRÉVIA — Monitor ALESP | CAPITAL DE SÃO PAULO",
+        f"Janela: {window} (horário de São Paulo)",
+        f"Fontes oficiais: {ok}/{total} OK",
+        f"Eventos novos elegíveis: {len(pending)}",
+    ]
+    if pending:
+        labels = {"Parecer": "PARECER RELEVANTE", "Deliberação em comissão": "DELIBERAÇÃO EM COMISSÃO", "Votação em comissão": "VOTAÇÃO EM COMISSÃO"}
+        fallback_date = target_date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        for event in sort_pending_events(pending, fallback_date):
+            lines.append(f"[{labels.get(event['kind'], event['kind'].upper())}] {event['date']}: {event['text']}")
+    else:
+        lines.append("Nenhum parecer, deliberação ou votação elegível para a capital nesta janela.")
+    candidates = run.get("capital_filter_summary", {}).get("capital_propositura_candidates", [])
+    if candidates:
+        lines.extend(["", "Proposituras identificadas para acompanhamento (não são alertas de votação):"])
+        lines.extend(item.get("text", "") for item in candidates)
+    lines.extend(["", "MODO PRÉVIA: nenhuma mensagem foi enviada ao Telegram e nenhum evento foi marcado como notificado."])
+    return "\\n".join(lines)
+
+
 def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -393,27 +419,31 @@ def main() -> int:
     report_path = REPORTS / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+".json")
     report_path.write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (REPORTS/"latest.json").write_text(json.dumps(run,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    try:
-        if pending:
-            title = f"Monitor ALESP — CAPITAL DE SÃO PAULO\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo)\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
-            labels = {
-                "Parecer": "PARECER RELEVANTE",
-                "Deliberação em comissão": "DELIBERAÇÃO EM COMISSÃO",
-                "Votação em comissão": "VOTAÇÃO EM COMISSÃO",
-            }
-            fallback_date = target_date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-            ordered = sort_pending_events(pending, fallback_date)
-            send_telegram_batches(title, [
-                f"[{labels.get(e['kind'], e['kind'].upper())}] {e['date']}: {e['text']}"
-                for e in ordered
-            ])
-            notified.update(e["key"] for e in pending)
-            state_path.write_text(json.dumps({"updated_at":utc_now(),"keys":sorted(notified)[-20000:]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        else:
-            send_telegram(f"Monitor ALESP — coleta {run['collected_at']}\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo).\nFontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\nNenhum evento novo da capital nessa janela.\nRelatório: {report_path.name}")
-    except Exception as exc:
-        print(f"[ERRO] Telegram: {type(exc).__name__}: {exc}",file=sys.stderr)
-        failed += 1
+    preview_only = os.getenv("MONITOR_PREVIEW_ONLY", "").strip().lower() in {"1", "true", "yes", "sim"}
+    if preview_only:
+        preview = build_preview_message(run, pending, target_date)
+        run["preview_only"] = True
+        run["preview_message"] = preview
+        serialized = json.dumps(run, ensure_ascii=False, indent=2) + "\\n"
+        (REPORTS / "latest.json").write_text(serialized, encoding="utf-8")
+        report_path.write_text(serialized, encoding="utf-8")
+        (REPORTS / "preview_latest.txt").write_text(preview + "\\n", encoding="utf-8")
+        print("\\n" + preview)
+    else:
+        try:
+            if pending:
+                title = f"Monitor ALESP — CAPITAL DE SÃO PAULO\\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo)\\n{len(pending)} eventos novos; fontes OK: {ok}/{len(SOURCES)}."
+                labels = {"Parecer": "PARECER RELEVANTE", "Deliberação em comissão": "DELIBERAÇÃO EM COMISSÃO", "Votação em comissão": "VOTAÇÃO EM COMISSÃO"}
+                fallback_date = target_date or datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+                ordered = sort_pending_events(pending, fallback_date)
+                send_telegram_batches(title, [f"[{labels.get(e['kind'], e['kind'].upper())}] {e['date']}: {e['text']}" for e in ordered])
+                notified.update(e["key"] for e in pending)
+                state_path.write_text(json.dumps({"updated_at":utc_now(),"keys":sorted(notified)[-20000:]},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+            else:
+                send_telegram(f"Monitor ALESP — coleta {run['collected_at']}\\nJanela: {target_date.strftime('%d/%m/%Y') if target_date else 'últimos 3 dias'} (horário de São Paulo).\\nFontes: {ok}/{len(SOURCES)} OK; {failed} com erro.\\nNenhum evento novo da capital nessa janela.\\nRelatório: {report_path.name}")
+        except Exception as exc:
+            print(f"[ERRO] Telegram: {type(exc).__name__}: {exc}",file=sys.stderr)
+            failed += 1
     return 1 if failed else 0
 
 if __name__ == "__main__":
