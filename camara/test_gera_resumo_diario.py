@@ -146,9 +146,14 @@ class DailyDigestTests(unittest.TestCase):
         report = {
             "collected_at": "2026-12-19T09:00:00-03:00",
             "window_start": "2026-12-17",
+            "voting_audit": {"records": [{
+                "app_id": "symbolic-test", "date": "18/12/2026",
+                "title": "Votação simbólica PL 10/2026", "result": "Aprovado",
+                "vote_type": "symbolic", "summary": {}, "votes": [],
+            }]},
             "recent_sessions": [{
                 "key": "123", "session": "194ª Sessão Ordinária",
-                "date": "2026-12-18", "status": "Realizada",
+                "date": "2026-12-18", "status": "Prevista",
                 "speakers": "Vereadora A",
                 "agenda": [{
                     "type": "PL", "number": "10", "year": "2026",
@@ -174,7 +179,8 @@ class DailyDigestTests(unittest.TestCase):
         }
         digest = build_daily_digest(report)
         session = digest["days"]["2026-12-18"]["sessions"][0]
-        self.assertEqual(session["status"], "Realizada")
+        self.assertEqual(session["status"], "Prevista")
+        self.assertTrue(digest["days"]["2026-12-18"]["source_observations"])
         self.assertEqual(session["agenda"][0]["type"], "PL")
         self.assertEqual(session["agenda"][0]["ementa"], "Institui política municipal.")
         self.assertEqual(session["agenda"][0]["authors"], ["Vereador A"])
@@ -182,6 +188,7 @@ class DailyDigestTests(unittest.TestCase):
         self.assertIn("pauta oficial da sessão", markdown)
         self.assertIn("PL 10/2026", markdown)
         self.assertIn("Autoria: Vereador A", markdown)
+        self.assertIn("Observação de consistência entre fontes", markdown)
 
     def test_simplifies_common_ementa_openings_without_dropping_scope(self):
         self.assertEqual(
