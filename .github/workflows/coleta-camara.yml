@@ -60,7 +60,6 @@ jobs:
           git add -f data/camara/reports data/camara/state
           if ! git diff --cached --quiet; then
             git commit -m "Atualiza relatório da Câmara Municipal"
-
             for attempt in 1 2 3; do
               git fetch origin main
               if git rebase origin/main; then
@@ -69,24 +68,24 @@ jobs:
                 fi
               else
                 conflicts="$(git diff --name-only --diff-filter=U)"
-              invalid_conflicts="$(printf '%s\n' "$conflicts" | grep -Ev '^(data/camara/reports/.*|data/camara/state/tracked_matters\.json)$' || true)"
-              if [ -n "$conflicts" ] && [ -z "$invalid_conflicts" ]; then
-                while IFS= read -r path; do
-                  [ -n "$path" ] || continue
-                  git checkout --theirs -- "$path"
-                  git add -- "$path"
-                done <<< "$conflicts"
-                GIT_EDITOR=true git rebase --continue
-                if git push origin HEAD:main; then
-                  exit 0
+                invalid_conflicts="$(printf '%s\\n' "$conflicts" | grep -Ev '^(data/camara/reports/.*|data/camara/state/tracked_matters\\.json)$' || true)"
+                if [ -n "$conflicts" ] && [ -z "$invalid_conflicts" ]; then
+                  while IFS= read -r path; do
+                    [ -n "$path" ] || continue
+                    git checkout --theirs -- "$path"
+                    git add -- "$path"
+                  done <<< "$conflicts"
+                  GIT_EDITOR=true git rebase --continue
+                  if git push origin HEAD:main; then
+                    exit 0
+                  fi
+                else
+                  git rebase --abort
+                  echo "Conflito inesperado ao atualizar os relatórios da Câmara."
+                  exit 1
                 fi
-              else
-                git rebase --abort
-                echo "Conflito inesperado ao atualizar os relatórios da Câmara."
-                exit 1
               fi
             done
-
             echo "Não foi possível publicar o relatório da Câmara após 3 tentativas."
             exit 1
           fi
