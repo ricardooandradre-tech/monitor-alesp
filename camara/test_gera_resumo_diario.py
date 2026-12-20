@@ -79,6 +79,36 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(len(day["committee_events"]), 1)
         self.assertIn("não comprova", day["committee_events"][0]["date_semantics"])
 
+    def test_includes_unclassified_events_and_published_transcripts(self):
+        report = {
+            "collected_at": "2026-12-19T09:00:00-03:00",
+            "window_start": "2026-12-19",
+            "event_audits": {"2026-12-19": {"categories": {
+                "outro": [{
+                    "type": "REQ", "number": "10", "year": "2026",
+                    "summary": "Requer informações.",
+                    "description": "Encaminhado para providências.",
+                    "event_recorded_at": "2026-12-19T10:00:00",
+                }]
+            }}},
+        }
+        transcript_audit = {"records": [{
+            "date": "2026-12-19",
+            "session": "195ª Sessão Ordinária",
+            "transcript_status": "ok",
+            "speakers": ["Vereador A"],
+            "excerpt": "Trecho da sessão.",
+            "transcript_url": "https://example.test/transcript",
+        }]}
+        digest = build_daily_digest(report, transcript_audit=transcript_audit)
+        day = digest["days"]["2026-12-19"]
+        self.assertEqual(len(day["other_events"]), 1)
+        self.assertEqual(len(day["transcripts"]), 1)
+        markdown = render_markdown(digest)
+        self.assertIn("Registro taquigráfico", markdown)
+        self.assertIn("Transcrição integral", markdown)
+        self.assertIn("Encaminhado para providências", markdown)
+
     def test_includes_session_schedule_and_agenda_as_distinct_from_votes(self):
         report = {
             "collected_at": "2026-12-19T09:00:00-03:00",
