@@ -75,19 +75,33 @@ def _load_state() -> dict:
     return json.loads(STATE.read_text(encoding="utf-8"))
 
 
+def _save_state(state: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+
+
 def send_messages(messages: list[str], day: str) -> int:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         raise RuntimeError("Secrets TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID precisam estar configurados.")
 
+    payload_hash = hashlib.sha256("\\n\\n".join(messages).encode("utf-8")).hexdigest()
     state = _load_state()
     sent_dates = state.setdefault("sent_dates", {})
-    if day in sent_dates:
+    progress = sent_dates.get(day) or {}
+    if progress.get("status") == "sent":
         print(f"Envio de {day} já registrado; nenhuma mensagem repetida.")
         return 0
+    if progress.get("sha256") and progress["sha256"] != payload_hash:
+        raise RuntimeError("O resumo mudou durante um envio parcial; interrompido para evitar misturar versões.")
 
-    for index, message in enumerate(messages, start=1):
+    already_sent = int(progress.get("sent_messages") or 0)
+    if already_sent > len(messages):
+        raise RuntimeError("O estado de envio excede a quantidade atual de mensagens.")
+
+    for index in range(already_sent, len(messages)):
+        message = messages[index]
         body = json.dumps({
             "chat_id": chat_id,
             "text": message,
@@ -102,19 +116,29 @@ def send_messages(messages: list[str], day: str) -> int:
         try:
             with urlopen(request, timeout=30) as response:
                 result = json.loads(response.read().decode("utf-8"))
-        except (HTTPError, URLError, TimeoutError) as exc:
-            raise RuntimeError(f"Falha ao enviar a parte {index}/{len(messages)} ao Telegram: {exc}") from exc
+        except HTTPError as exc:
+            raise RuntimeError(f"Falha ao enviar a parte {index + 1}/{len(messages)} ao Telegram (HTTP {exc.code}).") from None
+        except (URLError, TimeoutError):
+            raise RuntimeError(f"Falha de conexão ao enviar a parte {index + 1}/{len(messages)} ao Telegram.") from None
         if not result.get("ok"):
-            raise RuntimeError(f"Telegram recusou a parte {index}/{len(messages)}: {result.get('description', 'erro sem descrição')}")
+            raise RuntimeError(f"Telegram recusou a parte {index + 1}/{len(messages)}: {result.get('description', 'erro sem descrição')}")
 
-    payload_hash = hashlib.sha256("\n\n".join(messages).encode("utf-8")).hexdigest()
+        sent_dates[day] = {
+            "status": "sending",
+            "sent_messages": index + 1,
+            "messages": len(messages),
+            "sha256": payload_hash,
+        }
+        _save_state(state)
+
     sent_dates[day] = {
+        "status": "sent",
+        "sent_messages": len(messages),
         "sent_at": datetime.now(timezone.utc).isoformat(),
         "messages": len(messages),
         "sha256": payload_hash,
     }
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _save_state(state)
     print(json.dumps({"telegram_sent": True, "date": day, "messages": len(messages)}, ensure_ascii=False))
     return len(messages)
 
