@@ -361,6 +361,7 @@ def render_markdown(digest: dict) -> str:
             "votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
             "other_events", "committee_events", "committee_routings",
             "committee_opinions", "committee_deliberations", "published_opinions",
+            "vote_source_status", "event_source_status",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
