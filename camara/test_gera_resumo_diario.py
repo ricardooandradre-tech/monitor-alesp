@@ -15,10 +15,10 @@ class DailyDigestTests(unittest.TestCase):
                 "vote_type": "nominal",
                 "summary": {"Sim": 2, "Não": 1, "Abstenção": 1},
                 "votes": [
-                    {"vereador": "A", "voto": "Sim"},
-                    {"vereador": "B", "voto": "Sim"},
-                    {"vereador": "C", "voto": "Não"},
-                    {"vereador": "D", "voto": "Abstenção"},
+                    {"vereador": "A", "partido": "PT", "voto": "Sim"},
+                    {"vereador": "B", "partido": "PL", "voto": "Sim"},
+                    {"vereador": "C", "partido": "MDB", "voto": "Não"},
+                    {"vereador": "D", "partido": "PSOL", "voto": "Abstenção"},
                 ],
             }]},
             "vote_alert_candidates": {"records": [{
@@ -32,15 +32,15 @@ class DailyDigestTests(unittest.TestCase):
         vote = digest["days"]["2026-12-19"]["votes"][0]
         self.assertEqual(vote["matter"], "PL 10/2026")
         self.assertEqual(vote["authors"], ["Vereador X", "Vereadora Y"])
-        self.assertEqual(vote["counts"]["A favor"]["count"], 2)
-        self.assertEqual(vote["counts"]["A favor"]["names"], ["A", "B"])
-        self.assertEqual(vote["counts"]["Contra"]["names"], ["C"])
-        self.assertEqual(vote["counts"]["Abstenções"]["names"], ["D"])
+        self.assertEqual(vote["counts"]["A favor"]["party_counts"], {"PL": 1, "PT": 1})
+        self.assertEqual(vote["counts"]["Contra"]["party_counts"], {"MDB": 1})
+        self.assertEqual(vote["counts"]["Abstenções"]["party_counts"], {"PSOL": 1})
+        
         output = render_markdown(digest)
         self.assertIn("**Autor(es):** Vereador X, Vereadora Y", output)
-        self.assertIn("**A favor:** 2 — A, B", output)
-        self.assertIn("**Contra:** 1 — C", output)
-        self.assertIn("**Abstenções:** 1 — D", output)
+        self.assertIn("**A favor:** PL: 1, PT: 1", output)
+        self.assertIn("**Contra:** MDB: 1", output)
+        self.assertIn("**Abstenções:** PSOL: 1", output)
 
     def test_symbolic_vote_does_not_invent_individual_names(self):
         report = {
@@ -56,9 +56,8 @@ class DailyDigestTests(unittest.TestCase):
         }
         vote = build_daily_digest(report)["days"]["2026-12-19"]["votes"][0]
         self.assertIsNone(vote["counts"]["A favor"]["count"])
-        self.assertEqual(vote["counts"]["A favor"]["names"], [])
         output = render_markdown({"generated_at": None, "days": {"2026-12-19": {"votes": [vote]}}})
-        self.assertIn("**A favor:** não informado", output)
+        self.assertIn("**Distribuição por partido:** não disponível na fonte", output)
         self.assertNotIn("**A favor:** 0", output)
 
     def test_ignores_procedural_votes_without_project_identity(self):
