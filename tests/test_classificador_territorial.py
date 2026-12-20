@@ -46,6 +46,19 @@ class TerritorialClassifierTests(unittest.TestCase):
         result = self.classify("Institui serviço no Município de Campinas, Estado de São Paulo.")
         self.assertEqual(result["classification"], "needs_review")
 
+
+    def test_englobed_decision_does_not_transfer_capital_reference(self):
+        decisions = [{
+            "description": "Coloca em votação matérias relativas ao Município de São Paulo.",
+            "proposals": [
+                {"proposal_id": "1", "official_metadata": {"summary": "Programa de saúde municipal."}},
+                {"proposal_id": "2", "official_metadata": {"summary": "Política nacional de educação."}},
+            ],
+        }]
+        rows = classify_session_decisions(decisions)[0]["proposals"]
+        self.assertEqual(rows[0]["territorial_impact"]["classification"], "no_evidence")
+        self.assertEqual(rows[1]["territorial_impact"]["classification"], "no_evidence")
+
     def test_proposal_classification_does_not_borrow_other_proposal_location(self):
         decisions = [{
             "description": "Coloca em votação duas matérias.",
