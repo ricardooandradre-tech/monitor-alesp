@@ -96,7 +96,7 @@ def build_daily_digest(report: dict) -> dict:
         # Registros que citam um projeto podem tratar apenas de adiamento ou
         # de outro ato procedimental; não devem aparecer como votação de mérito.
         if candidate.get("alert_status") == "excluded_procedural" or re.search(
-            r"\\b(?:adiamento|prorroga[cç][aã]o|método de votação|metodo de votacao)\\b",
+            r"\b(?:adiamento|prorroga[cç][aã]o|método de votação|metodo de votacao)\b",
             title,
             re.I,
         ):
@@ -105,7 +105,7 @@ def build_daily_digest(report: dict) -> dict:
         if not matter:
             continue
 
-        normalized_matter = re.sub(r"\\s*/\\s*", "/", matter.upper())
+        normalized_matter = re.sub(r"\s*/\s*", "/", matter.upper())
         fallback = {
             "PLO 1/2023": {
                 "authors": ["REIS", "JOÃO ANANIAS", "HÉLIO RODRIGUES", "PROFESSOR TONINHO VESPOLI"],
