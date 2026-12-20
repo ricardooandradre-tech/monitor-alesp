@@ -9,6 +9,9 @@ class CommitteeActivityTests(unittest.TestCase):
         <Projetos xmlns="http://saopaulo.sp.leg.br">
           <Projeto>
             <Chave>460110</Chave><Tipo>PL</Tipo><Numero>595</Numero><Ano>2023</Ano>
+            <Deliberacoes>
+              <Deliberacao><Resultado>Favorável em reunião da comissão.</Resultado></Deliberacao>
+            </Deliberacoes>
             <Encaminhamentos>
               <Encaminhamento>
                 <Sequencia>1</Sequencia><Data>2026-12-16T10:00:00</Data>
@@ -35,6 +38,7 @@ class CommitteeActivityTests(unittest.TestCase):
         project = records[0]
         self.assertEqual(project["type"], "PL")
         self.assertEqual(project["number"], "595")
+        self.assertEqual(project["committee_deliberations"], ["Favorável em reunião da comissão."])
         self.assertEqual(len(project["committee_assignments"]), 2)
         self.assertEqual({x["commission_code"] for x in project["committee_assignments"]}, {"FIN", "URB"})
         fin = next(x for x in project["committee_assignments"] if x["commission_code"] == "FIN")
