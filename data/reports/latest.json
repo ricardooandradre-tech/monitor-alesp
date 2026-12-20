@@ -1,6 +1,6 @@
 {
-  "collected_at": "2026-12-20T11:55:35.397931+00:00",
-  "target_date": null,
+  "collected_at": "2026-12-20T16:12:35.475599+00:00",
+  "target_date": "2026-12-18",
   "sources": [
     {
       "source": "proposituras",
@@ -508,7 +508,7 @@
           "dtPublicacao": "18/12/2026"
         }
       ],
-      "elapsed_seconds": 61.28,
+      "elapsed_seconds": 69.3,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -552,7 +552,7 @@
       "recent_window_start": "2026-12-18",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 19.79,
+      "elapsed_seconds": 29.38,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -593,7 +593,7 @@
       "recent_window_start": "2026-12-18",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 6.17,
+      "elapsed_seconds": 6.78,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -1062,7 +1062,7 @@
           "nrOrdem": "2"
         }
       ],
-      "elapsed_seconds": 128.77,
+      "elapsed_seconds": 244.58,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -1112,7 +1112,7 @@
       "recent_window_start": "2026-12-18",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 2.63,
+      "elapsed_seconds": 3.21,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -1180,7 +1180,7 @@
       "recent_window_start": "2026-12-18",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 24.75,
+      "elapsed_seconds": 30.47,
       "snapshot": "data/raw/pareceres/latest.xml"
     },
     {
@@ -1224,7 +1224,7 @@
       "recent_window_start": "2026-12-18",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 12.49,
+      "elapsed_seconds": 25.08,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     }
   ],
@@ -1234,8 +1234,8 @@
     "failed": 0,
     "recent_events_total": 119,
     "new_events_to_notify": 0,
-    "recent_window_days": 3,
-    "recent_window_start": null,
+    "recent_window_days": 1,
+    "recent_window_start": "2026-12-18",
     "recent_window_timezone": "America/Sao_Paulo"
   },
   "capital_filter_summary": {
