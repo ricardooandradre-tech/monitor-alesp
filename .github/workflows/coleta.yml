@@ -6,8 +6,16 @@ on:
       data:
         description: "Data exata a consultar (AAAA-MM-DD); vazio usa os últimos 3 dias"
         required: false
-        default: "2026-12-18"
+        default: ""
         type: string
+      modo:
+        description: "Prévia apenas gera o texto e não envia nada ao Telegram"
+        required: true
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - previsualizacao
   push:
     branches: [main]
     paths:
@@ -42,9 +50,10 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Executar coleta
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.modo == 'previsualizacao' && '' || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ inputs.modo == 'previsualizacao' && '' || secrets.TELEGRAM_CHAT_ID }}
           MONITOR_TARGET_DATE: ${{ inputs.data }}
+          MONITOR_PREVIEW_ONLY: ${{ inputs.modo == 'previsualizacao' }}
         run: python coletor.py
       - name: Salvar relatório
         if: always()
