@@ -84,7 +84,8 @@ jobs:
                 git rebase --abort
                 echo "Conflito inesperado ao atualizar os relatórios da Câmara."
                 exit 1
-              fi            done
+              fi
+            done
 
             echo "Não foi possível publicar o relatório da Câmara após 3 tentativas."
             exit 1
