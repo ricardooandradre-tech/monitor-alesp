@@ -354,6 +354,59 @@ def audit_committee_metadata(records: list[dict]) -> dict:
     }
 
 
+def extract_committee_activity(payload: bytes, source_url: str | None = None) -> list[dict]:
+    """Extrai todos os encaminhamentos e metadados de parecer por matéria/comissão."""
+    root = ET.fromstring(payload)
+    records = []
+    for node in root.iter():
+        if local_name(node.tag).lower() != "projeto":
+            continue
+        matter = {
+            "type": child_text(node, "Tipo"),
+            "number": child_text(node, "Numero"),
+            "year": child_text(node, "Ano"),
+            "key": child_text(node, "Chave"),
+        }
+        for forwarding in list(node):
+            if local_name(forwarding.tag).lower() != "encaminhamentos":
+                continue
+            for entry in list(forwarding):
+                if local_name(entry.tag).lower() != "encaminhamento":
+                    continue
+                forwarding_date = child_text(entry, "Data")
+                sequence = child_text(entry, "Sequencia")
+                for commissions_node in list(entry):
+                    if local_name(commissions_node.tag).lower() != "comissoes":
+                        continue
+                    for commission in list(commissions_node):
+                        if local_name(commission.tag).lower() != "comissao":
+                            continue
+                        report_node = next(
+                            (child for child in list(commission)
+                             if local_name(child.tag).lower() == "relatorio"),
+                            None,
+                        )
+                        record = {
+                            **matter,
+                            "forwarding_sequence": sequence or None,
+                            "forwarding_date": forwarding_date or None,
+                            "commission": child_text(commission, "NomeCompleto")
+                                or child_text(commission, "Nome"),
+                            "commission_code": child_text(commission, "Nome") or None,
+                            "rapporteur": child_text(commission, "Relator") or None,
+                            "report_number": child_text(report_node, "Numero")
+                                if report_node is not None else None,
+                            "report_year": child_text(report_node, "Ano")
+                                if report_node is not None else None,
+                            "opinion_date_metadata": child_text(commission, "DataParecer") or None,
+                            "conclusion_metadata": child_text(commission, "Conclusao") or None,
+                            "evidence_status": "official_metadata_only",
+                            "source_url": source_url,
+                        }
+                        records.append(record)
+    return records
+
+
 def summarize_projects(payload: bytes) -> dict:
     root = ET.fromstring(payload)
     projects = [node for node in root.iter() if local_name(node.tag).lower() == "projeto"]
@@ -865,6 +918,7 @@ def main() -> int:
         "recent_sessions": [],
         "committee_project_count": 0,
         "committee_samples": [],
+        "committee_activity_records": [],
         "schema_samples": {},
         "status": "ok",
         "telegram_sent": False,
@@ -898,6 +952,12 @@ def main() -> int:
             payload = fetch_xml("ProjetosReunioesDeComissao", {"ano": year, "tipo": kind})
             (RAW / f"reunioes_comissao_{year}_{kind}.xml").write_bytes(payload)
             summary = summarize_projects(payload)
+            committee_source_url = (
+                f"{BASE}/ProjetosReunioesDeComissao?"
+                f"{urllib.parse.urlencode({'ano': year, 'tipo': kind})}"
+            )
+            activity = extract_committee_activity(payload, committee_source_url)
+            report["committee_activity_records"].extend(activity)
             report["committee_project_count"] += summary["project_count"]
             report["committee_samples"].extend(summary["samples"])
             if kind == "PL":
