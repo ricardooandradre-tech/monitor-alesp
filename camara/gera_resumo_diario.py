@@ -38,7 +38,7 @@ def simplify_ementa(value: str | None) -> str | None:
     text = re.sub(r"\s*[,;]?\s*e dá outras providências\.?$", "", text, flags=re.I)
     # Algumas ementas oficiais trazem a sequência duplicada "e, e dá...".
     # Depois de remover a cláusula padronizada, elimina a conjunção residual.
-    text = re.sub(r"\s+e,\s*$", "", text, flags=re.I)
+    text = re.sub(r"\s+e,?\s*$", "", text, flags=re.I)
     text = re.sub(r"\s*([,;])\s*", r"\1 ", text)
     text = re.sub(r"^(?:A Câmara Municipal de São Paulo decreta:?\s*|Projeto de lei:?\s*)", "", text, flags=re.I)
     return text.rstrip(" .;,") + "." if text else None
