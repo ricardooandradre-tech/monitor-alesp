@@ -15,6 +15,17 @@ STATE = ROOT / "data/camara/state/telegram_dispatch_sent.json"
 LIMIT = 3400
 
 
+def _party_line(label: str, item: dict) -> str:
+    parties = item.get("parties") or {}
+    if parties:
+        value = ", ".join(f"{party}: {count}" for party, count in parties.items())
+    elif item.get("count") is not None:
+        value = f"siglas não disponíveis na fonte ({item['count']} votos)"
+    else:
+        value = "não informado"
+    return f"{label}: {value}"
+
+
 def format_vote(vote: dict) -> str:
     lines = [
         f"{vote.get('matter', 'Matéria')}",
@@ -22,20 +33,22 @@ def format_vote(vote: dict) -> str:
         f"Resumo: {vote.get('summary') or 'ementa não disponível'}",
         f"Resultado: {vote.get('result') or 'não informado'}",
     ]
-    nominal = vote.get("vote_type") == "nominal"
-    for label in ("A favor", "Contra", "Abstenções"):
-        item = (vote.get("counts") or {}).get(label) or {}
-        count = item.get("count")
-        value = str(count) if count is not None else "não informado"
-        names = item.get("names") or []
-        if nominal and names:
-            value += " — " + ", ".join(names)
-        lines.append(f"{label}: {value}")
+    if vote.get("vote_type") == "nominal":
+        for label in ("A favor", "Contra", "Abstenções"):
+            item = (vote.get("counts") or {}).get(label) or {}
+            lines.append(_party_line(label, item))
+            if item.get("has_discrepancy"):
+                lines.append(
+                    f"Conferência: votos detalhados={item.get('count')}; "
+                    f"placar agregado oficial={item.get('official_count')}."
+                )
+    else:
+        lines.append("Votação: simbólica; sem divisão nominal por partido.")
     return "\n".join(lines)
 
 
 def split_block(block: str, max_chars: int) -> list[str]:
-    """Divide uma matéria longa sem descartar caracteres ou nomes."""
+    """Divide uma matéria longa sem descartar texto."""
     pieces = []
     remaining = block
     while len(remaining) > max_chars:
