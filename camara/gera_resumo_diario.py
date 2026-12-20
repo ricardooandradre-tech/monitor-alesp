@@ -72,6 +72,7 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
     days: dict[str, dict] = defaultdict(lambda: {
         "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
         "appeals": [], "other_events": [], "committee_events": [],
+        "committee_routings": [], "committee_opinions": [],
         "published_opinions": [],
     })
 
@@ -153,6 +154,24 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
                 else:
                     days[recorded.isoformat()]["other_events"].append(normalized)
 
+    for activity in report.get("committee_activity_records", []):
+        matter = f'{activity.get("type", "")} {activity.get("number", "")}/{activity.get("year", "")}'.strip()
+        forwarding_date = parse_date(activity.get("forwarding_date"))
+        if forwarding_date:
+            days[forwarding_date.isoformat()]["committee_routings"].append({
+                **activity,
+                "matter": matter,
+                "date": forwarding_date.isoformat(),
+            })
+        opinion_date = parse_date(activity.get("opinion_date_metadata"))
+        if opinion_date:
+            days[opinion_date.isoformat()]["committee_opinions"].append({
+                **activity,
+                "matter": matter,
+                "date": opinion_date.isoformat(),
+                "note": "Data e conclusão extraídas dos metadados oficiais do parecer; não comprovam, isoladamente, reunião ou votação nominal.",
+            })
+
     for matter in (report.get("deliberation_audit") or {}).get("records", []):
         for result in matter.get("results") or []:
             decided = deliberation_date(result)
@@ -172,6 +191,7 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
             days.setdefault(cursor.isoformat(), {
                 "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
                 "appeals": [], "other_events": [], "committee_events": [],
+                "committee_routings": [], "committee_opinions": [],
                 "published_opinions": [],
             })
             cursor += timedelta(days=1)
@@ -182,7 +202,8 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         item["counts"] = {
             name: len(item[name])
             for name in ("votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
-                         "other_events", "committee_events", "published_opinions")
+                         "other_events", "committee_events", "committee_routings",
+                         "committee_opinions", "published_opinions")
         }
         ordered[key] = item
     return {
@@ -223,7 +244,8 @@ def render_markdown(digest: dict) -> str:
         lines.extend([f"## {day}", ""])
         if not any(data.get(k) for k in (
             "votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
-            "other_events", "committee_events", "published_opinions",
+            "other_events", "committee_events", "committee_routings",
+            "committee_opinions", "published_opinions",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
@@ -295,6 +317,30 @@ def render_markdown(digest: dict) -> str:
             if vote.get("source_url"):
                 lines.append(f"- **Fonte:** {vote['source_url']}")
             lines.append("")
+        if data.get("committee_routings"):
+            lines.extend(["### Encaminhamentos às comissões", ""])
+            for item in data["committee_routings"]:
+                lines.append(
+                    f"- **{item.get('matter')}** — {item.get('commission_code') or item.get('commission')}; "
+                    f"relator: {item.get('rapporteur') or 'não informado'}."
+                )
+                if item.get("source_url"):
+                    lines.append(f"  Fonte: {item['source_url']}")
+            lines.append("")
+        if data.get("committee_opinions"):
+            lines.extend(["### Pareceres registrados no cadastro das comissões", ""])
+            for item in data["committee_opinions"]:
+                lines.append(
+                    f"- **{item.get('matter')}** — {item.get('commission_code') or item.get('commission')}; "
+                    f"relator: {item.get('rapporteur') or 'não informado'}; "
+                    f"conclusão: {item.get('conclusion_metadata') or 'não informada'}; "
+                    f"parecer nº {item.get('report_number') or '?'} / {item.get('report_year') or '?'}."
+                )
+                lines.append(f"  Observação: {item['note']}")
+                if item.get("source_url"):
+                    lines.append(f"  Fonte: {item['source_url']}")
+            lines.append("")
+
         for heading, key in (
             ("Deliberações registradas", "deliberations"),
             ("Aprovações plenárias registradas", "plenary_events"),
