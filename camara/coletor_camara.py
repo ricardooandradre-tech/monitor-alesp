@@ -145,8 +145,6 @@ def audit_events(payload: bytes) -> dict:
         for event in matter.get("Eventos") or []:
             description = str(event.get("Descricao", "")).strip()
             category = classify_event(matter, description)
-            if category == "outro":
-                continue
             record = {
                 "type": str(matter.get("Sigla", "")),
                 "number": str(matter.get("Numero", "")),
@@ -158,6 +156,8 @@ def audit_events(payload: bytes) -> dict:
                 "description": description,
                 "category": category,
             }
+            # Preserva também os eventos sem classificação específica: o diário
+            # municipal deve ser abrangente, não um recorte editorial.
             categories[category].append(record)
 
     counts = {name: len(records) for name, records in categories.items()}
