@@ -79,6 +79,27 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(len(day["committee_events"]), 1)
         self.assertIn("não comprova", day["committee_events"][0]["date_semantics"])
 
+    def test_reports_missing_daily_vote_file_without_claiming_no_vote(self):
+        report = {
+            "collected_at": "2026-12-19T09:00:00-03:00",
+            "window_start": "2026-12-19",
+            "voting_audit": {"daily_status": [{
+                "date": "19_12_2026", "status": "not_found",
+                "http_status": 404, "entries": 0,
+            }]},
+            "sources": {
+                "eventos_2026-12-19": {
+                    "status": "ok", "item_count": 0,
+                }
+            },
+        }
+        digest = build_daily_digest(report, transcript_audit={"records": []})
+        day = digest["days"]["2026-12-19"]
+        self.assertEqual(day["vote_source_status"]["status"], "not_found")
+        markdown = render_markdown(digest)
+        self.assertIn("HTTP 404", markdown)
+        self.assertIn("não comprova, isoladamente", markdown)
+
     def test_includes_committee_routings_and_opinion_metadata(self):
         report = {
             "collected_at": "2026-12-19T09:00:00-03:00",
