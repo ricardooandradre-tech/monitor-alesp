@@ -35,8 +35,12 @@ def parse_date(value: str | None) -> date | None:
 
 
 def deliberation_date(result: str) -> date | None:
-    match = re.search(r"\bem\s+(\d{2}/\d{2}/\d{4})\b", result or "", re.I)
-    return parse_date(match.group(1)) if match else None
+    text = result or ""
+    match = re.search(r"\bem\s+(\d{2}/\d{2}/\d{4})\b", text, re.I)
+    if match:
+        return parse_date(match.group(1))
+    iso_match = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", text)
+    return parse_date(iso_match.group(1)) if iso_match else None
 
 
 def simplify_ementa(value: str | None) -> str | None:
@@ -155,6 +159,8 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
                     days[recorded.isoformat()]["other_events"].append(normalized)
 
     undated_committee_deliberations = []
+    undated_committee_opinions = []
+    undated_committee_routings = []
     for project in report.get("committee_activity_records", []):
         matter = f'{project.get("type", "")} {project.get("number", "")}/{project.get("year", "")}'.strip()
         project_context = {
@@ -172,12 +178,19 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
                 days[forwarding_date.isoformat()]["committee_routings"].append({
                     **activity, "date": forwarding_date.isoformat()
                 })
+            else:
+                undated_committee_routings.append(activity)
             opinion_date = parse_date(assignment.get("opinion_date_metadata"))
             if opinion_date:
                 days[opinion_date.isoformat()]["committee_opinions"].append({
                     **activity,
                     "date": opinion_date.isoformat(),
                     "note": "Data e conclusão extraídas dos metadados oficiais do parecer; não comprovam, isoladamente, reunião ou votação nominal.",
+                })
+            elif assignment.get("conclusion_metadata") or assignment.get("report_number"):
+                undated_committee_opinions.append({
+                    **activity,
+                    "note": "Metadados de parecer sem data explícita; não foram atribuídos a um dia.",
                 })
         for result in project.get("committee_deliberations", []):
             decision_date = deliberation_date(result) or parse_date(result)
@@ -233,6 +246,8 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         "transcript_source_status": transcript_audit.get("sources", []),
         "historical_deliberations_included": True,
         "undated_committee_deliberations": undated_committee_deliberations,
+        "undated_committee_opinions": undated_committee_opinions,
+        "undated_committee_routings": undated_committee_routings,
         "days": ordered,
         "rules": [
             "Todas as matérias e votações coletadas são incluídas, independentemente de tema, autoria ou partido.",
@@ -406,6 +421,24 @@ def render_markdown(digest: dict) -> str:
             if item.get("source_url"):
                 lines.append(f"  Fonte: {item['source_url']}")
         lines.append("")
+    for heading, key, description in (
+        ("Encaminhamentos às comissões sem data", "undated_committee_routings",
+         "O serviço não forneceu data do encaminhamento."),
+        ("Pareceres de comissão sem data", "undated_committee_opinions",
+         "O serviço forneceu metadados do parecer, mas sem data explícita."),
+    ):
+        items = digest.get(key, [])
+        if items:
+            lines.extend([f"## {heading}", "", description, ""])
+            for item in items:
+                lines.append(
+                    f"- **{item.get('matter') or item.get('type')}** — "
+                    f"{item.get('commission_code') or item.get('commission') or 'comissão não identificada'}; "
+                    f"{item.get('conclusion_metadata') or item.get('rapporteur') or 'detalhe não informado'}."
+                )
+                if item.get("source_url"):
+                    lines.append(f"  Fonte: {item['source_url']}")
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
