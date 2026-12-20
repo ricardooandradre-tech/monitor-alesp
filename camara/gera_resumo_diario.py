@@ -72,7 +72,7 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
     days: dict[str, dict] = defaultdict(lambda: {
         "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
         "appeals": [], "other_events": [], "committee_events": [],
-        "committee_routings": [], "committee_opinions": [],
+        "committee_routings": [], "committee_opinions": [], "committee_deliberations": [],
         "published_opinions": [],
     })
 
@@ -154,23 +154,41 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
                 else:
                     days[recorded.isoformat()]["other_events"].append(normalized)
 
-    for activity in report.get("committee_activity_records", []):
-        matter = f'{activity.get("type", "")} {activity.get("number", "")}/{activity.get("year", "")}'.strip()
-        forwarding_date = parse_date(activity.get("forwarding_date"))
-        if forwarding_date:
-            days[forwarding_date.isoformat()]["committee_routings"].append({
-                **activity,
-                "matter": matter,
-                "date": forwarding_date.isoformat(),
-            })
-        opinion_date = parse_date(activity.get("opinion_date_metadata"))
-        if opinion_date:
-            days[opinion_date.isoformat()]["committee_opinions"].append({
-                **activity,
-                "matter": matter,
-                "date": opinion_date.isoformat(),
-                "note": "Data e conclusão extraídas dos metadados oficiais do parecer; não comprovam, isoladamente, reunião ou votação nominal.",
-            })
+    undated_committee_deliberations = []
+    for project in report.get("committee_activity_records", []):
+        matter = f'{project.get("type", "")} {project.get("number", "")}/{project.get("year", "")}'.strip()
+        project_context = {
+            "matter": matter,
+            "ementa": project.get("ementa"),
+            "plain_language_summary": simplify_ementa(project.get("ementa")),
+            "promovente": project.get("promovente"),
+            "authors": project.get("authors") or [],
+            "source_url": project.get("source_url"),
+        }
+        for assignment in project.get("committee_assignments", []):
+            activity = {**project_context, **assignment}
+            forwarding_date = parse_date(assignment.get("forwarding_date"))
+            if forwarding_date:
+                days[forwarding_date.isoformat()]["committee_routings"].append({
+                    **activity, "date": forwarding_date.isoformat()
+                })
+            opinion_date = parse_date(assignment.get("opinion_date_metadata"))
+            if opinion_date:
+                days[opinion_date.isoformat()]["committee_opinions"].append({
+                    **activity,
+                    "date": opinion_date.isoformat(),
+                    "note": "Data e conclusão extraídas dos metadados oficiais do parecer; não comprovam, isoladamente, reunião ou votação nominal.",
+                })
+        for result in project.get("committee_deliberations", []):
+            decision_date = deliberation_date(result) or parse_date(result)
+            record = {**project_context, "result": result}
+            if decision_date:
+                days[decision_date.isoformat()]["committee_deliberations"].append({
+                    **record, "date": decision_date.isoformat()
+                })
+            else:
+                undated_committee_deliberations.append(record)
+
 
     for matter in (report.get("deliberation_audit") or {}).get("records", []):
         for result in matter.get("results") or []:
@@ -203,7 +221,7 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
             name: len(item[name])
             for name in ("votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
                          "other_events", "committee_events", "committee_routings",
-                         "committee_opinions", "published_opinions")
+                         "committee_opinions", "committee_deliberations", "published_opinions")
         }
         ordered[key] = item
     return {
@@ -214,6 +232,7 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         "transcript_collection_window_start": transcript_audit.get("window_start"),
         "transcript_source_status": transcript_audit.get("sources", []),
         "historical_deliberations_included": True,
+        "undated_committee_deliberations": undated_committee_deliberations,
         "days": ordered,
         "rules": [
             "Todas as matérias e votações coletadas são incluídas, independentemente de tema, autoria ou partido.",
@@ -324,6 +343,8 @@ def render_markdown(digest: dict) -> str:
                     f"- **{item.get('matter')}** — {item.get('commission_code') or item.get('commission')}; "
                     f"relator: {item.get('rapporteur') or 'não informado'}."
                 )
+                if item.get("plain_language_summary"):
+                    lines.append(f"  Do que trata: {item['plain_language_summary']}")
                 if item.get("source_url"):
                     lines.append(f"  Fonte: {item['source_url']}")
             lines.append("")
@@ -336,7 +357,18 @@ def render_markdown(digest: dict) -> str:
                     f"conclusão: {item.get('conclusion_metadata') or 'não informada'}; "
                     f"parecer nº {item.get('report_number') or '?'} / {item.get('report_year') or '?'}."
                 )
+                if item.get("plain_language_summary"):
+                    lines.append(f"  Do que trata: {item['plain_language_summary']}")
                 lines.append(f"  Observação: {item['note']}")
+                if item.get("source_url"):
+                    lines.append(f"  Fonte: {item['source_url']}")
+            lines.append("")
+        if data.get("committee_deliberations"):
+            lines.extend(["### Resultados de deliberação em comissão", ""])
+            for item in data["committee_deliberations"]:
+                lines.append(f"- **{item.get('matter')}** — {item.get('result')}")
+                if item.get("plain_language_summary"):
+                    lines.append(f"  Do que trata: {item['plain_language_summary']}")
                 if item.get("source_url"):
                     lines.append(f"  Fonte: {item['source_url']}")
             lines.append("")
@@ -362,6 +394,18 @@ def render_markdown(digest: dict) -> str:
                     if item.get("source_url"):
                         lines.append(f"  Fonte: {item['source_url']}")
                 lines.append("")
+    undated = digest.get("undated_committee_deliberations", [])
+    if undated:
+        lines.extend(["## Deliberações de comissão sem data explícita", ""])
+        lines.append("A fonte apresenta um resultado, mas não informa data individual da deliberação; por isso, ele não foi atribuído a um dia.")
+        lines.append("")
+        for item in undated:
+            lines.append(f"- **{item.get('matter')}** — {item.get('result')}")
+            if item.get("plain_language_summary"):
+                lines.append(f"  Do que trata: {item['plain_language_summary']}")
+            if item.get("source_url"):
+                lines.append(f"  Fonte: {item['source_url']}")
+        lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
