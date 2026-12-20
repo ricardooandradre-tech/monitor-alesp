@@ -57,6 +57,8 @@ jobs:
       - name: Remover gatilho temporário após envio concluído
         if: steps.data_guard.outputs.expired == 'true' || steps.enviar.outcome == 'success'
         run: |
-          git rm .github/workflows/envio-telegram-unico.yml
-          git commit -m "Desativa envio único Telegram após entrega"
-          git push origin HEAD:main
+          if [ -f .github/workflows/envio-telegram-unico.yml ]; then
+            git rm .github/workflows/envio-telegram-unico.yml
+            git commit -m "Desativa envio único Telegram após entrega"
+            git push origin HEAD:main
+          fi
