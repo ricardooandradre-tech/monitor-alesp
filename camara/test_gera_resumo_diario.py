@@ -1,6 +1,6 @@
 import unittest
 
-from gera_resumo_diario import build_daily_digest, render_markdown
+from gera_resumo_diario import build_daily_digest, render_markdown, simplify_ementa
 
 
 class DailyDigestTests(unittest.TestCase):
@@ -74,6 +74,17 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(len(day["deliberations"]), 1)
         self.assertEqual(len(day["committee_events"]), 1)
         self.assertIn("não comprova", day["committee_events"][0]["date_semantics"])
+
+    def test_simplifies_common_ementa_openings_without_dropping_scope(self):
+        self.assertEqual(
+            simplify_ementa("Institui o Sistema Municipal de Cultura de São Paulo e dá outras providências."),
+            "Em linguagem simples: a proposta cria o Sistema Municipal de Cultura de São Paulo"
+        )
+        self.assertEqual(
+            simplify_ementa("Altera a Lei nº 13.614, de 2 de julho de 2003."),
+            "Em linguagem simples: a proposta muda a Lei nº 13.614, de 2 de julho de 2003."
+        )
+        self.assertIsNone(simplify_ementa(None))
 
     def test_markdown_does_not_invent_individual_votes_for_symbolic_vote(self):
         digest = {
