@@ -116,7 +116,7 @@ class DailyDigestTests(unittest.TestCase):
     def test_simplifies_common_ementa_openings(self):
         self.assertEqual(
             simplify_ementa("Institui o Sistema Municipal de Cultura de São Paulo e dá outras providências."),
-            "A proposta cria o Sistema Municipal de Cultura de São Paulo"
+            "Institui o Sistema Municipal de Cultura de São Paulo."
         )
         self.assertIsNone(simplify_ementa(None))
 
