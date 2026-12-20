@@ -34,9 +34,9 @@ def simplify_ementa(value: str | None) -> str | None:
     """Usa a ementa oficial limpa, sem parafrasear nem alterar o sentido."""
     if not value:
         return None
-    text = re.sub(r"\\s+", " ", str(value)).strip()
-    text = re.sub(r"\\s*[,;]?\\s*e dá outras providências\\.?$", "", text, flags=re.I)
-    text = re.sub(r"^(?:A Câmara Municipal de São Paulo decreta:?\\s*|Projeto de lei:?\\s*)", "", text, flags=re.I)
+    text = re.sub(r"\s+", " ", str(value)).strip()
+    text = re.sub(r"\s*[,;]?\s*e dá outras providências\.?$", "", text, flags=re.I)
+    text = re.sub(r"^(?:A Câmara Municipal de São Paulo decreta:?\s*|Projeto de lei:?\s*)", "", text, flags=re.I)
     return text.rstrip(" .;") + "." if text else None
 
 def _project_label(record: dict, candidate: dict) -> str | None:
