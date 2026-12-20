@@ -144,7 +144,15 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
         transcript_date = parse_date(transcript.get("date"))
         if not transcript_date:
             continue
-        days[transcript_date.isoformat()]["transcripts"].append(transcript)
+        days[transcript_date.isoformat()]["transcripts"].append({
+            "date": transcript_date.isoformat(),
+            "session": transcript.get("session"),
+            "transcript_status": transcript.get("transcript_status"),
+            "transcript_characters": transcript.get("transcript_characters"),
+            "speakers": transcript.get("speakers") or [],
+            "transcript_url": transcript.get("transcript_url"),
+            "index_url": transcript.get("index_url"),
+        })
 
     for session in report.get("recent_sessions", []):
         session_date = parse_date(session.get("date"))
@@ -335,10 +343,8 @@ def render_markdown(digest: dict) -> str:
                 f"### Registro taquigráfico — {transcript.get('session') or 'sessão sem identificação'}",
                 f"- **Status:** {transcript.get('transcript_status') or 'não informado'}",
                 f"- **Participantes identificados no texto:** {', '.join(transcript.get('speakers') or []) or 'não extraídos'}",
+                f"- **Extensão do registro:** {transcript.get('transcript_characters') or 'não informada'} caracteres; consulte a transcrição integral para ler as falas.",
             ])
-            if transcript.get("excerpt"):
-                lines.append("- **Trecho inicial do registro (não representa resumo integral):**")
-                lines.append("  " + transcript["excerpt"][:1200].replace("\\n", " "))
             if transcript.get("transcript_url"):
                 lines.append(f"- **Transcrição integral:** {transcript['transcript_url']}")
             lines.append("")
