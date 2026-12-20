@@ -77,7 +77,7 @@ def _load_state() -> dict:
 
 def _save_state(state: dict) -> None:
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def send_messages(messages: list[str], day: str) -> int:
@@ -86,7 +86,7 @@ def send_messages(messages: list[str], day: str) -> int:
     if not token or not chat_id:
         raise RuntimeError("Secrets TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID precisam estar configurados.")
 
-    payload_hash = hashlib.sha256("\\n\\n".join(messages).encode("utf-8")).hexdigest()
+    payload_hash = hashlib.sha256("\n\n".join(messages).encode("utf-8")).hexdigest()
     state = _load_state()
     sent_dates = state.setdefault("sent_dates", {})
     progress = sent_dates.get(day) or {}
