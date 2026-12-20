@@ -40,7 +40,9 @@ class DailyDigestTests(unittest.TestCase):
                 "app_id": "Nominal-1",
                 "matter_identity": {"label": "PL 10/2026"},
                 "ementa": "Trata de assunto municipal.",
-                "promovente": "Vereador X",
+                "promovente": ["Vereador X"],
+                "autores": ["Vereador X", "Vereadora Y"],
+                "subscritores": ["Vereador Z"],
             }]},
         }
         digest = build_daily_digest(report)
@@ -49,6 +51,8 @@ class DailyDigestTests(unittest.TestCase):
         nominal = day["votes"][0]
         self.assertEqual(nominal["matter"], "PL 10/2026")
         self.assertEqual(nominal["ementa"], "Trata de assunto municipal.")
+        self.assertEqual(nominal["authors"], ["Vereador X", "Vereadora Y"])
+        self.assertEqual(nominal["subscribers"], ["Vereador Z"])
         self.assertEqual([x["vereador"] for x in nominal["votes"] if x["voto"] == "Não"], ["C"])
         self.assertEqual(day["votes"][1]["vote_type"], "symbolic")
         self.assertEqual(day["votes"][1]["votes"], [])
@@ -74,6 +78,29 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(len(day["deliberations"]), 1)
         self.assertEqual(len(day["committee_events"]), 1)
         self.assertIn("não comprova", day["committee_events"][0]["date_semantics"])
+
+    def test_includes_session_schedule_and_agenda_as_distinct_from_votes(self):
+        report = {
+            "collected_at": "2026-12-19T09:00:00-03:00",
+            "window_start": "2026-12-17",
+            "recent_sessions": [{
+                "key": "123", "session": "194ª Sessão Ordinária",
+                "date": "2026-12-18", "status": "Realizada",
+                "speakers": "Vereadora A",
+                "agenda": [{
+                    "type": "PL", "number": "10", "year": "2026",
+                    "ementa": "Institui política municipal."
+                }],
+                "extended_agenda": {"status": "ok", "source_url": "https://example.test/agenda"}
+            }]
+        }
+        digest = build_daily_digest(report)
+        session = digest["days"]["2026-12-18"]["sessions"][0]
+        self.assertEqual(session["status"], "Realizada")
+        self.assertEqual(session["agenda"][0]["type"], "PL")
+        markdown = render_markdown(digest)
+        self.assertIn("Pauta oficial da sessão", markdown)
+        self.assertIn("PL 10/2026", markdown)
 
     def test_simplifies_common_ementa_openings_without_dropping_scope(self):
         self.assertEqual(
