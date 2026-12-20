@@ -155,6 +155,10 @@ def audit_events(payload: bytes) -> dict:
                 "decision_date": None,
                 "description": description,
                 "category": category,
+                "source_url": (
+                    f"{BASE}/MateriasEventosJSON?"
+                    f"{urllib.parse.urlencode({'dataPesquisa': str(event.get('Data', ''))[:10]})}"
+                ),
             }
             # Preserva também os eventos sem classificação específica: o diário
             # municipal deve ser abrangente, não um recorte editorial.
