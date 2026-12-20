@@ -455,6 +455,10 @@ def main() -> int:
         "votes": sum(x["counts"]["votes"] for x in digest["days"].values()),
         "deliberations": sum(x["counts"]["deliberations"] for x in digest["days"].values()),
         "committee_events": sum(x["counts"]["committee_events"] for x in digest["days"].values()),
+        "committee_routings": sum(x["counts"]["committee_routings"] for x in digest["days"].values()),
+        "committee_opinions": sum(x["counts"]["committee_opinions"] for x in digest["days"].values()),
+        "committee_deliberations": sum(x["counts"]["committee_deliberations"] for x in digest["days"].values()),
+        "undated_committee_deliberations": len(digest["undated_committee_deliberations"]),
         "published_opinions": sum(x["counts"]["published_opinions"] for x in digest["days"].values()),
         "telegram_sent": False,
     }, ensure_ascii=False, indent=2))
