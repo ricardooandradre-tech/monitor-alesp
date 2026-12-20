@@ -22,17 +22,18 @@ def format_vote(vote: dict) -> str:
         f"Resumo: {vote.get('summary') or 'ementa não disponível'}",
         f"Resultado: {vote.get('result') or 'não informado'}",
     ]
-    nominal = vote.get("vote_type") == "nominal"
-    for label in ("A favor", "Contra", "Abstenções"):
-        item = (vote.get("counts") or {}).get(label) or {}
-        count = item.get("count")
-        value = str(count) if count is not None else "não informado"
-        names = item.get("names") or []
-        if nominal and names:
-            value += " — " + ", ".join(names)
-        lines.append(f"{label}: {value}")
+    if vote.get("vote_type") == "nominal":
+        for label in ("A favor", "Contra", "Abstenções"):
+            item = (vote.get("counts") or {}).get(label) or {}
+            parties = item.get("party_counts") or {}
+            if item.get("verified"):
+                detail = ", ".join(f"{party}: {count}" for party, count in parties.items()) or "0"
+            else:
+                detail = "não consolidado: divergência no placar ou partido não identificado"
+            lines.append(f"{label}: {detail}")
+    else:
+        lines.extend(["Votação: simbólica", "Distribuição por partido: não disponível na fonte"])
     return "\n".join(lines)
-
 
 def split_block(block: str, max_chars: int) -> list[str]:
     """Divide uma matéria longa sem descartar caracteres ou nomes."""
