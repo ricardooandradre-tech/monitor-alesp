@@ -210,16 +210,53 @@ def parse_sessions(payload: bytes, cutoff, today) -> list[dict]:
                 except ValueError:
                     pass
         if parsed and cutoff <= parsed <= today:
+            agenda = []
+            projects_node = next(
+                (child for child in list(node)
+                 if local_name(child.tag).lower() == "projetos"),
+                None,
+            )
+            if projects_node is not None:
+                for project in list(projects_node):
+                    if local_name(project.tag).lower() != "projeto":
+                        continue
+                    agenda.append({
+                        "key": child_text(project, "Chave"),
+                        "type": child_text(project, "Tipo"),
+                        "number": child_text(project, "Numero"),
+                        "year": child_text(project, "Ano"),
+                        "ementa": child_text(project, "Ementa"),
+                        "promovente": child_text(project, "Promovente"),
+                        "phase": child_text(project, "Fase"),
+                        "reason": child_text(project, "Motivo"),
+                    })
             items.append({
                 "key": child_text(node, "Chave"),
                 "session": child_text(node, "Sessao"),
                 "date": parsed.isoformat(),
                 "status": child_text(node, "Status"),
                 "speakers": child_text(node, "Oradores"),
+                "agenda": agenda,
+                "source_url": f"{BASE}/PautasSessoesPlenariasJSON?Ano={today.year}",
             })
     # Remove duplicidades ocasionadas por elementos XML aninhados.
     unique = {x["key"] or f'{x["date"]}:{x["session"]}': x for x in items}
     return sorted(unique.values(), key=lambda x: (x["date"], x["session"]))
+
+
+def fetch_extended_session_agenda(session_key: str) -> dict:
+    """Obtém a pauta estendida oficial: promoventes, ementas, fase e quórum."""
+    payload = fetch_payload("PautaEstendidaSessaoPlenariaJSON", {"Chave": session_key})
+    raw = payload.decode("utf-8-sig", errors="replace").strip()
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        data = xml_to_data(ET.fromstring(payload))
+    return {
+        "status": "ok",
+        "data": data,
+        "source_url": f"{BASE}/PautaEstendidaSessaoPlenariaJSON?Chave={urllib.parse.quote(str(session_key))}",
+    }
 
 
 def xml_to_data(node: ET.Element):
@@ -816,6 +853,7 @@ def update_tracking_state(candidates: list[dict], collected_at: str) -> dict:
 def main() -> int:
     today = datetime.now(TZ).date()
     cutoff = today - timedelta(days=2)
+    session_cutoff = today - timedelta(days=30)
     year = os.getenv("CAMARA_TARGET_YEAR", "").strip() or str(today.year)
     RAW.mkdir(parents=True, exist_ok=True)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -836,8 +874,15 @@ def main() -> int:
     try:
         payload = fetch_xml("PautasSessoesPlenarias", {"Ano": year})
         (RAW / f"pautas_sessoes_{year}.xml").write_bytes(payload)
-        sessions = parse_sessions(payload, cutoff, today)
+        sessions = parse_sessions(payload, session_cutoff, today)
+        for session in sessions:
+            if session.get("key"):
+                try:
+                    session["extended_agenda"] = fetch_extended_session_agenda(session["key"])
+                except Exception as agenda_exc:
+                    session["extended_agenda"] = {"status": "error", "error": str(agenda_exc)}
         report["recent_sessions"] = sessions
+        report["session_window_start"] = session_cutoff.isoformat()
         report["sources"]["pautas_sessoes_plenarias"] = {
             "status": "ok", "bytes": len(payload), "recent_sessions": len(sessions)
         }
