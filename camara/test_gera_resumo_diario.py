@@ -164,7 +164,7 @@ class DailyDigestTests(unittest.TestCase):
                     "source_url": "https://example.test/agenda",
                     "data": {
                         "sessao": "194ª Sessão Ordinária",
-                        "status": "Realizada",
+                        "status": "Prevista",
                         "oradores": "Vereadora A",
                         "projetos": [{
                             "tipo": "PL", "numero": 10, "ano": 2026,
