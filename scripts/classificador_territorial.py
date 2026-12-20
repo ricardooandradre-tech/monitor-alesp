@@ -11,87 +11,95 @@ def _plain(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip().lower()
 
 
-def classify_territorial_impact(decision: dict) -> dict:
-    """Classifica apenas evidências explícitas; não presume impacto local."""
+DIRECT_PATTERNS = (
+    r"\bmunicipio de sao paulo\b",
+    r"\bcidade de sao paulo\b",
+    r"\bcapital paulista\b",
+    r"\bprefeitura (?:do|de) municipio de sao paulo\b",
+    r"\brede municipal de sao paulo\b",
+    r"\bservico municipal de sao paulo\b",
+)
+STATE_SCOPE_PATTERNS = (
+    r"\bem todo o estado de sao paulo\b",
+    r"\bem todo estado de sao paulo\b",
+    r"\bno estado de sao paulo\b",
+    r"\bno territorio do estado de sao paulo\b",
+    r"\bpor todo o estado de sao paulo\b",
+    r"\bna rede estadual paulista\b",
+)
+
+
+def _parts(decision: dict) -> list[tuple[str, str]]:
     parts = []
-    for key in ("description",):
-        if decision.get(key):
-            parts.append((key, str(decision[key])))
+    if decision.get("description"):
+        parts.append(("decision.description", str(decision["description"])))
     for proposal in decision.get("proposals", []):
         metadata = proposal.get("official_metadata") or {}
         for key in ("summary", "description"):
             if metadata.get(key):
                 parts.append((f"proposal.{key}", str(metadata[key])))
         if metadata.get("indexers"):
-            parts.append(("proposal.indexers", "; ".join(map(str, metadata["indexers"]))))
-    text = _plain(" ".join(value for _, value in parts))
+            for value in metadata["indexers"]:
+                if value:
+                    parts.append(("proposal.indexers", str(value)))
+    return parts
 
-    direct_patterns = (
-        r"\bmunicipio de sao paulo\b",
-        r"\bcidade de sao paulo\b",
-        r"\bcapital paulista\b",
-        r"\bna capital\b",
-        r"\bno municipio de sao paulo\b",
-        r"\bprefeitura (?:do|de) municipio de sao paulo\b",
-        r"\brede municipal de sao paulo\b",
-        r"\bservico municipal de sao paulo\b",
-    )
-    for pattern in direct_patterns:
-        match = re.search(pattern, text)
-        if match:
-            matched = match.group(0)
-            evidence = next(
-                ((field, original) for field, original in parts
-                 if _plain(original).find(matched) >= 0),
-                (parts[0][0], parts[0][1]) if parts else ("", ""),
-            )
-            return {
-                "classification": "direct",
-                "confidence": "high",
-                "basis": evidence[0],
-                "evidence": evidence[1],
-                "reason": "Referência inequívoca ao Município ou à capital de São Paulo.",
-            }
 
-    # "Estado de São Paulo" e "Assembleia Legislativa do Estado de São Paulo"
-    # não são evidência de impacto específico na capital.
-    state_only = bool(re.search(r"\bestado de sao paulo\b", text))
-    bare_city = bool(re.search(r"\bsao paulo\b", text))
-    if state_only and not re.search(r"\bmunicipio de sao paulo\b|\bcidade de sao paulo\b|\bcapital paulista\b", text):
+def _evidence(parts: list[tuple[str, str]], patterns: tuple[str, ...]):
+    for field, original in parts:
+        normalized = _plain(original)
+        for pattern in patterns:
+            match = re.search(pattern, normalized)
+            if match:
+                return field, match.group(0)
+    return None
+
+
+def classify_territorial_impact(decision: dict) -> dict:
+    """Classifica evidência textual sem inferir abrangência pela ausência de local."""
+    parts = _parts(decision)
+
+    direct = _evidence(parts, DIRECT_PATTERNS)
+    if direct:
+        return {
+            "classification": "direct",
+            "confidence": "high",
+            "basis": direct[0],
+            "evidence": direct[1],
+            "reason": "Referência inequívoca ao Município ou à cidade de São Paulo.",
+        }
+
+    state = _evidence(parts, STATE_SCOPE_PATTERNS)
+    if state:
         return {
             "classification": "indirect",
             "confidence": "medium",
-            "basis": "proposal.summary_or_indexers",
-            "evidence": "Referência ao Estado de São Paulo, sem localização específica na capital.",
-            "reason": "Abrangência estadual não comprova impacto direto na cidade.",
+            "basis": state[0],
+            "evidence": state[1],
+            "reason": "Abrangência estadual explicitamente identificada, sem localização específica na capital.",
         }
-    if bare_city:
+
+    combined = " ".join(_plain(value) for _, value in parts)
+    if re.search(r"\bsao paulo\b", combined):
         return {
             "classification": "needs_review",
             "confidence": "low",
             "basis": "combined_text",
-            "evidence": "Menção a São Paulo sem qualificação suficiente para distinguir município e Estado.",
-            "reason": "A referência geográfica é ambígua.",
+            "evidence": "Menção a São Paulo sem qualificação territorial suficiente.",
+            "reason": "É necessário distinguir município, Estado ou referência apenas institucional.",
         }
-    if text:
-        return {
-            "classification": "indirect",
-            "confidence": "low",
-            "basis": "proposal.summary_or_decision",
-            "evidence": "Matéria de abrangência geral/estadual, sem referência territorial específica à capital.",
-            "reason": "Não foi encontrada evidência explícita de incidência territorial na capital.",
-        }
+
     return {
         "classification": "no_evidence",
         "confidence": "low",
         "basis": None,
         "evidence": None,
-        "reason": "Não há texto suficiente para avaliar o vínculo territorial.",
+        "reason": "Não há evidência textual suficiente de abrangência territorial.",
     }
 
 
 def classify_session_decisions(decisions: list[dict]) -> list[dict]:
-    """Retorna cópias das decisões com classificação individual por matéria."""
+    """Classifica cada matéria isoladamente; contexto de outra matéria não é transferido."""
     output = []
     for decision in decisions:
         row = dict(decision)
