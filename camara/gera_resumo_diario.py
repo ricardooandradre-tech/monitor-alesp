@@ -114,11 +114,12 @@ def build_daily_digest(report: dict) -> dict:
             ("Abstenções", ("Abstenção", "Abstencao", "Abstenções")),
         ):
             count = next((summary[key] for key in aliases if key in summary), None)
-            if count is None:
-                count = len(grouped.get("Sim" if label == "A favor" else "Não" if label == "Contra" else "Abstenção", []))
+            names = grouped.get("Sim" if label == "A favor" else "Não" if label == "Contra" else "Abstenção", [])
+            if count is None and record.get("vote_type") == "nominal":
+                count = len(names)
             counts[label] = {
                 "count": count,
-                "names": grouped.get("Sim" if label == "A favor" else "Não" if label == "Contra" else "Abstenção", []),
+                "names": names,
             }
 
         days[event_date.isoformat()]["votes"].append({
@@ -162,7 +163,8 @@ def render_markdown(digest: dict) -> str:
             ])
             for label in ("A favor", "Contra", "Abstenções"):
                 item = vote["counts"][label]
-                line = f"- **{label}:** {item['count']}"
+                displayed_count = item["count"] if item["count"] is not None else "não informado"
+                line = f"- **{label}:** {displayed_count}"
                 if vote.get("vote_type") == "nominal" and item["names"]:
                     line += " — " + ", ".join(item["names"])
                 lines.append(line)
