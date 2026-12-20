@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Gera um resumo objetivo das votações de projetos da Câmara Municipal de São Paulo."""
+"""Gera resumo das votações de projetos da Câmara Municipal de São Paulo."""
 from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
@@ -31,39 +31,43 @@ def parse_date(value: str | None) -> date | None:
 
 
 def simplify_ementa(value: str | None) -> str | None:
-    """Paráfrase automática e conservadora da ementa oficial."""
+    """Resume a ementa sem acrescentar efeitos que não estejam no texto oficial."""
     if not value:
         return None
     text = re.sub(r"\s+", " ", str(value)).strip()
-    text = re.sub(r"\s+e dá outras providências\.?$", "", text, flags=re.I)
-    rules = (
-        (r"^fica denominada(?: como)?\s+", "Dá o nome de "),
-        (r"^denomina\s+", "Dá nome a "),
+    text = re.sub(r"\s*[,;]?\s*e dá outras providências\.?$", "", text, flags=re.I)
+    text = text.strip(" .;")
+    replacements = (
         (r"^institui\s+", "Cria "),
-        (r"^dispõe sobre\s+", "Define regras sobre "),
-        (r"^altera\s+", "Muda "),
-        (r"^autoriza\s+", "Permite "),
+        (r"^dispõe sobre\s+", "Estabelece regras sobre "),
+        (r"^altera\s+", "Altera "),
+        (r"^autoriza\s+", "Autoriza "),
         (r"^estabelece\s+", "Define "),
-        (r"^regulamenta\s+", "Regula "),
+        (r"^regulamenta\s+", "Regulamenta "),
         (r"^revoga\s+", "Revoga "),
         (r"^inclui\s+", "Inclui "),
         (r"^concede\s+", "Concede "),
         (r"^proíbe\s+", "Proíbe "),
         (r"^cria\s+", "Cria "),
+        (r"^denomina\s+", "Dá nome a "),
+        (r"^fica denominada(?: como)?\s+", "Dá o nome de "),
     )
-    for pattern, replacement in rules:
+    for pattern, replacement in replacements:
         if re.search(pattern, text, re.I):
             text = re.sub(pattern, replacement, text, count=1, flags=re.I)
-            return "A proposta " + text[0].lower() + text[1:]
-    return "A proposta trata do seguinte tema: " + text
+            break
+    else:
+        text = "Trata de " + text[0].lower() + text[1:] if text else ""
+    if text and text[-1] not in ".!?":
+        text += "."
+    return text or None
 
 
 def _project_label(record: dict, candidate: dict) -> str | None:
     identity = candidate.get("matter_identity") or {}
-    label = identity.get("label")
-    if label:
-        return str(label)
-    title = str(record.get("title") or "")
+    if identity.get("label"):
+        return str(identity["label"])
+    title = str(record.get("title") or candidate.get("title") or "")
     match = re.search(r"\b(PL|PLO|PDL|PR|PLC)\s*\d+\s*/\s*\d{4}\b", title, re.I)
     return re.sub(r"\s+", " ", match.group(0)).upper() if match else None
 
@@ -78,8 +82,51 @@ def _names(value) -> list[str]:
     return []
 
 
+def _vote_bucket(value: str) -> str | None:
+    normalized = re.sub(r"\s+", " ", value.strip().casefold())
+    if normalized in {"sim", "a favor", "favorável", "favoravel"}:
+        return "A favor"
+    if normalized in {"não", "nao", "contra", "contrário", "contrario"}:
+        return "Contra"
+    if normalized in {"abstenção", "abstencao", "abstenções", "abstencoes"}:
+        return "Abstenções"
+    return None
+
+
+def _party_breakdown(votes: list[dict], vote_type: str, official_summary: dict) -> dict:
+    result = {}
+    for label, aliases in (
+        ("A favor", ("Sim", "A favor", "Favorável", "Favoravel")),
+        ("Contra", ("Não", "Nao", "Contra", "Contrário", "Contrario")),
+        ("Abstenções", ("Abstenção", "Abstencao", "Abstenções", "Abstencoes")),
+    ):
+        by_party = Counter()
+        for item in votes:
+            bucket = _vote_bucket(str(item.get("voto") or ""))
+            if bucket != label:
+                continue
+            party = re.sub(r"\s+", " ", str(item.get("partido") or "").strip().upper())
+            by_party[party or "SIGLA NÃO IDENTIFICADA"] += 1
+        official = next((official_summary[key] for key in aliases if key in official_summary), None)
+        total = sum(by_party.values()) if vote_type == "nominal" and votes else (
+            int(official) if vote_type == "nominal" and official is not None else None
+        )
+        result[label] = {
+            "count": total,
+            "parties": dict(sorted(by_party.items())),
+            "official_count": official if vote_type == "nominal" else None,
+            "count_source": "individual_votes" if vote_type == "nominal" and votes else (
+                "official_summary" if vote_type == "nominal" and official is not None else None
+            ),
+            "has_discrepancy": bool(
+                vote_type == "nominal" and votes and official is not None
+                and int(official) != sum(by_party.values())
+            ),
+        }
+    return result
+
+
 def build_daily_digest(report: dict) -> dict:
-    """Inclui somente votações identificadas como referentes a projetos."""
     candidates = {
         item.get("app_id"): item
         for item in (report.get("vote_alert_candidates") or {}).get("records", [])
@@ -93,12 +140,9 @@ def build_daily_digest(report: dict) -> dict:
             continue
         candidate = candidates.get(record.get("app_id"), {})
         title = str(record.get("title") or candidate.get("title") or "")
-        # Registros que citam um projeto podem tratar apenas de adiamento ou
-        # de outro ato procedimental; não devem aparecer como votação de mérito.
         if candidate.get("alert_status") == "excluded_procedural" or re.search(
-            r"\b(?:adiamento|prorroga[cç][aã]o|método de votação|metodo de votacao)\b",
-            title,
-            re.I,
+            r"\b(?:adiamento|prorroga[cç][aã]o|suspensão dos trabalhos|método de votação|metodo de votacao)\b",
+            title, re.I,
         ):
             continue
         matter = _project_label(record, candidate)
@@ -126,42 +170,17 @@ def build_daily_digest(report: dict) -> dict:
             or _names(candidate.get("promovente"))
             or fallback.get("authors", [])
         )
-        summary = record.get("summary") or {}
-        individual = record.get("votes") or []
-        grouped = defaultdict(list)
-        for item in individual:
-            vote = str(item.get("voto") or "").strip()
-            name = str(item.get("vereador") or "").strip()
-            if vote and name:
-                grouped[vote].append(name)
-
-        counts = {}
-        for label, aliases in (
-            ("A favor", ("Sim", "A favor", "Favorável")),
-            ("Contra", ("Não", "Contra", "Contrário")),
-            ("Abstenções", ("Abstenção", "Abstencao", "Abstenções")),
-        ):
-            names = grouped.get("Sim" if label == "A favor" else "Não" if label == "Contra" else "Abstenção", [])
-            # Contagens da fonte só são exibidas quando há votação nominal.
-            # Em votações simbólicas, números agregados podem ser metadados
-            # genéricos ou inferências e não devem ser apresentados como placar.
-            count = None
-            if record.get("vote_type") == "nominal":
-                count = next((summary[key] for key in aliases if key in summary), None)
-                if count is None:
-                    count = len(names)
-            counts[label] = {
-                "count": count,
-                "names": names,
-            }
-
+        vote_type = record.get("vote_type") or candidate.get("vote_type")
+        # O candidato enriquecido preserva partido e voto de cada parlamentar.
+        individual = candidate.get("votes") or record.get("votes") or []
+        counts = _party_breakdown(individual, vote_type, record.get("summary") or candidate.get("summary") or {})
         days[event_date.isoformat()]["votes"].append({
             "matter": matter,
             "authors": authors,
             "summary": fallback.get("summary") or simplify_ementa(ementa),
             "official_ementa": ementa,
-            "result": record.get("result") or "Resultado não informado",
-            "vote_type": record.get("vote_type"),
+            "result": record.get("result") or candidate.get("result") or "Resultado não informado",
+            "vote_type": vote_type,
             "counts": counts,
         })
 
@@ -173,6 +192,15 @@ def build_daily_digest(report: dict) -> dict:
         "scope": "Câmara Municipal de São Paulo — projetos com votação registrada",
         "days": ordered,
     }
+
+
+def _format_party_counts(item: dict) -> str:
+    parties = item.get("parties") or {}
+    if parties:
+        return ", ".join(f"{party}: {count}" for party, count in parties.items())
+    if item.get("count") is not None:
+        return f"siglas não disponíveis na fonte ({item['count']} votos)"
+    return "não informado"
 
 
 def render_markdown(digest: dict) -> str:
@@ -189,18 +217,22 @@ def render_markdown(digest: dict) -> str:
         for vote in data.get("votes", []):
             lines.extend([
                 f"### {vote['matter']}",
-                f"- **Autor(es):** {', '.join(vote['authors']) if vote['authors'] else 'não identificado na fonte consultada'}",
-                f"- **Resumo:** {vote['summary'] or 'ementa não disponível'}",
-                f"- **Resultado:** {vote['result']}",
-                f"- **Tipo de votação:** {'nominal' if vote.get('vote_type') == 'nominal' else 'simbólica ou sem identificação nominal'}",
+                f"**Autor(es):** {', '.join(vote['authors']) if vote['authors'] else 'não identificado na fonte consultada'}",
+                f"**Resumo:** {vote['summary'] or 'ementa não disponível'}",
+                f"**Resultado:** {vote['result']}",
             ])
-            for label in ("A favor", "Contra", "Abstenções"):
-                item = vote["counts"][label]
-                displayed_count = item["count"] if item["count"] is not None else "não informado"
-                line = f"- **{label}:** {displayed_count}"
-                if vote.get("vote_type") == "nominal" and item["names"]:
-                    line += " — " + ", ".join(item["names"])
-                lines.append(line)
+            if vote.get("vote_type") == "nominal":
+                lines.append("**Votação por partido (sigla: quantidade):**")
+                for label in ("A favor", "Contra", "Abstenções"):
+                    item = vote["counts"][label]
+                    lines.append(f"- {label}: {_format_party_counts(item)}")
+                    if item.get("has_discrepancy"):
+                        lines.append(
+                            f"  - Atenção: detalhamento nominal soma {item['count']}; "
+                            f"placar agregado da fonte informa {item['official_count']}."
+                        )
+            else:
+                lines.append("**Votação:** simbólica; a fonte não apresenta divisão nominal por partido.")
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
