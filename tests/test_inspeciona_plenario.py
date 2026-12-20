@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage, extract_session_decisions, collect_proposal_ids)
+from scripts.inspeciona_plenario import (extract_bundle_routes, parse_page, parse_voting_report_text, parse_individual_voting_records, validate_individual_voting_records, build_normalized_voting_records, fetch_recent_session_pages, summarize_session_vote_coverage, extract_session_decisions, collect_proposal_ids, attach_proposal_metadata)
 
 
 class PlenaryPageParserTests(unittest.TestCase):
