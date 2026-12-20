@@ -6,8 +6,16 @@ on:
       data:
         description: "Data exata a consultar (AAAA-MM-DD); vazio usa os últimos 3 dias"
         required: false
-        default: "2026-12-18"
+        default: ""
         type: string
+      modo:
+        description: "Prévia apenas gera o texto e não envia nada ao Telegram"
+        required: true
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - previsualizacao
   push:
     branches: [main]
     paths:
@@ -42,12 +50,15 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Executar coleta
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.modo == 'previsualizacao' && '' || secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ inputs.modo == 'previsualizacao' && '' || secrets.TELEGRAM_CHAT_ID }}
           MONITOR_TARGET_DATE: ${{ inputs.data }}
+          MONITOR_PREVIEW_ONLY: ${{ inputs.modo == 'previsualizacao' }}
         run: python coletor.py
       - name: Salvar relatório
         if: always()
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           mkdir -p data/reports
           git config user.name "github-actions[bot]"
@@ -57,9 +68,9 @@ jobs:
             git commit -m "Atualiza relatório de coleta ALESP"
 
             for attempt in 1 2 3; do
-              git fetch origin main
-              if git rebase origin/main; then
-                if git push origin HEAD:main; then
+              git fetch origin "$TARGET_BRANCH"
+              if git rebase "origin/$TARGET_BRANCH"; then
+                if git push origin "HEAD:$TARGET_BRANCH"; then
                   exit 0
                 fi
               else
@@ -67,7 +78,7 @@ jobs:
                   git checkout --theirs -- data/reports/latest.json
                   git add data/reports/latest.json
                   GIT_EDITOR=true git rebase --continue
-                  if git push origin HEAD:main; then
+                  if git push origin "HEAD:$TARGET_BRANCH"; then
                     exit 0
                   fi
                 else
