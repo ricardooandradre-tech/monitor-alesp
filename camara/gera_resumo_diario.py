@@ -39,6 +39,34 @@ def deliberation_date(result: str) -> date | None:
     return parse_date(match.group(1)) if match else None
 
 
+def simplify_ementa(value: str | None) -> str | None:
+    """Paráfrase mecânica e conservadora do verbo inicial da ementa."""
+    if not value:
+        return None
+    text = re.sub(r"\s+", " ", str(value)).strip()
+    text = re.sub(r"\s+e dá outras providências\.?$", "", text, flags=re.I)
+    rules = (
+        (r"^fica denominada(?: como)?\s+", "Dá o nome de "),
+        (r"^denomina\s+", "Dá nome a "),
+        (r"^institui\s+", "Cria "),
+        (r"^dispõe sobre\s+", "Define regras sobre "),
+        (r"^altera\s+", "Muda "),
+        (r"^autoriza\s+", "Permite "),
+        (r"^estabelece\s+", "Define "),
+        (r"^regulamenta\s+", "Regula "),
+        (r"^revoga\s+", "Revoga "),
+        (r"^inclui\s+", "Inclui "),
+        (r"^concede\s+", "Concede "),
+        (r"^proíbe\s+", "Proíbe "),
+        (r"^cria\s+", "Cria "),
+    )
+    for pattern, replacement in rules:
+        if re.search(pattern, text, re.I):
+            text = re.sub(pattern, replacement, text, count=1, flags=re.I)
+            return "Em linguagem simples: a proposta " + text[0].lower() + text[1:]
+    return "Em linguagem simples: a proposta trata do seguinte tema — " + text
+
+
 def build_daily_digest(report: dict) -> dict:
     """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
     days: dict[str, dict] = defaultdict(lambda: {
@@ -66,6 +94,7 @@ def build_daily_digest(report: dict) -> dict:
             "title": record.get("title"),
             "matter": identity.get("label"),
             "ementa": candidate.get("ementa"),
+            "plain_language_summary": simplify_ementa(candidate.get("ementa")),
             "authors": candidate.get("autores") or candidate.get("promovente"),
             "promovente": candidate.get("promovente"),
             "subscribers": candidate.get("subscritores") or [],
@@ -88,6 +117,7 @@ def build_daily_digest(report: dict) -> dict:
                     **record,
                     "recorded_date": recorded.isoformat(),
                     "date_semantics": "data do registro de tramitação; não comprova, isoladamente, a data da reunião ou votação",
+                    "source_url": record.get("source_url"),
                 }
                 if category == "parecer_publicado":
                     days[recorded.isoformat()]["published_opinions"].append(normalized)
@@ -173,8 +203,10 @@ def render_markdown(digest: dict) -> str:
                 f"- **Tipo:** {'Nominal' if vote.get('vote_type') == 'nominal' else 'Simbólica'}",
                 f"- **Resultado:** {vote.get('result') or 'não informado'}",
             ])
+            if vote.get("plain_language_summary"):
+                lines.append(f"- **Em linguagem simples:** {vote['plain_language_summary']}")
             if vote.get("ementa"):
-                lines.append(f"- **Do que trata:** {vote['ementa']}")
+                lines.append(f"- **Ementa oficial:** {vote['ementa']}")
             if vote.get("authors"):
                 names = vote["authors"] if isinstance(vote["authors"], list) else [vote["authors"]]
                 lines.append("- **Autores:** " + ", ".join(str(name) for name in names))
@@ -214,6 +246,8 @@ def render_markdown(digest: dict) -> str:
                     else:
                         matter = f"{item.get('type')} {item.get('number')}/{item.get('year')}"
                         lines.append(f"- **{matter}** — {item.get('summary') or item.get('description')} (registro em {item.get('recorded_date')})")
+                    if item.get("source_url"):
+                        lines.append(f"  Fonte: {item['source_url']}")
                 lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
