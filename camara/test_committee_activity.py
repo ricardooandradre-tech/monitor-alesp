@@ -31,9 +31,13 @@ class CommitteeActivityTests(unittest.TestCase):
         </Projetos>""".encode("utf-8")
 
         records = extract_committee_activity(payload, "https://official.test/source")
-        self.assertEqual(len(records), 2)
-        self.assertEqual({x["commission_code"] for x in records}, {"FIN", "URB"})
-        fin = next(x for x in records if x["commission_code"] == "FIN")
+        self.assertEqual(len(records), 1)
+        project = records[0]
+        self.assertEqual(project["type"], "PL")
+        self.assertEqual(project["number"], "595")
+        self.assertEqual(len(project["committee_assignments"]), 2)
+        self.assertEqual({x["commission_code"] for x in project["committee_assignments"]}, {"FIN", "URB"})
+        fin = next(x for x in project["committee_assignments"] if x["commission_code"] == "FIN")
         self.assertEqual(fin["forwarding_date"], "2026-12-16T10:00:00")
         self.assertEqual(fin["opinion_date_metadata"], "2026-12-16T10:30:00")
         self.assertEqual(fin["conclusion_metadata"], "FAVORÁVEL")
