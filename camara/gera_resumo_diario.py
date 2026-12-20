@@ -128,32 +128,26 @@ def build_daily_digest(report: dict) -> dict:
         )
         summary = record.get("summary") or {}
         individual = record.get("votes") or []
-        grouped = defaultdict(list)
+        party_votes = {"A favor": defaultdict(int), "Contra": defaultdict(int), "Abstenções": defaultdict(int)}
+        aliases = {"sim": "A favor", "a favor": "A favor", "favorável": "A favor", "não": "Contra", "nao": "Contra", "contra": "Contra", "abstenção": "Abstenções", "abstencao": "Abstenções", "abstenções": "Abstenções"}
+        observed = {label: 0 for label in party_votes}
+        missing_party = {label: 0 for label in party_votes}
         for item in individual:
-            vote = str(item.get("voto") or "").strip()
-            name = str(item.get("vereador") or "").strip()
-            if vote and name:
-                grouped[vote].append(name)
-
+            label = aliases.get(str(item.get("voto") or "").strip().casefold())
+            if not label:
+                continue
+            observed[label] += 1
+            party = str(item.get("partido") or "").strip().upper()
+            if party:
+                party_votes[label][party] += 1
+            else:
+                missing_party[label] += 1
         counts = {}
-        for label, aliases in (
-            ("A favor", ("Sim", "A favor", "Favorável")),
-            ("Contra", ("Não", "Contra", "Contrário")),
-            ("Abstenções", ("Abstenção", "Abstencao", "Abstenções")),
-        ):
-            names = grouped.get("Sim" if label == "A favor" else "Não" if label == "Contra" else "Abstenção", [])
-            # Contagens da fonte só são exibidas quando há votação nominal.
-            # Em votações simbólicas, números agregados podem ser metadados
-            # genéricos ou inferências e não devem ser apresentados como placar.
-            count = None
-            if record.get("vote_type") == "nominal":
-                count = next((summary[key] for key in aliases if key in summary), None)
-                if count is None:
-                    count = len(names)
-            counts[label] = {
-                "count": count,
-                "names": names,
-            }
+        for label, keys in (("A favor", ("Sim", "A favor", "Favorável")), ("Contra", ("Não", "Contra", "Contrário")), ("Abstenções", ("Abstenção", "Abstencao", "Abstenções"))):
+            official = next((summary[key] for key in keys if key in summary), None)
+            parties = dict(sorted(party_votes[label].items()))
+            verified = record.get("vote_type") == "nominal" and official is not None and observed[label] == official and sum(parties.values()) == observed[label]
+            counts[label] = {"count": observed[label] if verified else None, "party_counts": parties if verified else {}, "verified": verified, "source_count": official, "observed_count": observed[label], "missing_party": missing_party[label]}
 
         days[event_date.isoformat()]["votes"].append({
             "matter": matter,
@@ -194,13 +188,17 @@ def render_markdown(digest: dict) -> str:
                 f"- **Resultado:** {vote['result']}",
                 f"- **Tipo de votação:** {'nominal' if vote.get('vote_type') == 'nominal' else 'simbólica ou sem identificação nominal'}",
             ])
-            for label in ("A favor", "Contra", "Abstenções"):
-                item = vote["counts"][label]
-                displayed_count = item["count"] if item["count"] is not None else "não informado"
-                line = f"- **{label}:** {displayed_count}"
-                if vote.get("vote_type") == "nominal" and item["names"]:
-                    line += " — " + ", ".join(item["names"])
-                lines.append(line)
+            if vote.get("vote_type") == "nominal":
+                for label in ("A favor", "Contra", "Abstenções"):
+                    item = vote["counts"][label]
+                    parties = item.get("party_counts") or {}
+                    if item.get("verified"):
+                        detail = ", ".join(f"{party}: {count}" for party, count in parties.items()) or "0"
+                    else:
+                        detail = "não consolidado: divergência no placar ou partido não identificado"
+                    lines.append(f"- **{label}:** {detail}")
+            else:
+                lines.extend(["- **Votação:** simbólica", "- **Distribuição por partido:** não disponível na fonte"])
             lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
