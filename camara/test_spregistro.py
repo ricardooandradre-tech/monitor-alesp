@@ -26,14 +26,15 @@ class SPRegistroTests(unittest.TestCase):
         page = """
         <html><body>
           <h1>NOTAS TAQUIGRÁFICAS</h1>
-          <p>O SR. PRESIDENTE (João Jorge) - Está aberta a sessão.</p>
+          <p>Com o Sr. João Jorge na presidência, feita a chamada, verifica-se haver número legal.</p>
+          <p>O SR. PRESIDENTE (João Jorge - MDB) - Está aberta a sessão.</p>
           <p>A SRA. VEREADORA A - Apresento uma questão de ordem.</p>
         </body></html>
         """
         parsed = parse_transcript(page)
         self.assertIn("Está aberta a sessão", parsed["text"])
         self.assertGreater(parsed["characters"], 20)
-        self.assertTrue(parsed["speakers"])
+        self.assertEqual(parsed["speakers"], ["João Jorge", "A"])
 
 
 if __name__ == "__main__":
