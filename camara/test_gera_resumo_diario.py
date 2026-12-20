@@ -55,11 +55,11 @@ class DailyDigestTests(unittest.TestCase):
             }]},
         }
         vote = build_daily_digest(report)["days"]["2026-12-19"]["votes"][0]
-        self.assertEqual(vote["counts"]["A favor"]["count"], 30)
+        self.assertIsNone(vote["counts"]["A favor"]["count"])
         self.assertEqual(vote["counts"]["A favor"]["names"], [])
         output = render_markdown({"generated_at": None, "days": {"2026-12-19": {"votes": [vote]}}})
-        self.assertIn("**A favor:** 30", output)
-        self.assertNotIn("**A favor:** 30 —", output)
+        self.assertIn("**A favor:** não informado", output)
+        self.assertNotIn("**A favor:** 0", output)
 
     def test_ignores_procedural_votes_without_project_identity(self):
         report = {
