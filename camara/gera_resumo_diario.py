@@ -70,6 +70,7 @@ def normalize_session_agenda(session: dict) -> dict:
                 "number": str(project.get("numero") or project.get("Numero") or ""),
                 "year": str(project.get("ano") or project.get("Ano") or ""),
                 "ementa": project.get("ementa") or project.get("Ementa") or "",
+                "plain_language_summary": simplify_ementa(project.get("ementa") or project.get("Ementa") or ""),
                 "authors": names,
                 "promovente": project.get("promovente") or project.get("Promovente"),
                 "phase": project.get("fase") or project.get("Fase") or "",
@@ -373,7 +374,11 @@ def render_markdown(digest: dict) -> str:
             ])
             for agenda_item in session.get("agenda", []):
                 identity = f"{agenda_item.get('type', '')} {agenda_item.get('number', '')}/{agenda_item.get('year', '')}".strip()
-                lines.append(f"  - **{identity or 'Matéria sem identificação'}** — {agenda_item.get('ementa') or 'ementa não informada'}")
+                lines.append(f"  - **{identity or 'Matéria sem identificação'}**")
+                if agenda_item.get("plain_language_summary"):
+                    lines.append(f"    Em linguagem simples: {agenda_item['plain_language_summary']}")
+                if agenda_item.get("ementa"):
+                    lines.append(f"    Ementa oficial: {agenda_item['ementa']}")
                 if agenda_item.get("authors"):
                     lines.append("    Autoria: " + ", ".join(agenda_item["authors"]))
                 if agenda_item.get("phase"):
