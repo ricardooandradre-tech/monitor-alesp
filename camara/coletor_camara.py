@@ -1300,7 +1300,7 @@ def main() -> int:
             classification == "substantive_review"
             and candidate.get("vote_type") == "nominal"
             and candidate.get("consistency_status") == "match"
-            and candidate.get("vote_type_validation_status") == "match"
+            and candidate.get("vote_type_validation_status") in {"match", "official_daily_index"}
         ):
             candidate["alert_status"] = "eligible_for_review"
         else:
@@ -1332,8 +1332,8 @@ def main() -> int:
             "Somente votações nominais com placar consistente, matéria identificada e ementa "
             "substantiva ficam elegíveis para revisão. O tipo nominal/simbólico é lido do índice diário oficial; "
             "não há cruzamento automático com o histórico de outras fases da matéria. "
-            "Divergências entre o índice diário e o histórico oficial são retidas como conflito; "
-            "tipos não confirmados também ficam retidos. Procedimentos são excluídos. "
+            "A classificação nominal/simbólica segue o índice diário oficial; fases distintas da matéria "
+            "não são cruzadas automaticamente. Procedimentos são excluídos. "
             "Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
         ),
     }
