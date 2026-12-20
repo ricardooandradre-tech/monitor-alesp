@@ -34,7 +34,7 @@ class AuthorshipTests(unittest.TestCase):
         }
         audit = enrich_vote_candidates([candidate], cache)
         self.assertEqual(candidate["ementa"], "Institui política municipal.")
-        self.assertEqual(candidate["promovente"], ["Executivo"])
+        self.assertEqual(candidate["promovente"], "Executivo")
         self.assertEqual(candidate["autores"], ["Vereador A"])
         self.assertEqual(candidate["subscritores"], ["Vereador B"])
         self.assertEqual(audit["external_summary_queries"], 0)
