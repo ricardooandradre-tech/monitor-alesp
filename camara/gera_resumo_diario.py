@@ -67,7 +67,7 @@ def simplify_ementa(value: str | None) -> str | None:
     return "Em linguagem simples: a proposta trata do seguinte tema — " + text
 
 
-def build_daily_digest(report: dict) -> dict:
+def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> dict:
     """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
     days: dict[str, dict] = defaultdict(lambda: {
         "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
@@ -81,13 +81,14 @@ def build_daily_digest(report: dict) -> dict:
         if item.get("app_id")
     }
 
-    transcript_path = ROOT / "data" / "camara" / "raw" / "spregistro_audit.json"
-    transcript_audit = {}
-    if transcript_path.exists():
-        try:
-            transcript_audit = json.loads(transcript_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            transcript_audit = {"records": [], "status": "parse_error"}
+    if transcript_audit is None:
+        transcript_path = ROOT / "data" / "camara" / "raw" / "spregistro_audit.json"
+        transcript_audit = {}
+        if transcript_path.exists():
+            try:
+                transcript_audit = json.loads(transcript_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                transcript_audit = {"records": [], "status": "parse_error"}
     for transcript in transcript_audit.get("records", []):
         transcript_date = parse_date(transcript.get("date"))
         if not transcript_date:
@@ -210,6 +211,7 @@ def render_markdown(digest: dict) -> str:
         "O histórico anual de deliberações pode conter decisões anteriores à janela de eventos.",
         "",
         "Todas as matérias são incluídas. Votos individuais aparecem somente quando a fonte oficial os publica.",
+        "A paráfrase da ementa é automática e conservadora; a ementa oficial permanece disponível para conferência.",
         "",
     ]
     for day, data in digest.get("days", {}).items():
