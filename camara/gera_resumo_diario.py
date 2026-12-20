@@ -70,7 +70,7 @@ def simplify_ementa(value: str | None) -> str | None:
 def build_daily_digest(report: dict) -> dict:
     """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
     days: dict[str, dict] = defaultdict(lambda: {
-        "votes": [], "sessions": [], "deliberations": [], "plenary_events": [],
+        "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
         "appeals": [], "other_events": [], "committee_events": [],
         "published_opinions": [],
     })
@@ -80,6 +80,19 @@ def build_daily_digest(report: dict) -> dict:
         for item in (report.get("vote_alert_candidates") or {}).get("records", [])
         if item.get("app_id")
     }
+
+    transcript_path = ROOT / "data" / "camara" / "raw" / "spregistro_audit.json"
+    transcript_audit = {}
+    if transcript_path.exists():
+        try:
+            transcript_audit = json.loads(transcript_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            transcript_audit = {"records": [], "status": "parse_error"}
+    for transcript in transcript_audit.get("records", []):
+        transcript_date = parse_date(transcript.get("date"))
+        if not transcript_date:
+            continue
+        days[transcript_date.isoformat()]["transcripts"].append(transcript)
 
     for session in report.get("recent_sessions", []):
         session_date = parse_date(session.get("date"))
@@ -156,7 +169,7 @@ def build_daily_digest(report: dict) -> dict:
         cursor = start
         while cursor <= end:
             days.setdefault(cursor.isoformat(), {
-                "votes": [], "sessions": [], "deliberations": [], "plenary_events": [],
+                "votes": [], "sessions": [], "transcripts": [], "deliberations": [], "plenary_events": [],
                 "appeals": [], "other_events": [], "committee_events": [],
                 "published_opinions": [],
             })
@@ -167,7 +180,7 @@ def build_daily_digest(report: dict) -> dict:
         item = days[key]
         item["counts"] = {
             name: len(item[name])
-            for name in ("votes", "sessions", "deliberations", "plenary_events", "appeals",
+            for name in ("votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
                          "other_events", "committee_events", "published_opinions")
         }
         ordered[key] = item
@@ -183,6 +196,7 @@ def build_daily_digest(report: dict) -> dict:
             "Deliberações são datadas pela data expressa no resultado oficial.",
             "Eventos de tramitação são identificados como registros administrativos, sem presumir que sejam a data da decisão.",
             "Ausência de registro em uma fonte não significa que não houve debate ou atividade legislativa.",
+            "Notas taquigráficas são incluídas quando publicadas; trechos exibidos não substituem a transcrição integral.",
         ],
     }
 
@@ -201,11 +215,24 @@ def render_markdown(digest: dict) -> str:
     for day, data in digest.get("days", {}).items():
         lines.extend([f"## {day}", ""])
         if not any(data.get(k) for k in (
-            "votes", "sessions", "deliberations", "plenary_events", "appeals",
+            "votes", "sessions", "transcripts", "deliberations", "plenary_events", "appeals",
             "other_events", "committee_events", "published_opinions",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
+        for transcript in data.get("transcripts", []):
+            lines.extend([
+                f"### Registro taquigráfico — {transcript.get('session') or 'sessão sem identificação'}",
+                f"- **Status:** {transcript.get('transcript_status') or 'não informado'}",
+                f"- **Participantes identificados no texto:** {', '.join(transcript.get('speakers') or []) or 'não extraídos'}",
+            ])
+            if transcript.get("excerpt"):
+                lines.append("- **Trecho inicial do registro (não representa resumo integral):**")
+                lines.append("  " + transcript["excerpt"][:1200].replace("\\n", " "))
+            if transcript.get("transcript_url"):
+                lines.append(f"- **Transcrição integral:** {transcript['transcript_url']}")
+            lines.append("")
+
         for session in data.get("sessions", []):
             lines.extend([
                 f"### Sessão plenária — {session.get('session') or 'sessão sem identificação'}",
