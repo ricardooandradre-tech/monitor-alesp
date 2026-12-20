@@ -66,7 +66,9 @@ def build_daily_digest(report: dict) -> dict:
             "title": record.get("title"),
             "matter": identity.get("label"),
             "ementa": candidate.get("ementa"),
-            "authors": candidate.get("promovente"),
+            "authors": candidate.get("autores") or candidate.get("promovente"),
+            "promovente": candidate.get("promovente"),
+            "subscribers": candidate.get("subscritores") or [],
             "result": record.get("result"),
             "vote_type": record.get("vote_type"),
             "summary": record.get("summary") or {},
@@ -133,7 +135,8 @@ def build_daily_digest(report: dict) -> dict:
     return {
         "generated_at": report.get("collected_at"),
         "scope": "Câmara Municipal de São Paulo — todas as matérias, sem filtro temático",
-        "window_start": report.get("window_start"),
+        "event_collection_window_start": report.get("window_start"),
+        "historical_deliberations_included": True,
         "days": ordered,
         "rules": [
             "Todas as matérias e votações coletadas são incluídas, independentemente de tema, autoria ou partido.",
@@ -150,6 +153,8 @@ def render_markdown(digest: dict) -> str:
         "# Diário legislativo — Câmara Municipal de São Paulo",
         "",
         f"Coleta: {digest.get('generated_at') or 'não informada'}",
+        f"Janela dos eventos de tramitação: a partir de {digest.get('event_collection_window_start') or 'data não informada'}.",
+        "O histórico anual de deliberações pode conter decisões anteriores à janela de eventos.",
         "",
         "Todas as matérias são incluídas. Votos individuais aparecem somente quando a fonte oficial os publica.",
         "",
@@ -171,7 +176,13 @@ def render_markdown(digest: dict) -> str:
             if vote.get("ementa"):
                 lines.append(f"- **Do que trata:** {vote['ementa']}")
             if vote.get("authors"):
-                lines.append(f"- **Autoria/promovente:** {vote['authors']}")
+                names = vote["authors"] if isinstance(vote["authors"], list) else [vote["authors"]]
+                lines.append("- **Autores:** " + ", ".join(str(name) for name in names))
+            if vote.get("promovente"):
+                names = vote["promovente"] if isinstance(vote["promovente"], list) else [vote["promovente"]]
+                lines.append("- **Promovente:** " + ", ".join(str(name) for name in names))
+            if vote.get("subscribers"):
+                lines.append("- **Subscritores:** " + ", ".join(str(name) for name in vote["subscribers"]))
             summary = vote.get("summary") or {}
             if summary:
                 lines.append("- **Placar:** " + ", ".join(f"{k}: {v}" for k, v in summary.items()))
