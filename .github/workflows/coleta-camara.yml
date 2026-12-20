@@ -13,7 +13,6 @@ on:
     paths:
       - "camara/**"
       - ".github/workflows/coleta-camara.yml"
-      - "data/camara/telegram_dispatch_2026-12-16.json"
   schedule:
     # 12:00 UTC = 09:00 em São Paulo
     - cron: "0 12 * * *"
@@ -52,13 +51,6 @@ jobs:
         run: python camara/inspeciona_spregistro.py
       - name: Gerar diário legislativo completo
         run: python camara/gera_resumo_diario.py
-      - name: Enviar resumo arquivado ao Telegram (uma única vez)
-        if: hashFiles('data/camara/telegram_dispatch_2026-12-16.json') != ''
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_DIGEST_DATE: "2026-12-16"
-        run: python camara/envia_resumo_telegram.py
       - name: Salvar relatório
         if: always()
         run: |
