@@ -24,26 +24,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Encerrar gatilho se a data-alvo já passou
+      - name: Verificar data-alvo
+        id: data_guard
         run: |
-          if [ "$(date -u +%Y-%m-%d)" != "2026-12-20" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git rm .github/workflows/envio-telegram-unico.yml
-            git commit -m "Desativa gatilho temporário de envio Telegram"
-            git push origin HEAD:main
-            exit 0
+          if [ "$(date -u +%Y-%m-%d)" = "2026-12-20" ]; then
+            echo "expired=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "expired=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Testar regras da Câmara
+        if: steps.data_guard.outputs.expired != 'true'
         run: python -m unittest discover -s camara -p 'test_*.py'
       - name: Enviar resumo auditado de 16/12/2026
+        if: steps.data_guard.outputs.expired != 'true'
         id: enviar
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python camara/envia_telegram.py --digest data/camara/reports/telegram_payload_2026-12-16.json --date 2026-12-16
       - name: Persistir progresso do envio
-        if: always()
+        if: always() && steps.data_guard.outputs.expired != 'true'
         run: |
           if [ -f data/camara/state/telegram_sent_dates.json ]; then
             git config user.name "github-actions[bot]"
@@ -55,7 +55,7 @@ jobs:
             fi
           fi
       - name: Remover gatilho temporário após envio concluído
-        if: steps.enviar.outcome == 'success'
+        if: steps.data_guard.outputs.expired == 'true' || steps.enviar.outcome == 'success'
         run: |
           git rm .github/workflows/envio-telegram-unico.yml
           git commit -m "Desativa envio único Telegram após entrega"
