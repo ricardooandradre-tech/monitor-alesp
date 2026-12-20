@@ -37,10 +37,13 @@ class AuthorshipTests(unittest.TestCase):
         self.assertEqual(candidate["promovente"], "Executivo")
         self.assertEqual(candidate["autores"], ["Vereador A"])
         self.assertEqual(candidate["subscritores"], ["Vereador B"])
+        self.assertEqual(candidate["vote_type_validation_status"], "official_daily_index")
+        self.assertEqual(candidate["official_vote_type"], "nominal")
         self.assertEqual(audit["external_summary_queries"], 0)
         self.assertEqual(audit["external_authorship_queries"], 0)
         summary_mock.assert_not_called()
         authorship_mock.assert_not_called()
+        validate_mock.assert_not_called()
 
     @patch("coletor_camara.fetch_payload")
     def test_extracts_promovente_authors_and_subscribers(self, fetch_payload_mock):
