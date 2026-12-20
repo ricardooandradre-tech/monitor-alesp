@@ -361,16 +361,18 @@ def extract_committee_activity(payload: bytes, source_url: str | None = None) ->
     for node in root.iter():
         if local_name(node.tag).lower() != "projeto":
             continue
+        promovente_node = next(
+            (child for child in list(node)
+             if local_name(child.tag).lower() == "promovente"),
+            None,
+        )
         matter = {
             "type": child_text(node, "Tipo"),
             "number": child_text(node, "Numero"),
             "year": child_text(node, "Ano"),
             "key": child_text(node, "Chave"),
             "ementa": child_text(node, "Ementa"),
-            "promovente": child_text(next(
-                (child for child in list(node)
-                 if local_name(child.tag).lower() == "promovente"), None
-            ), "Nome"),
+            "promovente": child_text(promovente_node, "Nome") if promovente_node is not None else "",
             "authors": [],
             "subscribers": [],
             "phase": child_text(node, "Fase"),
