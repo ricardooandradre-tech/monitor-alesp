@@ -68,7 +68,7 @@ jobs:
                 fi
               else
                 conflicts="$(git diff --name-only --diff-filter=U)"
-                invalid_conflicts="$(printf '%s\\n' "$conflicts" | grep -Ev '^(data/camara/reports/.*|data/camara/state/tracked_matters\\.json)$' || true)"
+                invalid_conflicts="$(printf '%s\n' "$conflicts" | grep -Ev '^(data/camara/reports/.*|data/camara/state/tracked_matters\.json)$' || true)"
                 if [ -n "$conflicts" ] && [ -z "$invalid_conflicts" ]; then
                   while IFS= read -r path; do
                     [ -n "$path" ] || continue
