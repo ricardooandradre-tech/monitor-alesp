@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:47:28.765184-03:00",
+  "generated_at": "2026-12-20T14:44:12.254720-03:00",
   "scope": "Câmara Municipal de São Paulo — projetos com votação registrada",
   "days": {
     "2026-12-17": {
@@ -9,75 +9,50 @@
           "authors": [
             "RICARDO NUNES"
           ],
-          "summary": "A proposta trata do seguinte tema: Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
+          "summary": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
           "official_ementa": "Estima a receita e fixa a despesa do Município de São Paulo para o exercício de 2027.",
           "result": "Aprovado",
           "vote_type": "nominal",
           "counts": {
             "A favor": {
               "count": 34,
-              "names": [
-                "ADRILLES JORGE",
-                "AMANDA VETTORAZZO",
-                "ANA CAROLINA OLIVEIRA",
-                "ANDRÉ SANTOS",
-                "CRIS MONTEIRO",
-                "DANILO DO POSTO DE SAÚDE",
-                "DR. MILTON FERREIRA",
-                "DR. MURILLO LIMA",
-                "DRA. SANDRA TADEU",
-                "EDIR SALES",
-                "ELY TERUEL",
-                "FABIO RIVA",
-                "GABRIEL ABREU",
-                "GEORGE HATO",
-                "GILBERTO NASCIMENTO",
-                "ISAC FÉLIX",
-                "JOÃO JORGE",
-                "KENJI ITO",
-                "LUCAS PAVANATO",
-                "MAJOR PALUMBO",
-                "MARCELO MESSIAS",
-                "PASTORA SANDRA ALVES",
-                "RICARDO TEIXEIRA",
-                "RODRIGO GOULART",
-                "RUBINHO NUNES",
-                "SANDRA SANTANA",
-                "SANSÃO PEREIRA",
-                "SARGENTO NANTES",
-                "SIDNEY CRUZ",
-                "SILVÃO LEITE",
-                "SILVINHO LEITE",
-                "SIMONE GANEM",
-                "THAMMY MIRANDA",
-                "ZOE MARTÍNEZ"
-              ]
+              "party_counts": {
+                "MDB": 7,
+                "NOVO": 1,
+                "PL": 5,
+                "PODE": 6,
+                "PP": 3,
+                "PSD": 3,
+                "REPUBLICANOS": 2,
+                "UNIÃO": 7
+              },
+              "verified": true,
+              "source_count": 34,
+              "observed_count": 34,
+              "missing_party": 0
             },
             "Contra": {
               "count": 15,
-              "names": [
-                "ALESSANDRO GUEDES",
-                "AMANDA PASCHOAL",
-                "CELSO GIANNAZI",
-                "DHEISON SILVA",
-                "HÉLIO RODRIGUES",
-                "JOÃO ANANIAS",
-                "KEIT LIMA",
-                "LUANA ALVES",
-                "LUNA ZARATTINI",
-                "MARINA BRAGANTE",
-                "NABIL BONDUKI",
-                "PROFESSOR TONINHO VESPOLI",
-                "PROFESSORA SILVIA FERRARO",
-                "RENATA FALZONI",
-                "SONAIRA FERNANDES"
-              ]
+              "party_counts": {
+                "PL": 1,
+                "PSB": 2,
+                "PSOL": 6,
+                "PT": 6
+              },
+              "verified": true,
+              "source_count": 15,
+              "observed_count": 15,
+              "missing_party": 0
             },
             "Abstenções": {
               "count": 1,
-              "names": [
-                "JANAINA PASCHOAL"
-              ]
+              "party_counts": {
+                "PP": 1
+              },
+              "verified": true,
+              "source_count": 1,
+              "observed_count": 1,
+              "missing_party": 0
             }
           }
         }
