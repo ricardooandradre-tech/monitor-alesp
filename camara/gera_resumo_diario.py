@@ -282,6 +282,18 @@ def build_daily_digest(report: dict, transcript_audit: dict | None = None) -> di
             })
             cursor += timedelta(days=1)
 
+    for day_data in days.values():
+        notes = []
+        for session in day_data.get("sessions", []):
+            if (str(session.get("status") or "").casefold() == "prevista"
+                    and day_data.get("votes")):
+                notes.append(
+                    "A pauta consta como 'Prevista' no serviço de pautas, mas há votações "
+                    "registradas na fonte de votações para a mesma data. As fontes foram "
+                    "mantidas separadas; o status da sessão não foi inferido."
+                )
+        day_data["source_observations"] = list(dict.fromkeys(notes))
+
     ordered = {}
     for key in sorted(days):
         item = days[key]
@@ -338,6 +350,8 @@ def render_markdown(digest: dict) -> str:
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
+        for observation in data.get("source_observations", []):
+            lines.extend(["**Observação de consistência entre fontes:** " + observation, ""])
         for transcript in data.get("transcripts", []):
             lines.extend([
                 f"### Registro taquigráfico — {transcript.get('session') or 'sessão sem identificação'}",
