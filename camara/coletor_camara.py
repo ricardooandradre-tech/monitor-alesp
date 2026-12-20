@@ -745,10 +745,13 @@ def classify_editorial_priority(candidate: dict) -> dict:
     }
 
 
-def enrich_vote_candidates(candidates: list[dict]) -> dict:
-    """Anexa ementas oficiais, data do índice e links sem confundir validação técnica com editorial."""
+def enrich_vote_candidates(candidates: list[dict], committee_metadata_cache: dict | None = None) -> dict:
+    """Enriquece matérias usando primeiro o cadastro de comissões já coletado."""
+    committee_metadata_cache = committee_metadata_cache or {}
     cache = {}
     authorship_cache = {}
+    external_summary_queries = 0
+    external_authorship_queries = 0
     official_mode_cache = {}
     for candidate in candidates:
         identity = parse_matter_identity(candidate.get("title", ""))
@@ -766,10 +769,20 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             }
             key = (matter_type, number, year)
             if key not in cache:
-                try:
-                    cache[key] = fetch_matter_summary(*key)
-                except Exception as exc:
-                    cache[key] = {"status": "fetch_error", "error": str(exc)}
+                cached = committee_metadata_cache.get(key) or {}
+                if cached.get("ementa"):
+                    cache[key] = {
+                        "status": "ok",
+                        "ementa": cached.get("ementa"),
+                        "promovente": cached.get("promovente"),
+                        "source": cached.get("source_url"),
+                    }
+                else:
+                    try:
+                        cache[key] = fetch_matter_summary(*key)
+                        external_summary_queries += 1
+                    except Exception as exc:
+                        cache[key] = {"status": "fetch_error", "error": str(exc)}
             details = cache[key]
             candidate["ementa"] = details.get("ementa")
             candidate["promovente"] = details.get("promovente")
@@ -778,10 +791,21 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
             if details.get("error"):
                 candidate["matter_summary_error"] = details["error"]
             if key not in authorship_cache:
-                try:
-                    authorship_cache[key] = fetch_matter_authorship(*key)
-                except Exception as exc:
-                    authorship_cache[key] = {"status": "fetch_error", "error": str(exc)}
+                cached = committee_metadata_cache.get(key) or {}
+                if cached.get("authors") or cached.get("subscribers") or cached.get("promovente"):
+                    authorship_cache[key] = {
+                        "status": "ok",
+                        "promovente": [cached["promovente"]] if cached.get("promovente") else [],
+                        "authors": cached.get("authors") or [],
+                        "subscribers": cached.get("subscribers") or [],
+                        "source": cached.get("source_url"),
+                    }
+                else:
+                    try:
+                        authorship_cache[key] = fetch_matter_authorship(*key)
+                        external_authorship_queries += 1
+                    except Exception as exc:
+                        authorship_cache[key] = {"status": "fetch_error", "error": str(exc)}
             authorship = authorship_cache[key]
             candidate["promovente"] = candidate.get("promovente") or authorship.get("promovente", [])
             candidate["autores"] = authorship.get("authors", [])
@@ -821,6 +845,8 @@ def enrich_vote_candidates(candidates: list[dict]) -> dict:
         }
     return {
         "queried_matters": len(cache),
+        "external_summary_queries": external_summary_queries,
+        "external_authorship_queries": external_authorship_queries,
         "summary_ok": sum(1 for x in cache.values() if x.get("status") == "ok"),
         "summary_failed_or_missing": sum(1 for x in cache.values() if x.get("status") != "ok"),
         "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva.",
@@ -1243,7 +1269,15 @@ def main() -> int:
             ) else "hold_for_validation",
         }
         candidates.append(candidate)
-    report["vote_enrichment_audit"] = enrich_vote_candidates(candidates)
+    committee_metadata_cache = {}
+    for project in report.get("committee_activity_records", []):
+        key = (
+            str(project.get("type") or "").upper(),
+            str(project.get("number") or ""),
+            str(project.get("year") or ""),
+        )
+        committee_metadata_cache[key] = project
+    report["vote_enrichment_audit"] = enrich_vote_candidates(candidates, committee_metadata_cache)
     for candidate in candidates:
         classification = candidate.get("editorial_classification")
         if classification == "procedural_exclude":
