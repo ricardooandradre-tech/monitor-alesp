@@ -6,7 +6,7 @@ from coletor_camara import parse_sessions
 
 class SessionAgendaTests(unittest.TestCase):
     def test_parses_session_status_speakers_and_agenda_items(self):
-        payload = b"""<?xml version="1.0" encoding="utf-8"?>
+        payload = """<?xml version="1.0" encoding="utf-8"?>
         <Pautas xmlns="http://saopaulo.sp.leg.br">
           <PautaPlenaria>
             <Chave>76302</Chave>
@@ -22,7 +22,7 @@ class SessionAgendaTests(unittest.TestCase):
               </Projeto>
             </Projetos>
           </PautaPlenaria>
-        </Pautas>"""
+        </Pautas>""".encode("utf-8")
         sessions = parse_sessions(payload, date(2026, 12, 1), date(2026, 12, 20))
         self.assertEqual(len(sessions), 1)
         self.assertEqual(sessions[0]["key"], "76302")
