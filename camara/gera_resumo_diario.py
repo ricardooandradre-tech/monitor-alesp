@@ -50,6 +50,9 @@ def normalize_session_agenda(session: dict) -> dict:
     data = extended.get("data") if isinstance(extended, dict) else None
     if not isinstance(data, dict):
         return normalized
+    normalized["extended_agenda"] = {
+        key: value for key, value in extended.items() if key != "data"
+    }
     projects = data.get("projetos") or data.get("Projetos")
     if isinstance(projects, list):
         agenda = []
