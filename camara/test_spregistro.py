@@ -7,6 +7,7 @@ class SPRegistroTests(unittest.TestCase):
     def test_extracts_session_and_transcript_link_from_index(self):
         page = """
         <html><body>
+          <table><tr><td>Menu institucional</td></tr></table>
           <div>09/12/2026 | 168 Sessão Ordinária |
             <a href="/Home/Html/abc-123">notas taquigráficas</a>
           </div>
