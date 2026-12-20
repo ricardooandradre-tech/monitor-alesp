@@ -79,6 +79,32 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(len(day["committee_events"]), 1)
         self.assertIn("não comprova", day["committee_events"][0]["date_semantics"])
 
+    def test_includes_committee_routings_and_opinion_metadata(self):
+        report = {
+            "collected_at": "2026-12-19T09:00:00-03:00",
+            "window_start": "2026-12-19",
+            "committee_activity_records": [{
+                "type": "PL", "number": "595", "year": "2023",
+                "forwarding_date": "2026-12-16T10:00:00",
+                "commission_code": "FIN",
+                "commission": "Comissão de Finanças",
+                "rapporteur": "Vereadora A",
+                "opinion_date_metadata": "2026-12-16T10:30:00",
+                "conclusion_metadata": "FAVORÁVEL",
+                "report_number": "2458", "report_year": "2026",
+                "source_url": "https://example.test/committee",
+            }],
+        }
+        digest = build_daily_digest(report, transcript_audit={"records": []})
+        day = digest["days"]["2026-12-16"]
+        self.assertEqual(len(day["committee_routings"]), 1)
+        self.assertEqual(len(day["committee_opinions"]), 1)
+        markdown = render_markdown(digest)
+        self.assertIn("Encaminhamentos às comissões", markdown)
+        self.assertIn("Pareceres registrados no cadastro", markdown)
+        self.assertIn("FAVORÁVEL", markdown)
+        self.assertIn("não comprovam, isoladamente", markdown)
+
     def test_includes_unclassified_events_and_published_transcripts(self):
         report = {
             "collected_at": "2026-12-19T09:00:00-03:00",
