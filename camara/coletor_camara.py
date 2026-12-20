@@ -355,7 +355,7 @@ def audit_committee_metadata(records: list[dict]) -> dict:
 
 
 def extract_committee_activity(payload: bytes, source_url: str | None = None) -> list[dict]:
-    """Extrai todos os encaminhamentos e metadados de parecer por matéria/comissão."""
+    """Extrai matérias, encaminhamentos, pareceres e deliberações do serviço oficial."""
     root = ET.fromstring(payload)
     records = []
     for node in root.iter():
@@ -366,7 +366,31 @@ def extract_committee_activity(payload: bytes, source_url: str | None = None) ->
             "number": child_text(node, "Numero"),
             "year": child_text(node, "Ano"),
             "key": child_text(node, "Chave"),
+            "ementa": child_text(node, "Ementa"),
+            "promovente": child_text(next(
+                (child for child in list(node)
+                 if local_name(child.tag).lower() == "promovente"), None
+            ), "Nome"),
+            "authors": [],
+            "subscribers": [],
+            "phase": child_text(node, "Fase"),
+            "quorum": child_text(node, "Quorum"),
+            "substitutes": child_text(node, "Substitutivos"),
+            "source_url": source_url,
         }
+        for field, target in (("Autores", "authors"), ("Subscritores", "subscribers")):
+            container = next(
+                (child for child in list(node)
+                 if local_name(child.tag).lower() == field.casefold()),
+                None,
+            )
+            if container is not None:
+                for person in list(container):
+                    name = child_text(person, "Nome")
+                    if name and name not in matter[target]:
+                        matter[target].append(name)
+
+        assignments = []
         for forwarding in list(node):
             if local_name(forwarding.tag).lower() != "encaminhamentos":
                 continue
@@ -386,8 +410,7 @@ def extract_committee_activity(payload: bytes, source_url: str | None = None) ->
                              if local_name(child.tag).lower() == "relatorio"),
                             None,
                         )
-                        record = {
-                            **matter,
+                        assignments.append({
                             "forwarding_sequence": sequence or None,
                             "forwarding_date": forwarding_date or None,
                             "commission": child_text(commission, "NomeCompleto")
@@ -401,9 +424,37 @@ def extract_committee_activity(payload: bytes, source_url: str | None = None) ->
                             "opinion_date_metadata": child_text(commission, "DataParecer") or None,
                             "conclusion_metadata": child_text(commission, "Conclusao") or None,
                             "evidence_status": "official_metadata_only",
-                            "source_url": source_url,
-                        }
-                        records.append(record)
+                        })
+        deliberations = []
+        deliberations_node = next(
+            (child for child in list(node)
+             if local_name(child.tag).lower() == "deliberacoes"),
+            None,
+        )
+        if deliberations_node is not None:
+            for decision in list(deliberations_node):
+                if local_name(decision.tag).lower() == "deliberacao":
+                    result = child_text(decision, "Resultado")
+                    if result:
+                        deliberations.append(result)
+        tramitations = []
+        tramitations_node = next(
+            (child for child in list(node)
+             if local_name(child.tag).lower() == "tramitacoes"),
+            None,
+        )
+        if tramitations_node is not None:
+            for item in list(tramitations_node):
+                if local_name(item.tag).lower() == "tramitacao":
+                    tramitations.append({
+                        "area": child_text(item, "Area"),
+                        "entry": child_text(item, "Entrada"),
+                        "exit": child_text(item, "Saida"),
+                    })
+        matter["committee_assignments"] = assignments
+        matter["committee_deliberations"] = deliberations
+        matter["tramitations"] = tramitations
+        records.append(matter)
     return records
 
 
