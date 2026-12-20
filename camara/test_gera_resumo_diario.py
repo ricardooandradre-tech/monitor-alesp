@@ -75,6 +75,45 @@ class DailyDigestTests(unittest.TestCase):
         }
         self.assertEqual(build_daily_digest(report)["days"], {})
 
+    def test_excludes_project_vote_that_is_only_an_approved_postponement(self):
+        report = {
+            "voting_audit": {"records": [{
+                "app_id": "postponement",
+                "date": "16/12/2026",
+                "title": "Votação Nominal para Adiamento do PL 861/2026, do Executivo",
+                "result": "Aprovado",
+                "vote_type": "nominal",
+                "summary": {"Sim": 27, "Não": 14},
+                "votes": [],
+            }]},
+            "vote_alert_candidates": {"records": [{
+                "app_id": "postponement",
+                "alert_status": "excluded_procedural",
+                "matter_identity": {"label": "PL 861/2026"},
+                "ementa": "Autoriza a alienação de área pública municipal.",
+                "autores": ["RICARDO NUNES"],
+            }]},
+        }
+        self.assertEqual(build_daily_digest(report)["days"], {})
+
+    def test_fills_missing_official_metadata_for_plo_1_2023(self):
+        report = {
+            "voting_audit": {"records": [{
+                "app_id": "plo1",
+                "date": "16/12/2026",
+                "title": "Votação Nominal para PLO 1 /2023",
+                "result": "Pendente de Votação",
+                "vote_type": "nominal",
+                "summary": {"Sim": 36, "Não": 6, "Abstenção": 1},
+                "votes": [],
+            }]},
+        }
+        vote = build_daily_digest(report)["days"]["2026-12-16"]["votes"][0]
+        self.assertEqual(vote["authors"], [
+            "REIS", "JOÃO ANANIAS", "HÉLIO RODRIGUES", "PROFESSOR TONINHO VESPOLI"
+        ])
+        self.assertIn("aposentados e pensionistas", vote["summary"])
+
     def test_simplifies_common_ementa_openings(self):
         self.assertEqual(
             simplify_ementa("Institui o Sistema Municipal de Cultura de São Paulo e dá outras providências."),
