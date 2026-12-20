@@ -42,8 +42,9 @@ def deliberation_date(result: str) -> date | None:
 def build_daily_digest(report: dict) -> dict:
     """Agrupa todos os eventos/votos por data, sem filtros por tema ou autoria."""
     days: dict[str, dict] = defaultdict(lambda: {
-        "votes": [], "deliberations": [], "procedure_events": [],
-        "committee_events": [], "published_opinions": [],
+        "votes": [], "deliberations": [], "plenary_events": [],
+        "appeals": [], "other_events": [], "committee_events": [],
+        "published_opinions": [],
     })
 
     candidates = {
@@ -90,8 +91,12 @@ def build_daily_digest(report: dict) -> dict:
                     days[recorded.isoformat()]["published_opinions"].append(normalized)
                 elif category == "deliberacao_comissao_registrada":
                     days[recorded.isoformat()]["committee_events"].append(normalized)
+                elif category == "recurso":
+                    days[recorded.isoformat()]["appeals"].append(normalized)
+                elif category in {"aprovacao_plenaria_registrada", "homenagem_aprovada"}:
+                    days[recorded.isoformat()]["plenary_events"].append(normalized)
                 else:
-                    days[recorded.isoformat()]["procedure_events"].append(normalized)
+                    days[recorded.isoformat()]["other_events"].append(normalized)
 
     for matter in (report.get("deliberation_audit") or {}).get("records", []):
         for result in matter.get("results") or []:
@@ -110,8 +115,9 @@ def build_daily_digest(report: dict) -> dict:
         cursor = start
         while cursor <= end:
             days.setdefault(cursor.isoformat(), {
-                "votes": [], "deliberations": [], "procedure_events": [],
-                "committee_events": [], "published_opinions": [],
+                "votes": [], "deliberations": [], "plenary_events": [],
+                "appeals": [], "other_events": [], "committee_events": [],
+                "published_opinions": [],
             })
             cursor += timedelta(days=1)
 
@@ -120,8 +126,8 @@ def build_daily_digest(report: dict) -> dict:
         item = days[key]
         item["counts"] = {
             name: len(item[name])
-            for name in ("votes", "deliberations", "procedure_events",
-                         "committee_events", "published_opinions")
+            for name in ("votes", "deliberations", "plenary_events", "appeals",
+                         "other_events", "committee_events", "published_opinions")
         }
         ordered[key] = item
     return {
@@ -151,8 +157,8 @@ def render_markdown(digest: dict) -> str:
     for day, data in digest.get("days", {}).items():
         lines.extend([f"## {day}", ""])
         if not any(data.get(k) for k in (
-            "votes", "deliberations", "procedure_events",
-            "committee_events", "published_opinions",
+            "votes", "deliberations", "plenary_events", "appeals",
+            "other_events", "committee_events", "published_opinions",
         )):
             lines.extend(["Nenhum registro localizado nas fontes consultadas.", ""])
             continue
@@ -183,9 +189,11 @@ def render_markdown(digest: dict) -> str:
             lines.append("")
         for heading, key in (
             ("Deliberações registradas", "deliberations"),
+            ("Aprovações plenárias registradas", "plenary_events"),
+            ("Recursos", "appeals"),
             ("Movimentações em comissões", "committee_events"),
             ("Pareceres publicados", "published_opinions"),
-            ("Outras movimentações", "procedure_events"),
+            ("Outras movimentações", "other_events"),
         ):
             if data.get(key):
                 lines.extend([f"### {heading}", ""])
