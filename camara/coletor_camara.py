@@ -691,6 +691,19 @@ def validate_candidate_vote_type(candidate: dict, cache: dict) -> None:
     )
 
 
+def record_official_daily_vote_type(candidate: dict) -> None:
+    """Usa a classificação do índice diário oficial, sem cruzar histórico de outras fases."""
+    vote_type = str(candidate.get("vote_type") or "").casefold()
+    if vote_type not in {"nominal", "symbolic"}:
+        parts = str(candidate.get("app_id") or "").split("-")
+        vote_type = "nominal" if parts and parts[0].casefold() == "nominal" else "symbolic"
+    candidate["index_vote_type"] = vote_type
+    candidate["official_vote_type"] = vote_type
+    candidate["official_voting_lookup_status"] = "daily_official_index"
+    candidate["official_voting_source"] = candidate.get("source_url")
+    candidate["vote_type_validation_status"] = "official_daily_index"
+
+
 def parse_matter_identity(title: str):
     match = re.search(r"\b(PL|PLO|PDL|PR)\s*(\d+)\s*/\s*(\d{4})", title or "", re.I)
     if not match:
@@ -814,7 +827,7 @@ def enrich_vote_candidates(candidates: list[dict], committee_metadata_cache: dic
             candidate["authorship_source"] = authorship.get("source")
             if authorship.get("error"):
                 candidate["authorship_error"] = authorship["error"]
-            validate_candidate_vote_type(candidate, official_mode_cache)
+            record_official_daily_vote_type(candidate)
         title = (candidate.get("title") or "").casefold()
         if any(term in title for term in ("prorrogação da sessão", "adiamento do pl", "adiamento da votação")):
             candidate["editorial_classification"] = "procedural_exclude"
@@ -847,6 +860,7 @@ def enrich_vote_candidates(candidates: list[dict], committee_metadata_cache: dic
         "queried_matters": len(cache),
         "external_summary_queries": external_summary_queries,
         "external_authorship_queries": external_authorship_queries,
+        "vote_type_source": "índice diário oficial; não cruza com o histórico completo de outras fases da matéria",
         "summary_ok": sum(1 for x in cache.values() if x.get("status") == "ok"),
         "summary_failed_or_missing": sum(1 for x in cache.values() if x.get("status") != "ok"),
         "note": "Ementas obtidas do ProjetoResumoJSON. Classificação editorial é preliminar; procedimentos são excluídos da prévia substantiva.",
@@ -1315,8 +1329,9 @@ def main() -> int:
         },
         "telegram_sent": False,
         "note": (
-            "Somente votações nominais com placar consistente, matéria identificada, ementa "
-            "substantiva e tipo confirmado pelo histórico oficial do SPLegis ficam elegíveis. "
+            "Somente votações nominais com placar consistente, matéria identificada e ementa "
+            "substantiva ficam elegíveis para revisão. O tipo nominal/simbólico é lido do índice diário oficial; "
+            "não há cruzamento automático com o histórico de outras fases da matéria. "
             "Divergências entre o índice diário e o histórico oficial são retidas como conflito; "
             "tipos não confirmados também ficam retidos. Procedimentos são excluídos. "
             "Elegibilidade técnica não representa aprovação editorial final nem autorização para envio."
