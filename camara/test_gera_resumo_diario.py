@@ -184,9 +184,11 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(session["agenda"][0]["type"], "PL")
         self.assertEqual(session["agenda"][0]["ementa"], "Institui política municipal.")
         self.assertEqual(session["agenda"][0]["authors"], ["Vereador A"])
+        self.assertEqual(session["agenda"][0]["plain_language_summary"], "Em linguagem simples: a proposta cria política municipal.")
         markdown = render_markdown(digest)
         self.assertIn("pauta oficial da sessão", markdown)
         self.assertIn("PL 10/2026", markdown)
+        self.assertIn("Em linguagem simples: a proposta cria política municipal.", markdown)
         self.assertIn("Autoria: Vereador A", markdown)
         self.assertIn("Observação de consistência entre fontes", markdown)
 
