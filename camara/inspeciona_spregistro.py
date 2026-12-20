@@ -94,7 +94,15 @@ class TextParser(HTMLParser):
 def parse_index(html_text: str, year: int, month: int) -> list[dict]:
     parser = IndexParser()
     parser.feed(html_text)
-    rows = parser.rows or [{"parts": [], "links": [x]} for x in parser.fallback_links]
+    rows = []
+    row_links = set()
+    for row in parser.rows:
+        for link in row["links"]:
+            rows.append({"parts": row["parts"], "links": [link]})
+            row_links.add(link.get("href", ""))
+    for link in parser.fallback_links:
+        if link.get("href", "") not in row_links:
+            rows.append({"parts": [], "links": [link]})
     records = []
     seen = set()
     for row in rows:
