@@ -125,7 +125,7 @@ class DailyDigestTests(unittest.TestCase):
             "Dispõe sobre medidas de proteção social e readequação de débitos."
         )
         self.assertEqual(
-            simplify_ementa("Institui programa municipal,\\n cria diretrizes e dá outras providências."),
+            simplify_ementa("Institui programa municipal,\n cria diretrizes e dá outras providências."),
             "Institui programa municipal, cria diretrizes."
         )
         self.assertIsNone(simplify_ementa(None))
