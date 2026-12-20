@@ -129,7 +129,7 @@ class DailyDigestTests(unittest.TestCase):
         self.assertEqual(session["status"], "Realizada")
         self.assertEqual(session["agenda"][0]["type"], "PL")
         markdown = render_markdown(digest)
-        self.assertIn("Pauta oficial da sessão", markdown)
+        self.assertIn("pauta oficial da sessão", markdown)
         self.assertIn("PL 10/2026", markdown)
 
     def test_simplifies_common_ementa_openings_without_dropping_scope(self):
