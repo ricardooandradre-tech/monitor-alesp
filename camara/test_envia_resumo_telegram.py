@@ -10,9 +10,9 @@ class TelegramDigestTests(unittest.TestCase):
             "result": "Aprovado", "vote_type": "symbolic", "counts": {},
         }
         rendered = format_vote(vote)
-        self.assertIn("A favor: não informado", rendered)
-        self.assertIn("Contra: não informado", rendered)
-        self.assertIn("Abstenções: não informado", rendered)
+        self.assertIn("Distribuição por partido: não disponível na fonte", rendered)
+        self.assertIn("Votação: simbólica", rendered)
+        self.assertNotIn("A favor: 0", rendered)
 
     def test_splits_messages_without_losing_votes(self):
         digest = {"days": {"2026-12-16": {"votes": [
