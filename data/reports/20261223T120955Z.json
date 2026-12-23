@@ -1,0 +1,366 @@
+{
+  "collected_at": "2026-12-23T12:04:45.109979+00:00",
+  "target_date": null,
+  "sources": [
+    {
+      "source": "proposituras",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 144345169,
+      "sha256": "88d6d714461d2cae6376bbda12f79ab3cb8730f8ac9720b3729ee24733139fc9",
+      "changed": true,
+      "xml_root": "proposituras",
+      "xml_record_tag": "propositura",
+      "xml_record_count": 444565,
+      "xml_sample_fields": [
+        "idDocumento",
+        "ementa",
+        "nroLegislativo",
+        "anoLegislativo",
+        "idNatureza",
+        "dtPublicacao"
+      ],
+      "xml_sample_records": [
+        {
+          "idDocumento": "1100007447",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a adoção de providências urgentes para sanar as infiltrações, os vazamentos e o mofo no Centro Cirúrgico do Hospital Universitário da USP (HU-USP).",
+          "nroLegislativo": "16737",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        },
+        {
+          "idDocumento": "1100007443",
+          "ementa": "Indica ao Poder Executivo do Estado de São Paulo a liberação de recursos financeiros no valor de R$ 100.000,00 para reforma do Ginásio Tartarugao para prefeitura (45.741.659/0001-37) no Município de São José do Rio Pardo.",
+          "nroLegislativo": "16736",
+          "anoLegislativo": "2026",
+          "idNatureza": "9",
+          "dtPublicacao": "18/12/2026"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 60.77,
+      "snapshot": "data/raw/proposituras/latest.xml"
+    },
+    {
+      "source": "autores",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/autores.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74839743,
+      "sha256": "ca6716f8229d575cd529faf194b0921b1152cc12b06f542d9bd76ba9f32bef76",
+      "changed": true,
+      "xml_root": "autores",
+      "xml_record_tag": "autor",
+      "xml_record_count": 392785,
+      "xml_sample_fields": [
+        "idProcesso",
+        "idAutor",
+        "idAutoria",
+        "nomeAutor",
+        "tipoAutor",
+        "tipoAutoria"
+      ],
+      "xml_sample_records": [
+        {
+          "idProcesso": "885051",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        },
+        {
+          "idProcesso": "1157668",
+          "idAutor": "",
+          "idAutoria": "497",
+          "nomeAutor": "Acrízio Pereira Lima",
+          "tipoAutor": "P",
+          "tipoAutoria": "A"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 25.95,
+      "snapshot": "data/raw/autores/latest.xml"
+    },
+    {
+      "source": "deliberacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/deliberacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 9766371,
+      "sha256": "d4e347055fccab1fa90771eeab593461408c6558295c5731011b73686dead3db",
+      "changed": true,
+      "xml_root": "reunioesDeliberacao",
+      "xml_record_tag": "reuniaoDeliberacao",
+      "xml_record_count": 33325,
+      "xml_sample_fields": [
+        "deliberacao",
+        "dtReuniao",
+        "idProcesso",
+        "idReuniao",
+        "nrOrdem"
+      ],
+      "xml_sample_records": [
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "501103",
+          "idReuniao": "6278",
+          "nrOrdem": "36"
+        },
+        {
+          "deliberacao": "APROVADO o parecer do relator na Comissão de Constituição e Justiça",
+          "dtReuniao": "2004-06-02T17:30:00.000+00:00",
+          "idProcesso": "503498",
+          "idReuniao": "6278",
+          "nrOrdem": "51"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 7.0,
+      "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
+    },
+    {
+      "source": "tramitacao",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/tramitacao.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 604430862,
+      "sha256": "0bdfe185909ecdc946346f7a3cb7f80f8112c8e2774d366aa7207ab7463c86c5",
+      "changed": true,
+      "xml_root": "tramitacoes",
+      "xml_record_tag": "tramitacao",
+      "xml_record_count": 2472662,
+      "xml_sample_fields": [
+        "idTramitacao",
+        "idProcesso",
+        "descricao",
+        "data",
+        "nrOrdem"
+      ],
+      "xml_sample_records": [
+        {
+          "idTramitacao": "9134703",
+          "idProcesso": "166",
+          "descricao": "Publicado no Diário Oficial",
+          "data": "1996-10-10T02:00:00.000+00:00",
+          "nrOrdem": "1"
+        },
+        {
+          "idTramitacao": "9134702",
+          "idProcesso": "166",
+          "descricao": "Pauta de 1ª Sessão",
+          "data": "1996-10-11T02:00:00.000+00:00",
+          "nrOrdem": "2"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 157.38,
+      "snapshot": "data/raw/tramitacao/latest.xml"
+    },
+    {
+      "source": "reunioes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/reunioes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 2149953,
+      "sha256": "aec0726fbf51ca47aaead0784f9a7e25e9c1ba97d8e8cbcf06f0bb71bb1e3c1a",
+      "changed": true,
+      "xml_root": "reunioesComissao",
+      "xml_record_tag": "reuniaoComissao",
+      "xml_record_count": 7211,
+      "xml_sample_fields": [
+        "situacao",
+        "data",
+        "idComissao",
+        "idPauta",
+        "idReuniao",
+        "presidente",
+        "nrConvocacao",
+        "tipoConvocacao"
+      ],
+      "xml_sample_records": [
+        {
+          "situacao": "Realizada",
+          "data": "2007-11-06T16:30:00.000+00:00",
+          "idComissao": "8517",
+          "idPauta": "",
+          "idReuniao": "7920",
+          "presidente": "Adriano Diogo",
+          "nrConvocacao": "9",
+          "tipoConvocacao": "O"
+        },
+        {
+          "situacao": "Realizada",
+          "data": "2008-03-13T17:30:00.000+00:00",
+          "idComissao": "8511",
+          "idPauta": "200110782478",
+          "idReuniao": "7922",
+          "presidente": "Edson Giriboni",
+          "nrConvocacao": "2",
+          "tipoConvocacao": "E"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 2.72,
+      "snapshot": "data/raw/reunioes_comissoes/latest.xml"
+    },
+    {
+      "source": "pareceres",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/proposituras-pareceres.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 74496187,
+      "sha256": "e248f226c66c7c7d0abe737ebddda37ee7c0987cfdb16c9e32fc4a0078ea4517",
+      "changed": true,
+      "xml_root": "pareceresPropositura",
+      "xml_record_tag": "parecerPropositura",
+      "xml_record_count": 122944,
+      "xml_sample_fields": [
+        "idParecerGeral",
+        "idDocPrincipal",
+        "tpParecer",
+        "dtEntrada",
+        "nrParecer",
+        "nrAnoParecer",
+        "dsParecer",
+        "idComissao",
+        "siglaComissao",
+        "flRelatorEspecial",
+        "nmTipoParecer",
+        "idDocumento",
+        "nmArquivo",
+        "caminho"
+      ],
+      "xml_sample_records": [
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239918",
+          "nmArquivo": "3228858_17_1042_1997_3228858.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        },
+        {
+          "idParecerGeral": "10695",
+          "idDocPrincipal": "166",
+          "tpParecer": "20008",
+          "dtEntrada": "2004-01-17T17:14:27.000+00:00",
+          "nrParecer": "",
+          "nrAnoParecer": "",
+          "dsParecer": "",
+          "idComissao": "",
+          "siglaComissao": "",
+          "flRelatorEspecial": "N",
+          "nmTipoParecer": "Classificação/Resultado: favorável ad referendum",
+          "idDocumento": "239919",
+          "nmArquivo": "3228866_17_1042_1997_3228866.tif",
+          "caminho": "/spl/1997/06/Acessorio"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 34.42,
+      "snapshot": "data/raw/pareceres/latest.xml"
+    },
+    {
+      "source": "votacoes_comissoes",
+      "url": "https://www3.al.sp.gov.br/repositorio/dados-abertos/output/xml/votacoes-comissoes.xml",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 50168347,
+      "sha256": "175222890eb87a0a781fd07116aa1c856508e6cafcb01eff644af0e25bc4f39e",
+      "changed": true,
+      "xml_root": "reunioesVotacao",
+      "xml_record_tag": "reuniaoVotacao",
+      "xml_record_count": 215111,
+      "xml_sample_fields": [
+        "idReuniao",
+        "idComissao",
+        "idProcesso",
+        "idDeputado",
+        "deputado",
+        "voto"
+      ],
+      "xml_sample_records": [
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300246",
+          "deputado": "Rosmary Corrêa",
+          "voto": "Favorável ao parecer"
+        },
+        {
+          "idReuniao": "7137",
+          "idComissao": "8508",
+          "idProcesso": "619229",
+          "idDeputado": "300400",
+          "deputado": "Ana do Carmo",
+          "voto": "Favorável ao parecer"
+        }
+      ],
+      "recent_window_start": "2026-12-21",
+      "recent_event_count": 0,
+      "recent_event_samples": [],
+      "elapsed_seconds": 22.48,
+      "snapshot": "data/raw/votacoes_comissoes/latest.xml"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "ok": 7,
+    "failed": 0,
+    "recent_events_total": 0,
+    "new_events_to_notify": 0,
+    "recent_window_days": 3,
+    "recent_window_start": null,
+    "recent_window_timezone": "America/Sao_Paulo"
+  },
+  "capital_filter_summary": {
+    "capital_direct": 0,
+    "capital_homage": 0,
+    "excluded_from_telegram": 0,
+    "capital_proposituras_detected": 0,
+    "capital_propositura_candidates": [],
+    "included_kinds": [
+      "Deliberação em comissão",
+      "Parecer",
+      "Votação em comissão"
+    ],
+    "criterion": "Somente pareceres, deliberações e votações em comissão com referência explícita à capital ou vínculo identificável com propositura classificada para a capital. Proposituras, tramitações e reuniões isoladas não são enviadas."
+  },
+  "capital_events": [],
+  "alert_summary": {
+    "events_by_type": {},
+    "pending_by_type": {}
+  }
+}
