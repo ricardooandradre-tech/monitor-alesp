@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-25T12:01:00.000115+00:00",
+  "collected_at": "2026-12-26T11:57:37.194801+00:00",
   "target_date": null,
   "sources": [
     {
@@ -40,10 +40,10 @@
           "dtPublicacao": "18/12/2026"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 59.9,
+      "elapsed_seconds": 60.04,
       "snapshot": "data/raw/proposituras/latest.xml"
     },
     {
@@ -84,10 +84,10 @@
           "tipoAutoria": "A"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 24.69,
+      "elapsed_seconds": 18.72,
       "snapshot": "data/raw/autores/latest.xml"
     },
     {
@@ -125,10 +125,10 @@
           "nrOrdem": "51"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 5.97,
+      "elapsed_seconds": 4.14,
       "snapshot": "data/raw/deliberacoes_comissoes/latest.xml"
     },
     {
@@ -166,10 +166,10 @@
           "nrOrdem": "2"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 143.25,
+      "elapsed_seconds": 140.5,
       "snapshot": "data/raw/tramitacao/latest.xml"
     },
     {
@@ -216,10 +216,10 @@
           "tipoConvocacao": "E"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 2.37,
+      "elapsed_seconds": 2.31,
       "snapshot": "data/raw/reunioes_comissoes/latest.xml"
     },
     {
@@ -284,10 +284,10 @@
           "caminho": "/spl/1997/06/Acessorio"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 39.07,
+      "elapsed_seconds": 33.24,
       "snapshot": "data/raw/pareceres/latest.xml"
     },
     {
@@ -328,10 +328,10 @@
           "voto": "Favorável ao parecer"
         }
       ],
-      "recent_window_start": "2026-12-23",
+      "recent_window_start": "2026-12-24",
       "recent_event_count": 0,
       "recent_event_samples": [],
-      "elapsed_seconds": 34.01,
+      "elapsed_seconds": 12.0,
       "snapshot": "data/raw/votacoes_comissoes/latest.xml"
     }
   ],
