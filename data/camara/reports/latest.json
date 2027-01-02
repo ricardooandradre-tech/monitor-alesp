@@ -1,7 +1,7 @@
 {
-  "collected_at": "2027-01-01T09:47:23.379567-03:00",
+  "collected_at": "2027-01-02T09:39:33.868439-03:00",
   "year": "2027",
-  "window_start": "2026-12-30",
+  "window_start": "2026-12-31",
   "sources": {
     "pautas_sessoes_plenarias": {
       "status": "ok",
@@ -50,6 +50,13 @@
       "top_level_type": "list",
       "item_count": 0
     },
+    "eventos_2027-01-02": {
+      "status": "ok",
+      "bytes": 2,
+      "format": "json",
+      "top_level_type": "list",
+      "item_count": 0
+    },
     "eventos_2027-01-01": {
       "status": "ok",
       "bytes": 2,
@@ -58,13 +65,6 @@
       "item_count": 0
     },
     "eventos_2026-12-31": {
-      "status": "ok",
-      "bytes": 2,
-      "format": "json",
-      "top_level_type": "list",
-      "item_count": 0
-    },
-    "eventos_2026-12-30": {
       "status": "ok",
       "bytes": 2,
       "format": "json",
@@ -82,7 +82,7 @@
   "status": "ok",
   "telegram_sent": false,
   "note": "Coleta exploratória; nenhum alerta enviado antes da validação dos campos e datas.",
-  "session_window_start": "2026-12-02",
+  "session_window_start": "2026-12-03",
   "committee_target_audit": [
     {
       "type": "PL",
@@ -1182,6 +1182,33 @@
     "records": []
   },
   "event_audits": {
+    "2027-01-02": {
+      "matters": 0,
+      "classified_events": 0,
+      "counts": {
+        "aprovacao_plenaria_registrada": 0,
+        "homenagem_aprovada": 0,
+        "parecer_publicado": 0,
+        "deliberacao_comissao_registrada": 0,
+        "recurso": 0,
+        "outro": 0
+      },
+      "categories": {
+        "aprovacao_plenaria_registrada": [],
+        "homenagem_aprovada": [],
+        "parecer_publicado": [],
+        "deliberacao_comissao_registrada": [],
+        "recurso": [],
+        "outro": []
+      },
+      "classification_notes": {
+        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
+        "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
+        "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
+        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
+        "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
+      }
+    },
     "2027-01-01": {
       "matters": 0,
       "classified_events": 0,
@@ -1235,44 +1262,11 @@
         "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
         "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
       }
-    },
-    "2026-12-30": {
-      "matters": 0,
-      "classified_events": 0,
-      "counts": {
-        "aprovacao_plenaria_registrada": 0,
-        "homenagem_aprovada": 0,
-        "parecer_publicado": 0,
-        "deliberacao_comissao_registrada": 0,
-        "recurso": 0,
-        "outro": 0
-      },
-      "categories": {
-        "aprovacao_plenaria_registrada": [],
-        "homenagem_aprovada": [],
-        "parecer_publicado": [],
-        "deliberacao_comissao_registrada": [],
-        "recurso": [],
-        "outro": []
-      },
-      "classification_notes": {
-        "aprovacao_plenaria_registrada": "O evento de tramitação registra aprovação em plenário. event_recorded_at é a data do registro administrativo; decision_date permanece nula até confirmação por pauta, votação ou histórico oficial.",
-        "homenagem_aprovada": "PDL com ementa de honraria; separado das matérias de conteúdo geral.",
-        "parecer_publicado": "Publicação de pareceres, sem presumir aprovação da matéria.",
-        "deliberacao_comissao_registrada": "O evento de tramitação registra movimentação com motivo genérico de deliberação pelas comissões. event_recorded_at não comprova a data da reunião nem seu resultado; exige confirmação em pauta, certidão ou parecer.",
-        "recurso": "Recurso contra deliberação anterior; não é uma nova deliberação."
-      }
     }
   },
   "voting_audit": {
     "source": "https://splegispdarmazenamento.blob.core.windows.net/containersip/",
     "daily_status": [
-      {
-        "date": "29_12_2026",
-        "status": "not_found",
-        "http_status": 404,
-        "error": "HTTP Error 404: The specified blob does not exist."
-      },
       {
         "date": "30_12_2026",
         "status": "not_found",
@@ -1287,6 +1281,12 @@
       },
       {
         "date": "01_01_2027",
+        "status": "not_found",
+        "http_status": 404,
+        "error": "HTTP Error 404: The specified blob does not exist."
+      },
+      {
+        "date": "02_01_2027",
         "status": "not_found",
         "http_status": 404,
         "error": "HTTP Error 404: The specified blob does not exist."
